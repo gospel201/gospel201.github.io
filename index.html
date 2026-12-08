@@ -16,147 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5d8c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='serif'%3EP%3C/text%3E%3C/svg%3E">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4429054994586030" crossorigin="anonymous"></script>
-<style>
-  *{box-sizing:border-box}
-  :root{
-    --navy:#2f5d8c; --navy-deep:#224468; --ink:#1e2a38; --body:#4a5566; --muted:#7c8b9e;
-    --line:rgba(47,93,140,.14); --glass:rgba(255,255,255,.72);
-  }
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Nanum Gothic","Malgun Gothic",sans-serif;
-    font-size:16px;line-height:1.75;
-    word-break:keep-all;overflow-wrap:break-word;
-    background:linear-gradient(180deg,#dbeafb 0%,#eaf3fc 40%,#f7faff 100%) fixed;
-    -webkit-text-size-adjust:100%;
-  }
-  a{color:var(--navy)}
-  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:6px}
-  .wrap{width:100%;max-width:880px;margin:0 auto;padding:0 20px}
-
-  /* header / nav */
-  .site-header{
-    position:sticky;top:0;z-index:20;
-    background:rgba(255,255,255,.84);backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .head-inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 20px;max-width:880px;margin:0 auto}
-  .brand{display:inline-flex;align-items:baseline;gap:8px;margin-right:auto;text-decoration:none;color:var(--navy-deep);font-weight:800;font-size:18px;letter-spacing:-.01em}
-  .brand small{font-size:12px;font-weight:700;color:var(--navy);opacity:.75;letter-spacing:0}
-  .nav{flex:0 0 auto}
-  .nav ul{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none}
-  .nav a{
-    display:inline-block;padding:7px 11px;border-radius:999px;text-decoration:none;
-    font-size:13.5px;font-weight:600;color:#3c5068;white-space:nowrap;
-  }
-  .nav a:hover{background:rgba(47,93,140,.08);color:var(--navy-deep)}
-  .nav a[aria-current="page"]{background:var(--navy);color:#fff}
-
-  /* hero */
-  .hero{padding:52px 0 8px;text-align:center}
-  .eye{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--navy);text-transform:uppercase}
-  h1{margin:10px 0 12px;font-size:clamp(26px,6vw,38px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
-  .hero p{max-width:620px;margin:0 auto 22px;color:var(--body);font-size:16px}
-  .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-  .btn{
-    display:inline-block;padding:13px 22px;border-radius:14px;text-decoration:none;
-    font-size:15px;font-weight:700;transition:transform .12s ease,box-shadow .12s ease;
-  }
-  .btn-primary{background:linear-gradient(135deg,var(--navy),var(--navy-deep));color:#fff;box-shadow:0 8px 20px -8px rgba(47,93,140,.55)}
-  .btn-ghost{background:#fff;color:var(--navy-deep);border:1px solid var(--line);box-shadow:0 4px 14px -10px rgba(47,93,140,.5)}
-  .btn:hover{transform:translateY(-1px)}
-
-  /* sections */
-  section{padding:36px 0}
-  .card{
-    background:var(--glass);border:1px solid rgba(255,255,255,.9);
-    border-radius:22px;padding:28px 26px;
-    box-shadow:0 12px 32px -18px rgba(47,93,140,.28);
-  }
-  h2{margin:0 0 14px;font-size:clamp(20px,3.4vw,24px);font-weight:800;letter-spacing:-.01em;color:var(--navy-deep)}
-  h3{margin:0 0 6px;font-size:16px;font-weight:800;color:var(--navy-deep)}
-  p{margin:0 0 14px;color:var(--body)}
-  p:last-child{margin-bottom:0}
-  .lead{font-size:15.5px}
-
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-  .tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
-  .tile p{font-size:14px;margin:0;line-height:1.7}
-  .tile .num{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--navy);margin-bottom:6px}
-
-  /* grade table */
-  .table-scroll{overflow-x:auto;margin:4px 0 10px}
-  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
-  caption{text-align:left;font-size:12.5px;color:var(--muted);padding-bottom:8px}
-  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
-  thead th{background:rgba(47,93,140,.07);font-size:13px;color:var(--navy-deep);font-weight:800;border-bottom:1px solid var(--line)}
-  tbody tr:last-child td{border-bottom:0}
-  td:first-child{font-weight:700;color:var(--navy-deep);white-space:nowrap}
-  .note{font-size:13px;color:var(--muted);margin:0}
-
-  /* steps */
-  ol.steps{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:12px}
-  ol.steps li{position:relative;padding:14px 16px 14px 52px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:14.5px;color:var(--body)}
-  ol.steps li::before{
-    counter-increment:step;content:counter(step);
-    position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;
-    display:grid;place-items:center;background:var(--navy);color:#fff;font-size:13px;font-weight:800;
-  }
-  ol.steps strong{color:var(--navy-deep)}
-
-  /* faq */
-  .faq{display:grid;gap:10px}
-  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0}
-  details[open]{box-shadow:0 8px 22px -18px rgba(47,93,140,.45)}
-  summary{
-    cursor:pointer;list-style:none;padding:15px 46px 15px 18px;position:relative;
-    font-size:15px;font-weight:700;color:var(--navy-deep);
-  }
-  summary::-webkit-details-marker{display:none}
-  summary::after{
-    content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
-    font-size:19px;font-weight:600;color:var(--navy);line-height:1;
-  }
-  details[open] summary::after{content:"–"}
-  details .answer{padding:0 18px 16px;font-size:14.5px;color:var(--body)}
-  details .answer p{margin:0 0 10px}
-  details .answer p:last-child{margin-bottom:0}
-
-  /* contact */
-  .contact-box{display:grid;gap:12px}
-  .mail{
-    display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-    padding:12px 18px;border-radius:12px;background:var(--navy);color:#fff;
-    text-decoration:none;font-weight:700;font-size:15px;word-break:break-all;
-  }
-  .mail:hover{background:var(--navy-deep)}
-
-  /* footer */
-  footer{margin-top:20px;padding:26px 0 44px;border-top:1px solid var(--line);background:rgba(255,255,255,.55)}
-  .foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;padding:0;list-style:none;font-size:13.5px}
-  .foot-links a{text-decoration:none;color:#3c5068;font-weight:600}
-  .foot-links a:hover{color:var(--navy-deep);text-decoration:underline}
-  .foot-meta{font-size:12.5px;color:var(--muted);line-height:1.8;margin:0}
-  .foot-meta a{color:var(--muted)}
-
-  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;z-index:99}
-  .skip:focus{left:12px;top:12px}
-
-  @media (max-width:560px){
-    .head-inner{padding:8px 16px;gap:6px 12px}
-    .brand{font-size:16px;width:100%}
-    .nav ul{gap:2px}
-    .nav a{padding:6px 9px;font-size:12.5px}
-    .hero{padding:36px 0 4px}
-    .card{padding:22px 18px;border-radius:18px}
-    section{padding:26px 0}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .btn{transition:none}
-  }
-</style>
+<link rel="stylesheet" href="/assets/site.css?v=20261208">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -180,7 +40,7 @@
 
   <div class="hero wrap">
     <div class="eye">Daily Scripture</div>
-    <h1>하루 3분, 말씀을 손으로 옮겨 적는 시간</h1>
+    <h1>하루 3분, <span class="h1-b">말씀을 손으로 옮겨 <span class="nb">적는 시간</span></span></h1>
     <p><strong>Petra · 말씀 필사</strong>는 성경 구절을 한 글자씩 손으로 따라 적으며 마음을 가다듬는 웹 서비스입니다. 개역한글(1961)과 KJV, 66권 전체를 무료로 필사할 수 있습니다.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="https://gospel201.github.io/petra/">말씀 필사 시작하기 →</a>
@@ -193,7 +53,7 @@
       <h2>서비스 소개</h2>
       <p class="lead">읽는 것만으로는 마음에 오래 남지 않을 때가 있습니다. Petra · 말씀 필사는 그 자리에 <strong>‘쓰는 3분’</strong>을 놓았습니다. 오늘의 구절을 눈으로 읽고, 손으로 옮겨 적고, 도장을 받는 짧은 의식 하나로 하루를 시작하거나 마무리하는 습관을 만드는 것이 이 서비스의 목적입니다.</p>
       <p>거창한 공부 도구가 아니라, 매일 같은 시간에 책상 앞에 앉게 해 주는 작은 장치를 지향합니다. 필사는 채점되지 않고 비교되지 않습니다. 오늘 몇 절을 적었는지만 조용히 쌓이고, 그 기록이 달력과 그래프로 남아 스스로의 꾸준함을 확인하게 해 줍니다.</p>
-      <div class="grid" style="margin-top:18px">
+      <div class="grid">
         <div class="tile">
           <div class="num">기획 취지</div>
           <h3>짧게, 매일</h3>
@@ -251,7 +111,7 @@
         </div>
       </div>
 
-      <h2 style="margin-top:28px">하루 등급 기준</h2>
+      <h2 class="sub">하루 등급 기준</h2>
       <div class="table-scroll">
         <table>
           <caption>하루에 필사한 절 수를 기준으로 하며, 매일 자정에 새로 시작합니다. (개역한글·KJV 각각 따로 계산)</caption>
@@ -279,7 +139,7 @@
         <li><strong>한 글자씩 옮겨 적고 도장을 받습니다.</strong> 다 적은 뒤 엔터를 누르면 도장이 찍히고 다음 절로 넘어갑니다.</li>
         <li><strong>원하면 구글 계정으로 로그인합니다.</strong> 기록을 클라우드에 보관하고 기기를 바꿔도 이어서 필사할 수 있습니다.</li>
       </ol>
-      <div class="hero-actions" style="justify-content:flex-start;margin-top:18px">
+      <div class="hero-actions start">
         <a class="btn btn-primary" href="https://gospel201.github.io/petra/">말씀 필사 바로가기 →</a>
       </div>
     </div>
