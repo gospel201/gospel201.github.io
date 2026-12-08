@@ -206,7 +206,7 @@ details .answer p:last-child{margin-bottom:0}
 
 /* ---------- 개인정보처리방침 ---------- */
 .meta{margin:0 0 22px;font-size:13.5px;color:var(--muted)}
-h2:first-of-type{margin-top:30px}
+.policy h2:first-of-type{margin-top:12px}
 .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
 .box>:last-child{margin-bottom:0}
 .box h3{margin-top:2px}
