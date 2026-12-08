@@ -255,14 +255,14 @@ footer{margin-top:20px;padding:26px 0 44px;border-top:1px solid var(--line);back
   thead th{font-size:12.5px}
   .table-scroll{overflow:visible;margin-bottom:12px}
   /* 등급 표를 좁은 화면에서는 목록처럼 */
-  table,tbody,tr,td{display:block;width:100%}
+  table,tbody,tr{display:block;width:100%}
   thead{display:none}
   caption{display:block;padding-bottom:6px}
   tbody tr{padding:12px 0;border-bottom:1px solid var(--line)}
   tbody tr:first-child{padding-top:2px}
   tbody tr:last-child{border-bottom:0;padding-bottom:0}
   tbody tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px}
-  td{border:0;padding:0}
+  td{display:block;width:auto;border:0;padding:0}
   td:first-child{flex:0 0 auto;font-size:15px}
   td:nth-child(2){flex:0 0 auto;font-size:13.5px;font-weight:700;color:var(--navy)}
   td:nth-child(3){flex:1 1 100%;color:var(--body)}
