@@ -118,7 +118,7 @@ h1{
 /* ---------- 섹션 / 카드 ---------- */
 main.wrap{padding-top:30px;padding-bottom:12px}   /* 개인정보처리방침처럼 카드 한 장인 페이지 */
 section{padding:var(--section-y) 0}
-main section:first-of-type{padding-top:6px}
+main section:first-of-type{padding-top:20px}
 section[id]{scroll-margin-top:88px}
 
 .card{
@@ -233,18 +233,13 @@ footer{margin-top:20px;padding:26px 0 44px;border-top:1px solid var(--line);back
   .h1-b{display:block}
 }
 
-/* 좁은 화면 헤더: 브랜드 한 줄 + 메뉴 한 줄(가로 스크롤) */
+/* 좁은 화면 헤더: 브랜드 줄 + 메뉴 줄(링크 5개가 모두 보이도록 줄바꿈) */
 @media (max-width:700px){
-  .head-inner{flex-wrap:wrap;padding:9px var(--gutter) 7px}
-  .brand{width:100%;font-size:16.5px}
-  .nav{
-    flex:1 1 100%;width:100%;margin-top:2px;
-    margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);
-    overflow-x:auto;overscroll-behavior-x:contain;
-    scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .nav::-webkit-scrollbar{display:none}
-  .nav ul{flex-wrap:nowrap;justify-content:flex-start}
+  .site-header{position:static}
+  .head-inner{flex-wrap:wrap;gap:0;padding:10px var(--gutter) 9px}
+  .brand{width:100%;font-size:16.5px;margin-bottom:3px}
+  .nav{flex:1 1 100%;width:100%}
+  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:2px;margin-inline:-9px}
   .nav a{padding:6px 9px;font-size:13px}
 }
 
