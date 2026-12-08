@@ -270,7 +270,7 @@ footer{margin-top:20px;padding:26px 0 44px;border-top:1px solid var(--line);back
   .nav{
     position:absolute;left:10px;right:10px;top:calc(100% - 1px);
     padding:8px;max-height:calc(100vh - 86px);overflow:auto;
-    background:rgba(255,255,255,.94);
+    background:linear-gradient(180deg,rgba(255,255,255,.985),rgba(250,253,255,.97));
     -webkit-backdrop-filter:blur(20px) saturate(170%);
     backdrop-filter:blur(20px) saturate(170%);
     border:1px solid rgba(255,255,255,.95);border-radius:16px;
