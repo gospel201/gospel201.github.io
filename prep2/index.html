@@ -89,17 +89,18 @@
   textarea{resize:vertical}
 
   .btn-row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
-  .btn{border:1px solid rgba(27,49,82,.14);background:linear-gradient(180deg,#FFFFFF 0%,#F6F1E6 100%);
+  .btn{border:1px solid rgba(27,49,82,.18);background:linear-gradient(180deg,#ECE5D7 0%,#FAF7F0 100%);
     color:var(--navy);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;
-    box-shadow:0 3px 8px -2px rgba(27,49,82,.16),inset 0 1.5px 0 rgba(255,255,255,.9);
+    box-shadow:inset 0 2px 5px rgba(27,49,82,.14),inset 0 -1px 0 rgba(255,255,255,.85);
     transition:transform .12s,box-shadow .12s}
-  .btn.primary{background:linear-gradient(180deg,#2D4A77 0%,#1B3152 100%);color:#FFFDF8;border-color:#1B3152;
-    box-shadow:0 5px 14px -4px rgba(27,49,82,.42),inset 0 1.5px 0 rgba(255,255,255,.26)}
-  .btn.accent{background:linear-gradient(180deg,#F2C15A 0%,#E0A02B 100%);color:#2A1C00;border-color:#D89620;
-    box-shadow:0 5px 12px -4px rgba(224,160,43,.42),inset 0 1.5px 0 rgba(255,255,255,.45)}
+  .btn.primary{background:linear-gradient(180deg,#12223C 0%,#243E66 100%);color:#FFFDF8;border-color:#0F1E36;
+    box-shadow:inset 0 2.5px 6px rgba(0,0,0,.42),inset 0 -1px 0 rgba(255,255,255,.18)}
+  .btn.accent{background:linear-gradient(180deg,#C98718 0%,#E8AC38 100%);color:#2A1C00;border-color:#B57710;
+    box-shadow:inset 0 2.5px 5px rgba(100,60,0,.28),inset 0 -1px 0 rgba(255,245,210,.5)}
   .btn.sm{padding:6px 12px;font-size:12px;border-radius:999px}
-  .btn.danger{color:var(--coral);border-color:rgba(200,90,74,.28);background:linear-gradient(180deg,#FFF8F6 0%,#FDECE9 100%)}
-  .btn:active{transform:translateY(1px) scale(.98);box-shadow:0 1px 4px -1px rgba(27,49,82,.2)}
+  .btn.danger{color:var(--coral);border-color:rgba(200,90,74,.32);background:linear-gradient(180deg,#F5DFDC 0%,#FFF4F2 100%);
+    box-shadow:inset 0 2px 4px rgba(160,50,40,.14)}
+  .btn:active{transform:scale(.98);box-shadow:inset 0 3px 7px rgba(0,0,0,.25)}
   .btn:disabled{opacity:.5;cursor:default}
 
   /* AI 추천 박스 */
@@ -144,9 +145,9 @@
   .role-pop{position:absolute;left:0;top:calc(100% + 4px);z-index:45;background:var(--paper);
     border:1px solid var(--paper-line);border-radius:12px;padding:7px;box-shadow:0 10px 24px -6px rgba(27,49,82,.24);
     display:flex;flex-wrap:wrap;gap:5px;min-width:210px;max-width:280px}
-  .role-pop button{border:1px solid var(--paper-line);background:#FFF;border-radius:999px;padding:3px 9px;
-    font-size:11px;font-weight:700;color:var(--navy);cursor:pointer}
-  .role-pop button.on{background:var(--navy);color:#FFFDF8;border-color:var(--navy)}
+  .role-pop button{border:1px solid rgba(27,49,82,.14);border-radius:999px;padding:4px 10px;
+    font-size:11.5px;font-weight:700;cursor:pointer}
+  .role-pop button.on{outline:2px solid var(--navy);outline-offset:1px}
   .orig-wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
   .orig-txt{font-size:13.5px;color:var(--navy);line-height:1.68;flex:1;white-space:pre-wrap;word-break:keep-all;
     cursor:pointer;user-select:text;-webkit-user-select:text}
@@ -999,7 +1000,7 @@
               getRoleDefs(curMode).forEach(function(d){
                 var rb = document.createElement("button");
                 rb.type = "button";
-                rb.className = (d.name === curRole ? "on" : "");
+                rb.className = "rc-" + ((d.color || 0) % 12) + (d.name === curRole ? " on" : "");
                 rb.textContent = d.short + " " + d.name;
                 rb.addEventListener("click", function(e){
                   e.stopPropagation();
