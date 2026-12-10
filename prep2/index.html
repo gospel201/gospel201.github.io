@@ -92,18 +92,16 @@
   textarea{resize:vertical}
 
   .btn-row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
-  .btn{border:1px solid rgba(27,49,82,.18);background:linear-gradient(180deg,#ECE5D7 0%,#FAF7F0 100%);
-    color:var(--navy);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;
-    box-shadow:inset 0 2px 5px rgba(27,49,82,.14),inset 0 -1px 0 rgba(255,255,255,.85);
-    transition:transform .12s,box-shadow .12s}
-  .btn.primary{background:linear-gradient(180deg,#12223C 0%,#243E66 100%);color:#FFFDF8;border-color:#0F1E36;
-    box-shadow:inset 0 2.5px 6px rgba(0,0,0,.42),inset 0 -1px 0 rgba(255,255,255,.18)}
-  .btn.accent{background:linear-gradient(180deg,#C98718 0%,#E8AC38 100%);color:#2A1C00;border-color:#B57710;
-    box-shadow:inset 0 2.5px 5px rgba(100,60,0,.28),inset 0 -1px 0 rgba(255,245,210,.5)}
-  .btn.sm{padding:6px 12px;font-size:12px;border-radius:999px}
-  .btn.danger{color:var(--coral);border-color:rgba(200,90,74,.32);background:linear-gradient(180deg,#F5DFDC 0%,#FFF4F2 100%);
-    box-shadow:inset 0 2px 4px rgba(160,50,40,.14)}
-  .btn:active{transform:scale(.98);box-shadow:inset 0 3px 7px rgba(0,0,0,.25)}
+  .btn{border:1px solid rgba(72,98,138,.18);background:#FAF7F0;
+    color:var(--navy-2);padding:8px 15px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;
+    box-shadow:inset 0 1.5px 3px rgba(27,49,82,.07);transition:transform .12s,box-shadow .12s}
+  .btn.primary{background:linear-gradient(180deg,#4E688F 0%,#617CA4 100%);color:#FFFDF8;border-color:#4A6388;
+    box-shadow:inset 0 2px 4px rgba(20,35,60,.22),inset 0 -1px 0 rgba(255,255,255,.22)}
+  .btn.accent{background:linear-gradient(180deg,#E2B55A 0%,#EECA78 100%);color:#3B2800;border-color:#D8AA4E;
+    box-shadow:inset 0 1.5px 3px rgba(120,80,10,.15),inset 0 -1px 0 rgba(255,250,230,.5)}
+  .btn.sm{padding:5px 11px;font-size:12px;border-radius:999px}
+  .btn.danger{color:#A85549;border-color:rgba(200,90,74,.22);background:#FDF2F0;box-shadow:none}
+  .btn:active{transform:scale(.98)}
   .btn:disabled{opacity:.5;cursor:default}
 
   /* AI 추천 박스 */
@@ -327,7 +325,7 @@
     <div class="card">
       <div class="card-title">
         <h2>오늘의 성찰</h2>
-        <span class="badge navy" id="fbSavedBadge">자동 저장</span>
+        <span style="font-size:11.5px;color:var(--muted)" id="fbSavedBadge">입력 즉시 저장됨</span>
       </div>
       <p class="sub">컨설팅 피드백이나 느낀 점을 한꺼번에 붙여넣고 <b>자동 분류</b>를 누르면 잘한 점과 개선할 점(체크박스)으로 알아서 나눠져요.</p>
       <textarea id="reflectRaw" rows="3" placeholder="예: 1. 예시에서 구체화 필요함 / 2. 미소 유지되고 자신감 있어 보임 / 3. 답변 2분 50초"></textarea>
@@ -338,14 +336,14 @@
         <div>
           <div class="fb-label" style="justify-content:space-between">
             <span style="display:flex;align-items:center;gap:6px"><span class="dot-g"></span>잘한 점</span>
-            <button class="btn sm" id="addGoodBtn" type="button">+ 추가</button>
+            <button class="icon-btn" id="addGoodBtn" type="button">+ 추가</button>
           </div>
           <div class="good-list" id="goodListHost"></div>
         </div>
         <div>
           <div class="fb-label" style="justify-content:space-between">
             <span style="display:flex;align-items:center;gap:6px"><span class="dot-i"></span>개선할 점</span>
-            <button class="btn sm" id="addImproveBtn" type="button">+ 추가</button>
+            <button class="icon-btn" id="addImproveBtn" type="button">+ 추가</button>
           </div>
           <div class="imp-list" id="improveListHost"></div>
         </div>
