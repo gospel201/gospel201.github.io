@@ -1513,6 +1513,12 @@
               autoGrow(rev);
               saveRecord(curDate, curMode, rec);
             });
+            rev.addEventListener("blur", function(){
+              if(editOnly || (item.revised || "").trim()){
+                openRevKey = null;
+                renderSections(rec, tpl);
+              }
+            });
             pair.appendChild(rev);
             setTimeout(function(){ autoGrow(rev); rev.focus(); }, 0);
           } else if(editOnly){
