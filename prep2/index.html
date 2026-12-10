@@ -774,14 +774,16 @@
   (function initWebSync(){
     if(!window.firebase) return;
     try{
-      firebase.initializeApp({
-        apiKey: "AIzaSyD6rpKqZLRkQG3GIjxxVlXPxC9OyAND-x0",
-        authDomain: "petra-bible.firebaseapp.com",
-        projectId: "petra-bible",
-        storageBucket: "petra-bible.firebasestorage.app",
-        messagingSenderId: "859093679888",
-        appId: "1:859093679888:web:95d70501069559e7506f95"
-      });
+      var firebaseConfig = {
+        apiKey: "AIzaSyCU8e9NQ3WYpf7Xvx_bku_KoddEpED0Kk0",
+        authDomain: "imgotool.firebaseapp.com",
+        projectId: "imgotool",
+        storageBucket: "imgotool.firebasestorage.app",
+        messagingSenderId: "678365974369",
+        appId: "1:678365974369:web:e030566accb1395f60ff20",
+        measurementId: "G-QP7V57NT9Z"
+      };
+      firebase.initializeApp(firebaseConfig);
     }catch(e){}
     var auth = firebase.auth(), db = firebase.firestore();
     var curUser = null, syncTimer = null;
