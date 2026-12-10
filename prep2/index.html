@@ -395,13 +395,13 @@
 
   /* 하단 탭바 */
   .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));
-    display:flex;gap:6px;padding:6px;border-radius:999px;
+    display:flex;gap:6px;padding:6px;border-radius:999px;width:max-content;max-width:calc(100vw - 24px);
     background:rgba(255,253,248,.92);border:1px solid var(--paper-line);
     box-shadow:0 10px 28px -8px rgba(27,49,82,.25);backdrop-filter:blur(10px);z-index:30}
-  .tabbar button{border:none;background:transparent;padding:8px 16px;border-radius:999px;
+  .tabbar button{border:none;background:transparent;padding:8px 16px;border-radius:999px;white-space:nowrap;flex-shrink:0;
     font-size:12.5px;font-weight:700;color:var(--navy-2);cursor:pointer;display:flex;align-items:center;gap:6px}
   .tabbar button.on{background:var(--navy);color:#FFFDF8}
-  .tabbar svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar svg{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
   .page{display:none}
   .page.on{display:block}
