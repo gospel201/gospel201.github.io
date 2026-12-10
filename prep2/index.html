@@ -1325,10 +1325,34 @@
     var sents = jsSplitSentences(raw);
     var learned = [];
     try{ learned = JSON.parse(localStorage.getItem("srp:learned:"+mode) || "[]"); }catch(e){}
+    var sLearn = (sharedLearn[mode] && sharedLearn[mode].cueCounts) ? sharedLearn[mode].cueCounts : null;
     function matchL(t){
       var tl = t.toLowerCase().trim();
       for(var i=0;i<learned.length;i++){
         if(learned[i].phrase === tl) return learned[i];
+      }
+      return null;
+    }
+    function matchShared(t){
+      if(!sLearn) return null;
+      var cues = extractAnonCues(t);
+      var scores = {};
+      cues.forEach(function(c){
+        var prefix = c.replace(/[.$/\[\]]/g,"_") + "__";
+        Object.keys(sLearn).forEach(function(k){
+          if(k.indexOf(prefix) === 0){
+            var rest = k.slice(prefix.length);
+            scores[rest] = (scores[rest] || 0) + (Number(sLearn[k]) || 0);
+          }
+        });
+      });
+      var bestKey = null, bestScore = 0;
+      Object.keys(scores).forEach(function(k){
+        if(scores[k] > bestScore){ bestScore = scores[k]; bestKey = k; }
+      });
+      if(bestKey && bestScore >= 2){
+        var parts = bestKey.split("__");
+        if(parts.length === 2) return { slotId: parts[0], roleId: parts[1], score: bestScore };
       }
       return null;
     }
