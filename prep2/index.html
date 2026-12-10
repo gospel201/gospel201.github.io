@@ -227,21 +227,19 @@
     cursor:pointer;flex:0 0 auto}
   .fs-ico:active{background:rgba(255,0,0,.2)}
   .fs-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:1vh 0}
-  .fs-digits{font-size:min(78vh,37vw);height:1em;display:flex;align-items:center;justify-content:center;gap:.035em;
-    filter:drop-shadow(0 0 6px rgba(255,30,30,.5)) drop-shadow(0 0 20px rgba(255,0,0,.28))}
+  .fs-digits{font-size:min(78vh,37vw);height:1em;display:flex;align-items:center;justify-content:center;gap:.035em}
   .fs-digits.wide{font-size:min(64vh,29vw)}
   .fs-digit{height:100%;width:auto;display:block;flex:0 0 auto}
-  .fs-seg{stroke:#3A0000;stroke-opacity:.16;stroke-width:11;stroke-linecap:round;fill:none;
-    transition:stroke .14s linear,stroke-opacity .14s linear}
-  .fs-seg.on{stroke:#FF1414;stroke-opacity:1}
-  .fs-dot{fill:#FF1414}
+  /* 꺼진 세그먼트는 바탕과 같은 검정 → 잔상·번짐 없이 켜진 획만 또렷하게 */
+  .fs-seg{stroke:#000;stroke-width:11;stroke-linecap:round;fill:none;transition:stroke .12s linear}
+  .fs-seg.on{stroke:#FF0000}
+  .fs-dot{fill:#FF0000}
   .fs-timer.paused .fs-digits{opacity:.78}
   .fs-timer.alert .fs-digits{animation:fsPulse 1s steps(2,start) infinite}
   @keyframes fsPulse{50%{opacity:.32}}
   .fs-bottom{flex:0 0 auto;display:flex;flex-direction:column;gap:10px;align-items:center}
-  .fs-bar{width:100%;max-width:760px;height:3px;border-radius:2px;background:#2A0404;overflow:hidden}
-  .fs-bar > i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#A80000,#FF2A2A);
-    transition:width .25s linear}
+  .fs-bar{width:100%;max-width:760px;height:3px;border-radius:2px;background:#160000;overflow:hidden}
+  .fs-bar > i{display:block;height:100%;width:100%;background:#FF0000;transition:width .25s linear}
   .fs-ctrl{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
   .fs-btn{border:1px solid rgba(255,60,60,.28);background:rgba(255,0,0,.07);color:rgba(255,150,150,.92);
     border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;letter-spacing:.02em;cursor:pointer;
@@ -448,7 +446,7 @@
         <button class="btn sm" id="timerResetBtn" type="button">리셋</button>
         <button class="btn sm" id="timerFsBtn" type="button" title="전체 화면 타이머" aria-label="전체 화면 타이머" style="padding:5px 9px">⛶</button>
       </div>
-      <div class="cond-block">
+      <div class="cond-block" id="condBlock">
         <div class="cond-head">
           <b>출제 조건</b>
           <span class="cond-sum" id="condSum">조건 없음</span>
@@ -737,6 +735,11 @@
     eng_interview: "영어 · 면접"
   };
   var MODES = Object.keys(ALL_MODES).map(function(id){ return {id:id, label:ALL_MODES[id]}; });
+  /* 출제 조건 입력·배지는 수업실연 계열(수업실연·수업설계·성찰)과 영어 수업실연에서만 쓴다 */
+  function condModesOn(mode){
+    var m = String(mode || "");
+    return m.indexOf("lesson") === 0 || m === "eng_demo" || m.indexOf("english_lesson") === 0;
+  }
 
   function pad(n){ return ("0"+n).slice(-2); }
   function fmt(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
@@ -844,141 +847,9 @@
         if(r.modes.indexOf(curMode) < 0) curMode = r.modes[0];
         panel.classList.remove("on");
         document.getElementById("regionBtn").setAttribute("aria-expanded","false");
-      
-
-  renderRegionBar();
+        renderRegionBar();
         renderModes();
         renderWritePage();
-
-  /* ---------- 전 사용자 익명 공용 패턴 학습 (Firestore prep2_shared_learn) ---------- */
-  var sharedLearn = {};
-  function extractAnonCues(text){
-    var t = (text || "").trim();
-    if(!t) return [];
-    var cues = [];
-    var words = t.split(/\s+/).slice(0, 3);
-    if(words[0] && words[0].length >= 2) cues.push("H:" + words[0].replace(/[.,!?]/g,""));
-    if(words.length >= 2) cues.push("H2:" + words.slice(0,2).join(" ").replace(/[.,!?]/g,""));
-    var tail = t.replace(/[.,!?\s]+$/g, "").slice(-4);
-    if(tail.length >= 2) cues.push("T:" + tail);
-    var kws = ["첫째","둘째","셋째","넷째","그 이유","왜냐하면","때문에","구체적으로","예를 들어","이를 통해","기대","이상입니다","감사합니다","안녕하십니까","활동","정리","동기유발","질문","평가","상담","소통","협력"];
-    kws.forEach(function(k){ if(t.indexOf(k) !== -1) cues.push("K:" + k); });
-    return Array.from(new Set(cues)).slice(0, 8);
-  }
-  function loadSharedLearn(mode){
-    if(!window.firebase || !firebase.apps || !firebase.apps.length) return;
-    try{
-      var db = firebase.firestore();
-      db.collection("prep2_shared_learn").doc(mode).get().then(function(doc){
-        if(doc.exists) sharedLearn[mode] = doc.data() || {};
-      }).catch(function(){});
-    }catch(e){}
-  }
-  function pushSharedLearn(mode, sections, tplSlots){
-    if(!window.firebase || !firebase.apps || !firebase.apps.length) return;
-    try{
-      var db = firebase.firestore();
-      var inc = firebase.firestore.FieldValue.increment;
-      var upd = { totalSaves: inc(1) };
-      (tplSlots || []).forEach(function(sl){
-        if(sl && sl.id) upd["slotFreq." + sl.id.replace(/[.$/\[\]]/g,"_")] = inc(1);
-      });
-      (sections || []).forEach(function(sec){
-        var sid = (sec.slotId || "body").replace(/[.$/\[\]]/g,"_");
-        (sec.items || []).forEach(function(it){
-          var rid = (it.roleId || "key").replace(/[.$/\[\]]/g,"_");
-          var targetKey = sid + "__" + rid;
-          extractAnonCues(it.revised || it.original).forEach(function(c){
-            var safeC = c.replace(/[.$/\[\]]/g,"_");
-            upd["cueCounts." + safeC + "__" + targetKey] = inc(1);
-          });
-        });
-      });
-      db.collection("prep2_shared_learn").doc(mode).set(upd, { merge: true }).then(function(){
-        loadSharedLearn(mode);
-      }).catch(function(){});
-    }catch(e){}
-  }
-
-  /* ---------- Firebase Google 로그인 & Firestore 동기화 ---------- */
-  (function initWebSync(){
-    if(!window.firebase) return;
-    try{
-      var firebaseConfig = {
-        apiKey: "AIzaSyCU8e9NQ3WYpf7Xvx_bku_KoddEpED0Kk0",
-        authDomain: "imgotool.firebaseapp.com",
-        projectId: "imgotool",
-        storageBucket: "imgotool.firebasestorage.app",
-        messagingSenderId: "678365974369",
-        appId: "1:678365974369:web:e030566accb1395f60ff20",
-        measurementId: "G-QP7V57NT9Z"
-      };
-      firebase.initializeApp(firebaseConfig);
-    }catch(e){}
-    var auth = firebase.auth(), db = firebase.firestore();
-    var curUser = null, syncTimer = null;
-    var sBtn = document.getElementById("settingsAuthBtn");
-    var sDesc = document.getElementById("settingsAuthDesc");
-    if(sBtn) sBtn.style.display = "inline-flex";
-    if(sDesc) sDesc.textContent = "Google 계정으로 로그인하면 다른 기기에서도 복기 기록을 이어 볼 수 있어요.";
-
-    function collectSrp(){
-      var obj = {};
-      for(var i=0;i<localStorage.length;i++){
-        var k = localStorage.key(i);
-        if(k && k.indexOf("srp:") === 0) obj[k] = localStorage.getItem(k);
-      }
-      return obj;
-    }
-    function pushCloud(){
-      if(!curUser) return;
-      clearTimeout(syncTimer);
-      syncTimer = setTimeout(function(){
-        db.collection("users").doc(curUser.uid).set({ prep2Data: collectSrp() }, { merge: true }).catch(function(){});
-      }, 600);
-    }
-    var origSet = localStorage.setItem.bind(localStorage);
-    localStorage.setItem = function(k, v){
-      origSet(k, v);
-      if(k && k.indexOf("srp:") === 0) pushCloud();
-    };
-    var origRm = localStorage.removeItem.bind(localStorage);
-    localStorage.removeItem = function(k){
-      origRm(k);
-      if(k && k.indexOf("srp:") === 0) pushCloud();
-    };
-
-    auth.onAuthStateChanged(function(u){
-      curUser = u;
-      if(u){
-        if(sDesc) sDesc.textContent = (u.displayName || u.email || "Google 계정") + " 으로 동기화 중이에요.";
-        if(sBtn) sBtn.textContent = "로그아웃";
-        db.collection("users").doc(u.uid).get().then(function(doc){
-          if(doc.exists && doc.data().prep2Data){
-            var d = doc.data().prep2Data;
-            Object.keys(d).forEach(function(k){
-              if(!localStorage.getItem(k)) origSet(k, d[k]);
-            });
-            renderRegionBar(); renderModes(); renderWritePage(); renderTplPage();
-          }
-          pushCloud();
-        }).catch(function(){});
-      } else {
-        if(sDesc) sDesc.textContent = "Google 계정으로 로그인하면 다른 기기에서도 복기 기록을 이어 볼 수 있어요.";
-        if(sBtn) sBtn.textContent = "Google 로그인";
-      }
-    });
-
-    if(sBtn) sBtn.addEventListener("click", function(){
-      if(curUser){
-        if(confirm("로그아웃할까요? (이 기기 기록은 남아요)")) auth.signOut();
-      } else {
-        var prov = new firebase.auth.GoogleAuthProvider();
-        auth.signInWithPopup(prov).catch(function(){ auth.signInWithRedirect(prov); });
-      }
-    });
-  })();
-
         renderTplPage();
       });
       panel.appendChild(b);
@@ -1050,6 +921,8 @@
     document.getElementById("durNote").value = rec.durationNote || "";
     var pasteEl = document.getElementById("condPaste");
     if(pasteEl) pasteEl.value = rec.condPaste || "";
+    var condBox = document.getElementById("condBlock");
+    if(condBox) condBox.style.display = condModesOn(curMode) ? "" : "none";
     renderGoodList(rec);
     renderImproveList(rec);
     renderConditions(rec);
@@ -1439,9 +1312,9 @@
           origWrap.appendChild(acts);
           pair.appendChild(origWrap);
 
-          /* 문장 ↔ 출제 조건 배지 */
+          /* 문장 ↔ 출제 조건 배지 (수업실연 계열 전형에서만) */
           var condList = getConditions(rec);
-          if(condList.length){
+          if(condList.length && condModesOn(curMode)){
             var cbWrap = document.createElement("div");
             cbWrap.className = "cond-badges";
             (item.condIds || []).forEach(function(ci){
@@ -1752,7 +1625,7 @@
     var rec = getRecord(curDate, curMode);
     rec.raw = raw;
     var pasteEl = document.getElementById("condPaste");
-    if(pasteEl && pasteEl.value.trim() && !getConditions(rec).some(function(c){ return c.text && c.text.trim(); })){
+    if(pasteEl && condModesOn(curMode) && pasteEl.value.trim() && !getConditions(rec).some(function(c){ return c.text && c.text.trim(); })){
       var clist = parseCondText(pasteEl.value);
       if(clist.length){
         rec.condPaste = pasteEl.value;
@@ -1962,7 +1835,7 @@
       wrap.innerHTML = '<div style="margin-bottom:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge navy">' + esc(m.label) + '</span>'
         + (durTxt ? '<span class="badge">⏱️ ' + esc(durTxt) + '</span>' : '') + '</div>';
       var conds = getConditions(rec).filter(function(c){ return c.text && c.text.trim(); });
-      if(conds.length){
+      if(conds.length && condModesOn(m.id)){
         var cmet = conds.filter(function(c){ return c.ok === true; }).length;
         var cbox = document.createElement("div");
         cbox.className = "cond-row";
@@ -2911,15 +2784,14 @@
   }
   function buildShareText(){
     var rec = getRecord(curDate, curMode);
-    var reg = currentRegionObj();
     var d = parseDate(curDate);
     var wd = ["일","월","화","수","목","금","토"][d.getDay()];
     var dur = durationText(rec);
     var out = [];
-    out.push("[" + regionShort(reg) + " · " + (ALL_MODES[curMode] || curMode) + (dur ? " / " + dur : "") + "]");
+    out.push("[" + (ALL_MODES[curMode] || curMode) + (dur ? " / " + dur : "") + "]");
     out.push("📒 " + curDate + " (" + wd + ") 2차 복기");
     var conds = getConditions(rec).filter(function(c){ return c.text && c.text.trim(); });
-    if(conds.length){
+    if(conds.length && condModesOn(curMode)){
       var met = conds.filter(function(c){ return c.ok === true; }).length;
       out.push("");
       out.push("● 출제 조건 (" + met + "/" + conds.length + " 충족)");
@@ -2936,7 +2808,7 @@
         var tag = "";
         try{ var def = findRoleDef(curMode, it.role); if(def && def.short) tag = "[" + def.short + "] "; }catch(e){}
         var ctag = "";
-        if(Array.isArray(it.condIds) && it.condIds.length){
+        if(condModesOn(curMode) && Array.isArray(it.condIds) && it.condIds.length){
           ctag = "<" + it.condIds.map(function(x){ return "조건 " + (x + 1); }).join("·") + "> ";
         }
         if(it.orig && it.orig.trim()) out.push("  " + ctag + tag + it.orig.trim().replace(/\s*\n\s*/g, " "));
@@ -3174,6 +3046,136 @@
   renderDateLabel();
   renderModes();
   renderWritePage();
+
+  /* ---------- 전 사용자 익명 공용 패턴 학습 (Firestore prep2_shared_learn) ---------- */
+  var sharedLearn = {};
+  function extractAnonCues(text){
+    var t = (text || "").trim();
+    if(!t) return [];
+    var cues = [];
+    var words = t.split(/\s+/).slice(0, 3);
+    if(words[0] && words[0].length >= 2) cues.push("H:" + words[0].replace(/[.,!?]/g,""));
+    if(words.length >= 2) cues.push("H2:" + words.slice(0,2).join(" ").replace(/[.,!?]/g,""));
+    var tail = t.replace(/[.,!?\s]+$/g, "").slice(-4);
+    if(tail.length >= 2) cues.push("T:" + tail);
+    var kws = ["첫째","둘째","셋째","넷째","그 이유","왜냐하면","때문에","구체적으로","예를 들어","이를 통해","기대","이상입니다","감사합니다","안녕하십니까","활동","정리","동기유발","질문","평가","상담","소통","협력"];
+    kws.forEach(function(k){ if(t.indexOf(k) !== -1) cues.push("K:" + k); });
+    return Array.from(new Set(cues)).slice(0, 8);
+  }
+  function loadSharedLearn(mode){
+    if(!window.firebase || !firebase.apps || !firebase.apps.length) return;
+    try{
+      var db = firebase.firestore();
+      db.collection("prep2_shared_learn").doc(mode).get().then(function(doc){
+        if(doc.exists) sharedLearn[mode] = doc.data() || {};
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function pushSharedLearn(mode, sections, tplSlots){
+    if(!window.firebase || !firebase.apps || !firebase.apps.length) return;
+    try{
+      var db = firebase.firestore();
+      var inc = firebase.firestore.FieldValue.increment;
+      var upd = { totalSaves: inc(1) };
+      (tplSlots || []).forEach(function(sl){
+        if(sl && sl.id) upd["slotFreq." + sl.id.replace(/[.$/\[\]]/g,"_")] = inc(1);
+      });
+      (sections || []).forEach(function(sec){
+        var sid = (sec.slotId || "body").replace(/[.$/\[\]]/g,"_");
+        (sec.items || []).forEach(function(it){
+          var rid = (it.roleId || "key").replace(/[.$/\[\]]/g,"_");
+          var targetKey = sid + "__" + rid;
+          extractAnonCues(it.revised || it.original).forEach(function(c){
+            var safeC = c.replace(/[.$/\[\]]/g,"_");
+            upd["cueCounts." + safeC + "__" + targetKey] = inc(1);
+          });
+        });
+      });
+      db.collection("prep2_shared_learn").doc(mode).set(upd, { merge: true }).then(function(){
+        loadSharedLearn(mode);
+      }).catch(function(){});
+    }catch(e){}
+  }
+
+  /* ---------- Firebase Google 로그인 & Firestore 동기화 ---------- */
+  (function initWebSync(){
+    if(!window.firebase) return;
+    try{
+      var firebaseConfig = {
+        apiKey: "AIzaSyCU8e9NQ3WYpf7Xvx_bku_KoddEpED0Kk0",
+        authDomain: "imgotool.firebaseapp.com",
+        projectId: "imgotool",
+        storageBucket: "imgotool.firebasestorage.app",
+        messagingSenderId: "678365974369",
+        appId: "1:678365974369:web:e030566accb1395f60ff20",
+        measurementId: "G-QP7V57NT9Z"
+      };
+      firebase.initializeApp(firebaseConfig);
+    }catch(e){}
+    var auth = firebase.auth(), db = firebase.firestore();
+    var curUser = null, syncTimer = null;
+    var sBtn = document.getElementById("settingsAuthBtn");
+    var sDesc = document.getElementById("settingsAuthDesc");
+    if(sBtn) sBtn.style.display = "inline-flex";
+    if(sDesc) sDesc.textContent = "Google 계정으로 로그인하면 다른 기기에서도 복기 기록을 이어 볼 수 있어요.";
+
+    function collectSrp(){
+      var obj = {};
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf("srp:") === 0) obj[k] = localStorage.getItem(k);
+      }
+      return obj;
+    }
+    function pushCloud(){
+      if(!curUser) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(function(){
+        db.collection("users").doc(curUser.uid).set({ prep2Data: collectSrp() }, { merge: true }).catch(function(){});
+      }, 600);
+    }
+    var origSet = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function(k, v){
+      origSet(k, v);
+      if(k && k.indexOf("srp:") === 0) pushCloud();
+    };
+    var origRm = localStorage.removeItem.bind(localStorage);
+    localStorage.removeItem = function(k){
+      origRm(k);
+      if(k && k.indexOf("srp:") === 0) pushCloud();
+    };
+
+    auth.onAuthStateChanged(function(u){
+      curUser = u;
+      if(u){
+        if(sDesc) sDesc.textContent = (u.displayName || u.email || "Google 계정") + " 으로 동기화 중이에요.";
+        if(sBtn) sBtn.textContent = "로그아웃";
+        db.collection("users").doc(u.uid).get().then(function(doc){
+          if(doc.exists && doc.data().prep2Data){
+            var d = doc.data().prep2Data;
+            Object.keys(d).forEach(function(k){
+              if(!localStorage.getItem(k)) origSet(k, d[k]);
+            });
+            renderRegionBar(); renderModes(); renderWritePage(); renderTplPage();
+          }
+          pushCloud();
+        }).catch(function(){});
+      } else {
+        if(sDesc) sDesc.textContent = "Google 계정으로 로그인하면 다른 기기에서도 복기 기록을 이어 볼 수 있어요.";
+        if(sBtn) sBtn.textContent = "Google 로그인";
+      }
+    });
+
+    if(sBtn) sBtn.addEventListener("click", function(){
+      if(curUser){
+        if(confirm("로그아웃할까요? (이 기기 기록은 남아요)")) auth.signOut();
+      } else {
+        var prov = new firebase.auth.GoogleAuthProvider();
+        auth.signInWithPopup(prov).catch(function(){ auth.signInWithRedirect(prov); });
+      }
+    });
+  })();
+
 
   /* ---------- 설정 모달 & 건의사항 ---------- */
   (function initSettings(){
