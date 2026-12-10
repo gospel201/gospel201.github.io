@@ -569,6 +569,57 @@
         panel.classList.remove("on");
         document.getElementById("regionBtn").setAttribute("aria-expanded","false");
       
+
+  /* ---------- 전 사용자 익명 공용 패턴 학습 (Firestore prep2_shared_learn) ---------- */
+  var sharedLearn = {};
+  function extractAnonCues(text){
+    var t = (text || "").trim();
+    if(!t) return [];
+    var cues = [];
+    var words = t.split(/\s+/).slice(0, 3);
+    if(words[0] && words[0].length >= 2) cues.push("H:" + words[0].replace(/[.,!?]/g,""));
+    if(words.length >= 2) cues.push("H2:" + words.slice(0,2).join(" ").replace(/[.,!?]/g,""));
+    var tail = t.replace(/[.,!?\s]+$/g, "").slice(-4);
+    if(tail.length >= 2) cues.push("T:" + tail);
+    var kws = ["첫째","둘째","셋째","넷째","그 이유","왜냐하면","때문에","구체적으로","예를 들어","이를 통해","기대","이상입니다","감사합니다","안녕하십니까","활동","정리","동기유발","질문","평가","상담","소통","협력"];
+    kws.forEach(function(k){ if(t.indexOf(k) !== -1) cues.push("K:" + k); });
+    return Array.from(new Set(cues)).slice(0, 8);
+  }
+  function loadSharedLearn(mode){
+    if(!window.firebase || !firebase.apps || !firebase.apps.length) return;
+    try{
+      var db = firebase.firestore();
+      db.collection("prep2_shared_learn").doc(mode).get().then(function(doc){
+        if(doc.exists) sharedLearn[mode] = doc.data() || {};
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function pushSharedLearn(mode, sections, tplSlots){
+    if(!window.firebase || !firebase.apps || !firebase.apps.length) return;
+    try{
+      var db = firebase.firestore();
+      var inc = firebase.firestore.FieldValue.increment;
+      var upd = { totalSaves: inc(1) };
+      (tplSlots || []).forEach(function(sl){
+        if(sl && sl.id) upd["slotFreq." + sl.id.replace(/[.$/\[\]]/g,"_")] = inc(1);
+      });
+      (sections || []).forEach(function(sec){
+        var sid = (sec.slotId || "body").replace(/[.$/\[\]]/g,"_");
+        (sec.items || []).forEach(function(it){
+          var rid = (it.roleId || "key").replace(/[.$/\[\]]/g,"_");
+          var targetKey = sid + "__" + rid;
+          extractAnonCues(it.revised || it.original).forEach(function(c){
+            var safeC = c.replace(/[.$/\[\]]/g,"_");
+            upd["cueCounts." + safeC + "__" + targetKey] = inc(1);
+          });
+        });
+      });
+      db.collection("prep2_shared_learn").doc(mode).set(upd, { merge: true }).then(function(){
+        loadSharedLearn(mode);
+      }).catch(function(){});
+    }catch(e){}
+  }
+
   /* ---------- Firebase Google 로그인 & Firestore 동기화 ---------- */
   (function initWebSync(){
     if(!window.firebase) return;
@@ -663,6 +714,7 @@
     }
   });
   function renderModes(){
+    loadSharedLearn(curMode);
     var host = document.getElementById("modeBar");
     host.innerHTML = "";
     var allowed = currentRegionObj().modes;
