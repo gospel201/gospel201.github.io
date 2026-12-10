@@ -229,6 +229,11 @@
   .diag-pill.muted{background:transparent;color:var(--muted);font-weight:600}
   .fill-hl{background:#FFEEB8;border-radius:4px;padding:0 1px;box-shadow:inset 0 -1px 0 rgba(229,169,59,.6)}
 
+  /* 복사 패널 (클립보드가 막힌 화면용) */
+  .copy-area{width:100%;min-height:240px;font-size:12.5px;line-height:1.65;border-radius:12px;
+    background:#FFF;border:1px solid var(--paper-line);padding:10px 12px;resize:vertical;
+    white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+
   /* 시험장 요약본 (인쇄 / PDF) */
   .sheet-paper{background:#FFFDF8;border:1px solid var(--paper-line);border-radius:16px;
     max-width:760px;width:100%;max-height:88vh;overflow-y:auto;padding:20px 20px 16px;
@@ -568,6 +573,22 @@
     <div class="btn-row sheet-actions" style="margin-top:12px">
       <button class="btn primary" id="sheetPrintBtn" type="button">인쇄 / PDF 저장</button>
       <button class="btn sm" id="sheetCopyBtn" type="button">📋 텍스트 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="copyModal" style="display:none;position:fixed;inset:0;background:rgba(20,30,48,.38);backdrop-filter:blur(3px);z-index:1320;align-items:center;justify-content:center;padding:14px">
+  <div class="sheet-paper" style="max-width:620px">
+    <div class="sheet-head">
+      <div>
+        <h2>📋 복사할 내용</h2>
+        <div class="sheet-sub" id="copySub">아래 글자를 길게 눌러 전체 선택한 뒤 복사해 주세요.</div>
+      </div>
+      <button class="icon-btn sheet-actions" id="copyCloseBtn" type="button">닫기</button>
+    </div>
+    <textarea id="copyArea" class="copy-area" readonly rows="14" spellcheck="false"></textarea>
+    <div class="btn-row sheet-actions" style="margin-top:12px">
+      <button class="btn primary" id="copyAgainBtn" type="button">다시 복사 시도</button>
     </div>
   </div>
 </div>
@@ -2322,25 +2343,67 @@
   }
 
   /* ---------- 스터디 공유용 1초 복사 ---------- */
+  function openCopyPanel(txt){
+    var area = document.getElementById("copyArea");
+    if(!area) return;
+    area.value = txt;
+    document.getElementById("copyModal").style.display = "flex";
+    setTimeout(function(){
+      try{
+        area.focus();
+        area.setSelectionRange(0, area.value.length);
+      }catch(e){}
+    }, 80);
+  }
   function copyToClipboard(txt, okMsg){
-    function fallback(){
+    var settled = false;
+    function manual(){
+      if(settled) return;
+      settled = true;
+      openCopyPanel(txt);
+      toast("아래 글자를 길게 눌러 복사해 주세요");
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        if(settled) return;
+        settled = true;
+        toast(okMsg);
+      }, manual);
+      return;
+    }
+    var ok = false;
+    try{
       var ta = document.createElement("textarea");
       ta.value = txt;
       ta.setAttribute("readonly", "");
       ta.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
       document.body.appendChild(ta);
       ta.select();
-      var ok = false;
-      try{ ta.setSelectionRange(0, txt.length); ok = document.execCommand("copy"); }catch(e){ ok = false; }
+      try{ ta.setSelectionRange(0, txt.length); }catch(e){}
+      ok = document.execCommand("copy");
       document.body.removeChild(ta);
-      toast(ok ? okMsg : "복사가 막혀 있어요. 글자를 길게 눌러 복사해 주세요");
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){ toast(okMsg); }, fallback);
-    } else {
-      fallback();
-    }
+    }catch(e){ ok = false; }
+    if(ok){ toast(okMsg); return; }
+    manual();
   }
+  document.getElementById("copyCloseBtn").addEventListener("click", function(){
+    document.getElementById("copyModal").style.display = "none";
+  });
+  document.getElementById("copyModal").addEventListener("click", function(e){
+    if(e.target === this) this.style.display = "none";
+  });
+  document.getElementById("copyAgainBtn").addEventListener("click", function(){
+    var area = document.getElementById("copyArea");
+    area.focus();
+    try{ area.setSelectionRange(0, area.value.length); }catch(e){}
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(area.value).then(function(){ toast("복사했어요"); }, function(){ toast("화면에서 길게 눌러 복사해 주세요"); });
+      return;
+    }
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    toast(ok ? "복사했어요" : "화면에서 길게 눌러 복사해 주세요");
+  });
   function durationText(rec){
     var dm = parseInt(rec.durationMin, 10) || 0, ds = parseInt(rec.durationSec, 10) || 0;
     var t = (dm || ds) ? (dm + "분 " + ds + "초") : "";
