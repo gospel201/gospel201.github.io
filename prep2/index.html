@@ -89,13 +89,17 @@
   textarea{resize:vertical}
 
   .btn-row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
-  .btn{border:1px solid var(--paper-line);background:#FFF;color:var(--navy);padding:9px 14px;
-    border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;transition:.14s}
-  .btn.primary{background:var(--navy);color:#FFFDF8;border-color:var(--navy)}
-  .btn.accent{background:var(--yellow);color:#2A1C00;border-color:var(--yellow)}
-  .btn.sm{padding:6px 10px;font-size:12px;border-radius:9px}
-  .btn.danger{color:var(--coral);border-color:rgba(200,90,74,.25)}
-  .btn:active{transform:scale(.98)}
+  .btn{border:1px solid rgba(27,49,82,.14);background:linear-gradient(180deg,#FFFFFF 0%,#F6F1E6 100%);
+    color:var(--navy);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;
+    box-shadow:0 3px 8px -2px rgba(27,49,82,.16),inset 0 1.5px 0 rgba(255,255,255,.9);
+    transition:transform .12s,box-shadow .12s}
+  .btn.primary{background:linear-gradient(180deg,#2D4A77 0%,#1B3152 100%);color:#FFFDF8;border-color:#1B3152;
+    box-shadow:0 5px 14px -4px rgba(27,49,82,.42),inset 0 1.5px 0 rgba(255,255,255,.26)}
+  .btn.accent{background:linear-gradient(180deg,#F2C15A 0%,#E0A02B 100%);color:#2A1C00;border-color:#D89620;
+    box-shadow:0 5px 12px -4px rgba(224,160,43,.42),inset 0 1.5px 0 rgba(255,255,255,.45)}
+  .btn.sm{padding:6px 12px;font-size:12px;border-radius:999px}
+  .btn.danger{color:var(--coral);border-color:rgba(200,90,74,.28);background:linear-gradient(180deg,#FFF8F6 0%,#FDECE9 100%)}
+  .btn:active{transform:translateY(1px) scale(.98);box-shadow:0 1px 4px -1px rgba(27,49,82,.2)}
   .btn:disabled{opacity:.5;cursor:default}
 
   /* AI 추천 박스 */
@@ -323,7 +327,7 @@
       <p class="sub">컨설팅 피드백이나 느낀 점을 한꺼번에 붙여넣고 <b>자동 분류</b>를 누르면 잘한 점과 개선할 점(체크박스)으로 알아서 나눠져요.</p>
       <textarea id="reflectRaw" rows="3" placeholder="예: 1. 예시에서 구체화 필요함 / 2. 미소 유지되고 자신감 있어 보임 / 3. 답변 2분 50초"></textarea>
       <div class="btn-row" style="margin-bottom:12px">
-        <button class="btn sm primary" id="classifyReflectBtn">잘한 점 · 개선할 점 자동 분류</button>
+        <button class="btn primary" id="classifyReflectBtn">✨ 자동 분류</button>
       </div>
       <div class="fb-grid">
         <div>
@@ -1869,7 +1873,7 @@
     {
       target: function(){ return document.getElementById("classifyReflectBtn"); },
       title: "4. 성찰 자동 분류 & 달력 핵심 복기",
-      desc: "예시 메모를 [잘한 점 · 개선할 점 자동 분류]로 나눠 보세요!\n정리된 개선할 점 체크리스트와 수정 문장만 달력 탭에서 한눈에 볼 수 있어요.",
+      desc: "예시 메모를 [✨ 자동 분류] 알약 버튼으로 나눠 보세요!\n정리된 개선할 점 체크리스트와 수정 문장만 달력 탭에서 한눈에 볼 수 있어요.",
       prep: function(){
         var refEl = document.getElementById("reflectRaw");
         if(!refEl.value.trim()) refEl.value = DEMO_REFLECT;
