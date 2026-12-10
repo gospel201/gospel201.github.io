@@ -169,6 +169,38 @@
   .rev-input{margin-top:6px;background:#FFFCF2 !important;border:1px solid rgba(229,169,59,.55) !important;
     font-size:13px !important;padding:8px 10px !important;resize:none;overflow:hidden}
   .empty-sec{font-size:12px;color:var(--muted);padding:4px 0}
+  .sec-head .add-btns{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+  .icon-btn.add-src,.icon-btn.add-edit{padding:3px 9px;font-size:11.5px;font-weight:700;border-radius:999px;white-space:nowrap}
+  .icon-btn.add-src{background:#FFF;border-color:rgba(27,49,82,.2);color:var(--navy)}
+  .icon-btn.add-edit{background:#FFF6DC;border-color:rgba(229,169,59,.55);color:#7A5200}
+  .sent-edit{margin-top:0;font-size:13.5px;line-height:1.7;padding:8px 11px;border-radius:10px;
+    background:#FFF6DC;border:1px solid rgba(229,169,59,.55);color:#6E4900;cursor:text}
+  .sent-edit.empty{color:#A58646;border-style:dashed;background:#FFFBF0;font-size:12.5px}
+  .edit-only-bar{align-items:center}
+  .edit-only-bar .role-wrap{margin-right:0}
+
+  /* 전체 편집 ↔ 모아서 읽기 */
+  .view-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+  .view-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:999px;
+    background:#F2E9D8;border:1px solid var(--paper-line)}
+  .view-switch button{border:none;background:transparent;border-radius:999px;padding:5px 12px;
+    font-size:12.5px;font-weight:700;color:var(--navy-2);cursor:pointer;white-space:nowrap;transition:.14s}
+  .view-switch button.on{background:var(--navy);color:#FFFDF8;box-shadow:0 2px 7px rgba(27,49,82,.22)}
+  .read-timer{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 12px;padding:7px 9px;
+    background:linear-gradient(90deg,#F3EAD6 0%,#FAF7F0 100%);border:1px solid var(--paper-line);border-radius:12px}
+  .read-clock{font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:700;color:var(--navy);
+    letter-spacing:.4px;padding:0 4px;min-width:86px}
+  .read-clock.run{color:var(--coral)}
+  .read-timer .rt-label{font-size:11px;font-weight:800;color:var(--navy-2);margin-right:2px}
+  .read-script{padding:2px 2px 6px}
+  .read-sec{margin:0 0 18px}
+  .read-sec h3{display:flex;align-items:center;gap:7px;margin:0 0 7px;font-family:Hahmlet,serif;
+    font-size:14px;font-weight:700;color:var(--navy);letter-spacing:-.01em}
+  .read-num{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;
+    background:var(--yellow-soft);color:#6E4900;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700}
+  .read-line{margin:0 0 7px;font-size:14.5px;line-height:1.92;color:var(--navy);
+    word-break:keep-all;white-space:pre-wrap;letter-spacing:-.003em}
+  .read-line + .read-line{margin-top:0}
 
   /* 잘한점 & 개선점 */
   .fb-grid{display:grid;gap:10px}
@@ -479,6 +511,19 @@
           <button class="btn sm accent" id="learnSaveBtn">최종 저장 · AI 학습</button>
           <button class="btn sm" id="addEmptySecBtn" style="display:none">+ 항목</button>
         </div>
+      </div>
+      <div class="view-bar">
+        <div class="view-switch" id="viewSwitch" role="tablist" aria-label="보기 방식">
+          <button type="button" data-view="edit" class="on" role="tab" aria-selected="true">전체 편집</button>
+          <button type="button" data-view="read" role="tab" aria-selected="false">📖 모아서 읽기</button>
+        </div>
+      </div>
+      <div class="read-timer" id="readTimerBar" style="display:none">
+        <span class="rt-label">⏱ 연습</span>
+        <span class="read-clock" id="readClock">00:00</span>
+        <button class="btn sm" id="readToggleBtn" type="button">시작</button>
+        <button class="btn sm" id="readResetBtn" type="button">리셋</button>
+        <button class="btn sm" id="readFsBtn" type="button" title="전체 화면으로 시간 재기" aria-label="전체 화면으로 시간 재기" style="padding:5px 9px">⛶</button>
       </div>
       <div id="sectionsHost"></div>
     </div>
@@ -1140,6 +1185,9 @@
   var openRevKey = null;
   var openOrigEditKey = null;
   var openCondKey = null;
+  var readView = (function(){
+    try{ return localStorage.getItem("srp:view") === "read" ? "read" : "edit"; }catch(e){ return "edit"; }
+  })();
 
   document.addEventListener("click", function(e){
     if(!e.target.closest(".role-wrap") && openRoleKey !== null){
@@ -1148,8 +1196,60 @@
     }
   });
 
+  /* ---------- 전체 편집 ↔ 📖 모아서 읽기 ---------- */
+  function readLinesOf(sec){
+    var out = [];
+    (sec.items || []).forEach(function(it){
+      var t = ((it.revised || "").trim()) || ((it.orig || "").trim());
+      if(t) out.push(t);
+    });
+    return out;
+  }
+  function renderReadView(rec){
+    var host = document.getElementById("sectionsHost");
+    if(!host) return;
+    var secs = (rec.sections || []).filter(function(s){ return readLinesOf(s).length; });
+    if(!secs.length){
+      host.innerHTML = '<p class="empty-sec">아직 읽을 문장이 없어요. <b>전체 편집</b>에서 + 전사문·+ 수정문으로 문장을 넣어 주세요.</p>';
+      return;
+    }
+    host.innerHTML = "";
+    var wrap = document.createElement("div");
+    wrap.className = "read-script";
+    secs.forEach(function(sec, si){
+      var block = document.createElement("section");
+      block.className = "read-sec";
+      var h = document.createElement("h3");
+      h.innerHTML = '<span class="read-num">' + (si + 1) + "</span>" + esc(sec.slot);
+      block.appendChild(h);
+      readLinesOf(sec).forEach(function(t){
+        var p = document.createElement("p");
+        p.className = "read-line";
+        p.textContent = t;
+        block.appendChild(p);
+      });
+      wrap.appendChild(block);
+    });
+    host.appendChild(wrap);
+  }
+  function applyViewSwitch(){
+    var sw = document.getElementById("viewSwitch");
+    if(sw){
+      Array.prototype.forEach.call(sw.querySelectorAll("button[data-view]"), function(b){
+        var on = (b.dataset.view === readView);
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    var bar = document.getElementById("readTimerBar");
+    if(bar) bar.style.display = (readView === "read") ? "flex" : "none";
+    refreshReadBar();
+  }
+
   function renderSections(rec, tpl){
     var host = document.getElementById("sectionsHost");
+    applyViewSwitch();
+    if(readView === "read"){ renderReadView(rec); return; }
     var secs = rec.sections || [];
     if(!secs.length){
       host.innerHTML = '<p class="empty-sec">아직 정리된 내용이 없어요. 위에서 전사본을 넣어 정리하거나, 만능틀 탭에서 틀을 만들어 보세요.</p>';
@@ -1165,23 +1265,43 @@
       var head = document.createElement("div");
       head.className = "sec-head";
       head.innerHTML = "<b>" + esc(sec.slot) + "</b>";
+      var addWrap = document.createElement("span");
+      addWrap.className = "add-btns";
       var addBtn = document.createElement("button");
-      addBtn.className = "icon-btn";
-      addBtn.textContent = "+ 문장";
+      addBtn.type = "button";
+      addBtn.className = "icon-btn add-src";
+      addBtn.textContent = "+ 전사문";
+      addBtn.title = "원본 전사 문장을 넣어요";
       addBtn.addEventListener("click", function(){
         sec.items = sec.items || [];
         sec.items.push({orig: "", role: allowedRoles[0], revised: ""});
+        openRevKey = null;
         openOrigEditKey = si + ":" + (sec.items.length - 1);
         saveRecord(curDate, curMode, rec);
         renderSections(rec, tpl);
       });
-      head.appendChild(addBtn);
+      var addEditBtn = document.createElement("button");
+      addEditBtn.type = "button";
+      addEditBtn.className = "icon-btn add-edit";
+      addEditBtn.textContent = "+ 수정문";
+      addEditBtn.title = "원본 없이 수정 문장만 바로 넣어요";
+      addEditBtn.addEventListener("click", function(){
+        sec.items = sec.items || [];
+        sec.items.push({orig: "", role: allowedRoles[0], revised: "", editOnly: true});
+        openOrigEditKey = null;
+        openRevKey = si + ":" + (sec.items.length - 1);
+        saveRecord(curDate, curMode, rec);
+        renderSections(rec, tpl);
+      });
+      addWrap.appendChild(addBtn);
+      addWrap.appendChild(addEditBtn);
+      head.appendChild(addWrap);
       box.appendChild(head);
 
       var body = document.createElement("div");
       body.className = "sec-body";
       if(!sec.items || !sec.items.length){
-        body.innerHTML = '<div class="empty-sec">문장을 여기로 드래그하거나 + 문장을 눌러 추가하세요.</div>';
+        body.innerHTML = '<div class="empty-sec">문장을 여기로 드래그하거나 <b>+ 전사문</b> · <b>+ 수정문</b>을 눌러 추가하세요.</div>';
       } else {
         sec.items.forEach(function(item, ii){
           var key = si + ":" + ii;
@@ -1190,6 +1310,7 @@
           pair.dataset.si = si;
           pair.dataset.ii = ii;
 
+          var editOnly = !!item.editOnly;
           var curRole = item.role || allowedRoles[0];
           var origWrap = document.createElement("div");
           origWrap.className = "orig-wrap";
@@ -1232,7 +1353,12 @@
             return rWrap;
           }
 
-          if(openOrigEditKey === key || !item.orig){
+          if(editOnly){
+            var eoBar = document.createElement("div");
+            eoBar.className = "orig-wrap edit-only-bar";
+            eoBar.appendChild(buildRoleBadge());
+            origWrap = eoBar;
+          } else if(openOrigEditKey === key || !item.orig){
             var oBox = document.createElement("div");
             oBox.style.flex = "1";
             oBox.appendChild(buildRoleBadge());
@@ -1290,11 +1416,12 @@
           dragBtn.textContent = "⋮⋮";
           var editOrigBtn = document.createElement("button");
           editOrigBtn.className = "icon-btn";
-          editOrigBtn.title = "원본 문장 고치기";
+          editOrigBtn.title = editOnly ? "수정 문장 고치기" : "원본 문장 고치기";
           editOrigBtn.textContent = "✎";
           editOrigBtn.addEventListener("click", function(e){
             e.stopPropagation();
-            openOrigEditKey = (openOrigEditKey === key) ? null : key;
+            if(editOnly){ openRevKey = (openRevKey === key) ? null : key; }
+            else { openOrigEditKey = (openOrigEditKey === key) ? null : key; }
             renderSections(rec, tpl);
           });
           var del = document.createElement("button");
@@ -1379,7 +1506,7 @@
             var rev = document.createElement("textarea");
             rev.className = "rev-input";
             rev.rows = 1;
-            rev.placeholder = "수정 문장 적기 (더 나은 표현으로 고쳐 써 보세요)";
+            rev.placeholder = editOnly ? "수정 문장 입력..." : "수정 문장 적기 (더 나은 표현으로 고쳐 써 보세요)";
             rev.value = item.revised || "";
             rev.addEventListener("input", function(){
               item.revised = rev.value;
@@ -1388,6 +1515,17 @@
             });
             pair.appendChild(rev);
             setTimeout(function(){ autoGrow(rev); rev.focus(); }, 0);
+          } else if(editOnly){
+            var eBox = document.createElement("div");
+            var eTxt = (item.revised || "").trim();
+            eBox.className = "rev-box sent-edit" + (eTxt ? "" : " empty");
+            eBox.textContent = eTxt || "수정 문장을 입력하려면 눌러 주세요";
+            eBox.title = "눌러서 수정 문장 고치기";
+            eBox.addEventListener("click", function(){
+              openRevKey = key;
+              renderSections(rec, tpl);
+            });
+            pair.appendChild(eBox);
           } else if(item.revised){
             var rBox = document.createElement("div");
             rBox.className = "rev-box";
@@ -2306,6 +2444,7 @@
       refreshTimerFace();
       return;
     }
+    if(readRunning){ readStop(); refreshReadBar(); }
     if(timerTotal <= 0) resetTimer();
     if(timerTotal <= 0){ toast("구상·답변 시간을 먼저 정해 주세요"); return; }
     if(timerLeft <= 0) timerLeft = timerTotal;
@@ -2330,6 +2469,47 @@
     document.getElementById(id).addEventListener("input", resetTimer);
     document.getElementById(id).addEventListener("change", resetTimer);
   });
+
+  /* ---------- 모아서 읽기 연습 스톱워치 ---------- */
+  var READ_SEC = 0, readInt = null, readRunning = false, fsSource = "exam";
+  function refreshReadBar(){
+    var clock = document.getElementById("readClock");
+    if(clock){
+      clock.textContent = fmtClock(READ_SEC);
+      clock.className = "read-clock" + (readRunning ? " run" : "");
+    }
+    var btn = document.getElementById("readToggleBtn");
+    if(btn) btn.textContent = readRunning ? "일시정지" : (READ_SEC > 0 ? "계속" : "시작");
+    if(fsOpen && fsSource === "read") fsSync();
+  }
+  function readStop(){
+    if(readInt){ clearInterval(readInt); readInt = null; }
+    readRunning = false;
+  }
+  function readToggle(){
+    if(readRunning){ readStop(); refreshReadBar(); return; }
+    if(timerRunning){ stopTimerInt(); refreshTimerFace(); }
+    readRunning = true;
+    readInt = setInterval(function(){ READ_SEC += 1; refreshReadBar(); }, 1000);
+    refreshReadBar();
+  }
+  function readReset(){ readStop(); READ_SEC = 0; refreshReadBar(); }
+  var viewSwitchEl = document.getElementById("viewSwitch");
+  if(viewSwitchEl){
+    viewSwitchEl.addEventListener("click", function(e){
+      var b = e.target.closest("button[data-view]");
+      if(!b) return;
+      var next = b.dataset.view === "read" ? "read" : "edit";
+      if(next === readView){ return; }
+      readView = next;
+      try{ localStorage.setItem("srp:view", readView); }catch(err){}
+      if(readView !== "read") readStop();
+      renderSections(getRecord(curDate, curMode), activeTemplate(curMode, curDate));
+    });
+  }
+  document.getElementById("readToggleBtn").addEventListener("click", readToggle);
+  document.getElementById("readResetBtn").addEventListener("click", function(){ readReset(); });
+  document.getElementById("readFsBtn").addEventListener("click", function(){ openFsTimer("read"); });
 
   /* ---------- 전체 화면 타이머 (7세그먼트 LED) ---------- */
   var FS_SEGS = {
@@ -2396,6 +2576,18 @@
   }
   function fsSync(){
     if(!fsOpen) return;
+    if(fsSource === "read"){
+      fsDraw(fmtClock(READ_SEC));
+      fsBarFill.style.width = "0%";
+      fsPhaseEl.textContent = "모아서 읽기";
+      fsRegionEl.textContent = "연습 · 최종 대본 읽기";
+      fsStartBtn.textContent = readRunning ? "일시정지" : (READ_SEC > 0 ? "계속" : "시작");
+      fsStartBtn.className = "fs-btn" + (readRunning ? " on" : "");
+      fsStateEl.style.display = (!readRunning && READ_SEC > 0) ? "inline-flex" : "none";
+      fsEl.className = "fs-timer on" + (readRunning ? "" : " paused");
+      fsEl.setAttribute("aria-hidden", "false");
+      return;
+    }
     fsDraw(fmtClock(timerLeft));
     var pct = timerTotal > 0 ? Math.max(0, Math.min(100, (timerLeft / timerTotal) * 100)) : 100;
     fsBarFill.style.width = pct + "%";
@@ -2431,8 +2623,10 @@
     try{ if(fsWake && fsWake.release) fsWake.release(); }catch(e){}
     fsWake = null;
   }
-  function openFsTimer(){
+  function openFsTimer(src){
     if(fsOpen) return;
+    fsSource = (src === "read") ? "read" : "exam";
+    document.getElementById("fsDoneBtn").style.display = (fsSource === "read") ? "none" : "";
     fsOpen = true;
     fsLastStr = "";
     document.body.classList.add("fs-open");
@@ -2452,6 +2646,7 @@
     document.body.classList.remove("fs-open");
     fsReleaseScreen();
     refreshTimerFace();
+    if(readRunning){ readStop(); refreshReadBar(); }
   }
   function finishFsTimer(){
     var sec = timerElapsed();
@@ -2468,12 +2663,15 @@
     document.getElementById("timerFsBtn").addEventListener("click", openFsTimer);
     document.getElementById("fsCloseBtn").addEventListener("click", closeFsTimer);
     document.getElementById("fsDoneBtn").addEventListener("click", finishFsTimer);
-    fsStartBtn.addEventListener("click", toggleTimer);
-    document.getElementById("fsResetBtn").addEventListener("click", function(){ stopTimerInt(); resetTimer(); });
+    fsStartBtn.addEventListener("click", function(){ if(fsSource === "read") readToggle(); else toggleTimer(); });
+    document.getElementById("fsResetBtn").addEventListener("click", function(){
+      if(fsSource === "read"){ readReset(); return; }
+      stopTimerInt(); resetTimer();
+    });
     document.addEventListener("keydown", function(e){
       if(!fsOpen) return;
       if(e.key === "Escape"){ e.preventDefault(); closeFsTimer(); }
-      else if(e.key === " " || e.code === "Space"){ e.preventDefault(); toggleTimer(); }
+      else if(e.key === " " || e.code === "Space"){ e.preventDefault(); if(fsSource === "read") readToggle(); else toggleTimer(); }
     });
   }
   document.getElementById("rawInput").addEventListener("input", renderDiagnosis);
@@ -2815,8 +3013,9 @@
         if(condModesOn(curMode) && Array.isArray(it.condIds) && it.condIds.length){
           ctag = "<" + it.condIds.map(function(x){ return "조건 " + (x + 1); }).join("·") + "> ";
         }
-        if(it.orig && it.orig.trim()) out.push("  " + ctag + tag + it.orig.trim().replace(/\s*\n\s*/g, " "));
-        if(it.revised && it.revised.trim()) out.push("     → " + it.revised.trim().replace(/\s*\n\s*/g, " "));
+        var oT = (it.orig || "").trim(), rT = (it.revised || "").trim();
+        if(oT) out.push("  " + ctag + tag + oT.replace(/\s*\n\s*/g, " "));
+        if(rT) out.push((oT ? "     → " : "  " + ctag + tag) + rT.replace(/\s*\n\s*/g, " "));
       });
     });
     var good = getGoodItems(rec).filter(function(x){ return x && x.trim(); });
