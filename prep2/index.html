@@ -231,7 +231,7 @@
   /* 숫자·콜론을 하나의 SVG로 그려 화면 폭·높이에 맞춰 통째로 맞춤 (넘침 없음) */
   .fs-clock{display:block;width:100%;height:100%}
   /* 꺼진 세그먼트는 바탕과 같은 검정 → 잔상·번짐 없이 켜진 획만 또렷하게 */
-  .fs-seg{stroke:#000;stroke-width:10;stroke-linecap:round;fill:none}
+  .fs-seg{stroke:#000;stroke-width:9;stroke-linecap:round;fill:none}
   .fs-seg.on{stroke:#FF0000}
   .fs-dot{fill:#FF0000}
   .fs-timer.paused .fs-digits{opacity:.78}
@@ -2333,8 +2333,8 @@
 
   /* ---------- 전체 화면 타이머 (7세그먼트 LED) ---------- */
   var FS_SEGS = {
-    a: [15, 12, 45, 12], f: [10, 17, 10, 50], b: [50, 17, 50, 50],
-    g: [15, 55, 45, 55], e: [10, 60, 10, 93], c: [50, 60, 50, 93], d: [15, 98, 45, 98]
+    a: [14.5, 12, 45.5, 12], f: [10, 16.5, 10, 50.5], b: [50, 16.5, 50, 50.5],
+    g: [14.5, 55, 45.5, 55], e: [10, 59.5, 10, 93.5], c: [50, 59.5, 50, 93.5], d: [14.5, 98, 45.5, 98]
   };
   var FS_ON = {
     "0":"abcdef", "1":"bc", "2":"abged", "3":"abgcd", "4":"fgbc",
