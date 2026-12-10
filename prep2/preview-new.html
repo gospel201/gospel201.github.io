@@ -57,7 +57,7 @@
     box-shadow:inset 0 1px 2px rgba(27,49,82,.06);line-height:1.5;max-width:44vw;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .region-btn:active{background:var(--yellow-soft)}
-  .region-btn .rg-caret{font-size:9px;opacity:.65;flex:0 0 auto}
+  .region-btn .rg-caret{font-size:10px;opacity:.85;flex:0 0 auto;line-height:1}
   .region-panel{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:40;
     width:min(320px,calc(100vw - 64px));
     background:var(--paper);border:1px solid var(--paper-line);border-radius:14px;padding:10px;
@@ -212,7 +212,7 @@
   .cond-chip{display:inline-flex;align-items:center;gap:4px;background:#FFF;border:1px solid var(--paper-line);
     border-radius:999px;padding:2px 4px 2px 9px;font-size:11.5px;font-weight:700;color:var(--navy-2);max-width:100%}
   .cond-chip .cc-inp{border:none;background:transparent;padding:0;font-size:11.5px;font-weight:700;
-    color:inherit;width:96px;min-width:52px}
+    color:inherit;width:auto;min-width:52px;max-width:230px}
   .cond-chip .cc-inp:focus{box-shadow:none;outline:none}
   .cond-chip .cc-tog{border:none;background:#FAF7F0;border-radius:999px;width:20px;height:20px;
     display:grid;place-items:center;font-size:11px;cursor:pointer;padding:0;line-height:1;flex:0 0 auto}
@@ -2272,7 +2272,15 @@
       inp.className = "cc-inp";
       inp.value = c.text || "";
       inp.placeholder = "조건";
-      inp.addEventListener("input", function(){ c.text = inp.value; saveRecord(curDate, curMode, rec); });
+      function sizeCondInput(){
+        inp.style.width = Math.min(230, Math.max(56, (inp.value.length + 1) * 12 + 10)) + "px";
+      }
+      sizeCondInput();
+      inp.addEventListener("input", function(){
+        c.text = inp.value;
+        sizeCondInput();
+        saveRecord(curDate, curMode, rec);
+      });
       var tog = document.createElement("button");
       tog.type = "button";
       tog.className = "cc-tog";
