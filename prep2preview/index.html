@@ -227,13 +227,14 @@
     cursor:pointer;flex:0 0 auto}
   .fs-ico:active{background:rgba(255,0,0,.2)}
   .fs-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:1vh 0}
-  .fs-digits{font-size:min(68vh,37vw);height:1em;display:flex;align-items:center;justify-content:center;
-    gap:.035em;filter:drop-shadow(0 0 10px rgba(255,20,20,.5)) drop-shadow(0 0 44px rgba(255,0,0,.28))}
-  .fs-digits.wide{font-size:min(58vh,30vw)}
+  .fs-digits{font-size:min(76vh,35vw);height:1em;display:flex;align-items:center;justify-content:center;gap:.035em}
+  .fs-digits.wide{font-size:min(64vh,29vw)}
   .fs-digit{height:100%;width:auto;display:block;flex:0 0 auto}
-  .fs-seg{stroke:#260000;stroke-width:11;stroke-linecap:round;fill:none;transition:stroke .14s linear}
-  .fs-seg.on{stroke:#FF1414}
-  .fs-dot{fill:#FF1414}
+  .fs-seg{stroke:#3A0000;stroke-opacity:.38;stroke-width:11;stroke-linecap:round;fill:none;
+    transition:stroke .14s linear,stroke-opacity .14s linear}
+  .fs-seg.on{stroke:#FF1414;stroke-opacity:1;
+    filter:drop-shadow(0 0 7px rgba(255,20,20,.85)) drop-shadow(0 0 22px rgba(255,0,0,.45))}
+  .fs-dot{fill:#FF1414;filter:drop-shadow(0 0 7px rgba(255,20,20,.85)) drop-shadow(0 0 22px rgba(255,0,0,.45))}
   .fs-timer.paused .fs-digits{opacity:.6}
   .fs-timer.alert .fs-digits{animation:fsPulse 1s steps(2,start) infinite}
   @keyframes fsPulse{50%{opacity:.32}}
@@ -248,6 +249,40 @@
   .fs-btn:active{background:rgba(255,0,0,.2)}
   .fs-btn.on{background:rgba(255,0,0,.28);border-color:rgba(255,80,80,.65);color:#FFDCDC}
   .fs-btn.done{color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+
+  /* ---------- 출제 조건 (붙여넣기 · 자동 매칭) ---------- */
+  .cond-block{display:flex;flex-direction:column;gap:6px;margin:0 0 9px}
+  .cond-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .cond-head > b{font-size:11.5px;font-weight:800;color:var(--navy-2)}
+  .cond-sum{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;
+    background:rgba(27,49,82,.07);color:var(--muted)}
+  .cond-sum.ok{background:#F2FBF6;color:#17663D}
+  .cond-sum.warn{background:#FDF2F0;color:#8F261B}
+  .cond-paste{width:100%;border:1px dashed rgba(229,169,59,.65);background:#FFFDF6;border-radius:11px;
+    padding:8px 10px;font-size:12.5px;line-height:1.55;resize:vertical;min-height:52px;color:var(--navy-2)}
+  .cond-paste::placeholder{color:#B4A98F}
+  .cond-list{display:flex;flex-direction:column;gap:4px}
+  .cond-item{display:flex;align-items:center;gap:6px;border:1px solid var(--paper-line);border-radius:10px;
+    background:#FFF;padding:4px 6px}
+  .cond-item.ok{border-color:rgba(47,125,91,.32);background:#F7FCF9}
+  .cond-item.miss{border-color:rgba(200,90,74,.28);background:#FEF7F5}
+  .cond-no{flex:0 0 auto;min-width:17px;height:17px;border-radius:6px;background:var(--navy);color:var(--yellow-soft);
+    font-size:10.5px;font-weight:800;display:grid;place-items:center}
+  .cond-item .cc-inp{flex:1;border:none;background:transparent;font-size:12.5px;font-weight:600;
+    color:var(--navy-2);padding:2px 0;min-width:0;outline:none}
+  .cond-item .cc-hit{font-size:10px;color:var(--muted);font-weight:700;flex:0 0 auto}
+  .cond-badges{position:relative;display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+  .cond-badge{font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;background:var(--yellow-soft);
+    color:#734D00;border:1px solid rgba(229,169,59,.5);cursor:pointer}
+  .cond-badge.miss{background:#FDF2F0;color:#8F261B;border-color:rgba(200,90,74,.35)}
+  .cond-add{border:1px dashed var(--paper-line);background:transparent;color:var(--muted);border-radius:999px;
+    padding:1px 7px;font-size:10px;font-weight:800;cursor:pointer}
+  .cond-pop{position:absolute;left:0;top:calc(100% + 4px);z-index:46;background:var(--paper);
+    border:1px solid var(--paper-line);border-radius:10px;padding:7px;display:flex;flex-wrap:wrap;gap:4px;
+    box-shadow:0 10px 24px -12px rgba(27,49,82,.35);max-width:min(260px,80vw)}
+  .cond-pop button{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;
+    border:1px solid var(--paper-line);background:#FFF;color:var(--navy-2);cursor:pointer}
+  .cond-pop button.on{background:var(--navy);color:#FFFDF8;border-color:var(--navy)}
 
   .cond-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 8px}
   .cond-chip{display:inline-flex;align-items:center;gap:4px;background:#FFF;border:1px solid var(--paper-line);
@@ -413,7 +448,16 @@
         <button class="btn sm" id="timerResetBtn" type="button">리셋</button>
         <button class="btn sm" id="timerFsBtn" type="button" title="전체 화면 타이머" aria-label="전체 화면 타이머" style="padding:5px 9px">⛶</button>
       </div>
-      <div class="cond-row" id="condRow"></div>
+      <div class="cond-block">
+        <div class="cond-head">
+          <b>출제 조건</b>
+          <span class="cond-sum" id="condSum">조건 없음</span>
+          <button class="btn sm" id="condSplitBtn" type="button" style="padding:4px 10px">조건 분리</button>
+          <button class="btn sm" id="condRematchBtn" type="button" style="padding:4px 9px" title="문장과 조건을 다시 맞춰 봐요">다시 매칭</button>
+        </div>
+        <textarea class="cond-paste" id="condPaste" rows="2" placeholder="출제 조건을 그대로 붙여넣으세요. 예) 1. 동기유발에서 동화를 활용하여 2. &lt;자료1&gt;과 &lt;자료2&gt;를 비교하여 3. 모둠별 토의로 정리"></textarea>
+        <div class="cond-list" id="condRow"></div>
+      </div>
       <textarea id="rawInput" rows="4" placeholder="클로바노트 등 전사된 내용을 그대로 붙여넣어 주세요..."></textarea>
       <div class="dur-bar">
         <span style="font-weight:700;color:var(--navy-2)">⏱️ 답변 시간</span>
@@ -766,7 +810,8 @@
     var hasImp = Array.isArray(rec.improveItems) && rec.improveItems.some(function(x){ return x.text && x.text.trim(); });
     var hasDur = !!(rec.durationMin || rec.durationSec || rec.durationNote);
     var hasCond = Array.isArray(rec.conditions) && rec.conditions.some(function(c){ return c && c.text && c.text.trim(); });
-    var empty = !rec.raw && !rec.good && !hasGood && !rec.improve && !hasImp && !hasDur && !hasCond && (!rec.sections || !rec.sections.some(function(s){ return s.items && s.items.length; }));
+    var hasCondPaste = !!(rec.condPaste && rec.condPaste.trim());
+    var empty = !rec.raw && !rec.good && !hasGood && !rec.improve && !hasImp && !hasDur && !hasCond && !hasCondPaste && (!rec.sections || !rec.sections.some(function(s){ return s.items && s.items.length; }));
     if(empty) localStorage.removeItem("srp:rec:"+ds+":"+mode);
     else localStorage.setItem("srp:rec:"+ds+":"+mode, JSON.stringify(rec));
   }
@@ -1003,6 +1048,8 @@
     document.getElementById("durMin").value = rec.durationMin || "";
     document.getElementById("durSec").value = rec.durationSec || "";
     document.getElementById("durNote").value = rec.durationNote || "";
+    var pasteEl = document.getElementById("condPaste");
+    if(pasteEl) pasteEl.value = rec.condPaste || "";
     renderGoodList(rec);
     renderImproveList(rec);
     renderConditions(rec);
@@ -1219,6 +1266,7 @@
   var openRoleKey = null;
   var openRevKey = null;
   var openOrigEditKey = null;
+  var openCondKey = null;
 
   document.addEventListener("click", function(e){
     if(!e.target.closest(".role-wrap") && openRoleKey !== null){
@@ -1390,6 +1438,69 @@
           acts.appendChild(del);
           origWrap.appendChild(acts);
           pair.appendChild(origWrap);
+
+          /* 문장 ↔ 출제 조건 배지 */
+          var condList = getConditions(rec);
+          if(condList.length){
+            var cbWrap = document.createElement("div");
+            cbWrap.className = "cond-badges";
+            (item.condIds || []).forEach(function(ci){
+              var cc = condList[ci];
+              if(!cc) return;
+              var badge = document.createElement("span");
+              badge.className = "cond-badge" + (cc.ok === false ? " miss" : "");
+              badge.textContent = "조건 " + (ci + 1);
+              badge.title = (cc.text || "") + " (눌러서 연결 조건 고치기)";
+              badge.addEventListener("click", function(e){
+                e.stopPropagation();
+                openCondKey = (openCondKey === key) ? null : key;
+                renderSections(rec, tpl);
+              });
+              cbWrap.appendChild(badge);
+            });
+            var condAdd = document.createElement("button");
+            condAdd.type = "button";
+            condAdd.className = "cond-add";
+            condAdd.textContent = "+ 조건번호";
+            condAdd.addEventListener("click", function(e){
+              e.stopPropagation();
+              openCondKey = (openCondKey === key) ? null : key;
+              renderSections(rec, tpl);
+            });
+            cbWrap.appendChild(condAdd);
+            if(openCondKey === key){
+              var cpop = document.createElement("div");
+              cpop.className = "cond-pop";
+              condList.forEach(function(cc, ci){
+                if(!cc || !cc.text || !cc.text.trim()) return;
+                var tb = document.createElement("button");
+                tb.type = "button";
+                var on = (item.condIds || []).indexOf(ci) >= 0;
+                tb.className = on ? "on" : "";
+                tb.textContent = String(ci + 1);
+                tb.title = cc.text;
+                tb.addEventListener("click", function(e){
+                  e.stopPropagation();
+                  item.condIds = item.condIds || [];
+                  var at = item.condIds.indexOf(ci);
+                  if(at >= 0) item.condIds.splice(at, 1); else item.condIds.push(ci);
+                  item.condIds.sort(function(a, b){ return a - b; });
+                  var linked = false;
+                  secs.forEach(function(s2){ (s2.items || []).forEach(function(it2){
+                    if((it2.condIds || []).indexOf(ci) >= 0) linked = true;
+                  }); });
+                  cc.ok = linked;
+                  saveRecord(curDate, curMode, rec);
+                  renderConditions(rec);
+                  renderSections(rec, tpl);
+                  renderDiagnosis();
+                });
+                cpop.appendChild(tb);
+              });
+              cbWrap.appendChild(cpop);
+            }
+            pair.appendChild(cbWrap);
+          }
 
           if(openRevKey === key){
             var rev = document.createElement("textarea");
@@ -1640,6 +1751,14 @@
     if(!raw){ toast("전사본을 먼저 붙여넣어 주세요"); return; }
     var rec = getRecord(curDate, curMode);
     rec.raw = raw;
+    var pasteEl = document.getElementById("condPaste");
+    if(pasteEl && pasteEl.value.trim() && !getConditions(rec).some(function(c){ return c.text && c.text.trim(); })){
+      var clist = parseCondText(pasteEl.value);
+      if(clist.length){
+        rec.condPaste = pasteEl.value;
+        rec.conditions = clist.map(function(t){ return {text: t, ok: null}; });
+      }
+    }
     saveRecord(curDate, curMode, rec);
 
     var tpl = activeTemplate(curMode, curDate);
@@ -1686,8 +1805,11 @@
         return {orig: it.text || it, role: it.role || "", revised: ""};
       })};
     });
+    autoMatchConditions(rec);
     saveRecord(curDate, curMode, rec);
     renderSections(rec, activeTemplate(curMode, curDate));
+    renderConditions(rec);
+    renderDiagnosis();
   }
 
   function showRecommendation(slots, sections, raw){
@@ -2483,32 +2605,156 @@
   });
 
   /* ---------- 출제 조건 체크 ---------- */
+  // 붙여넣은 조건 텍스트를 개별 조건으로 나누기 (1. / 1) / ① / (가) / - / 줄바꿈)
+  function parseCondText(text){
+    var t = String(text || "").replace(/\r/g, "").trim();
+    if(!t) return [];
+    t = t.replace(/([^\n])\s*(?=(?:\d{1,2}\s*[.)]|[①-⑮]|\(\s*\d{1,2}\s*\)|\(\s*[가-힣]\s*\))\s*)/g, "$1\n");
+    var lines = t.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var headRe = /^(?:\d{1,2}\s*[.)\]:]|\(\s*\d{1,2}\s*\)|[①-⑮]|\(\s*[가-힣]\s*\)|[가-힣][.)]|[-•·*▪▫◦])\s*/;
+    var out = [];
+    lines.forEach(function(ln){
+      if(headRe.test(ln)){
+        var v = ln.replace(headRe, "").trim();
+        if(v) out.push(v);
+      } else if(out.length){
+        out[out.length - 1] += " " + ln;
+      } else {
+        out.push(ln);
+      }
+    });
+    return out.filter(function(x){ return x.length > 1; });
+  }
+
+  // 조건 문장 → 매칭 키워드 (교육 용어 동의어 + 2글자 이상 어간)
+  var COND_SYN = [
+    ["동기유발", ["동기유발", "동기 유발", "흥미", "호기심", "궁금", "관심", "도입", "문제 상황"]],
+    ["학습목표", ["학습목표", "학습 목표", "학습문제", "학습 문제", "성취기준", "도달점", "목표"]],
+    ["자료", ["자료1", "자료 1", "자료2", "자료 2", "자료3", "자료 3", "자료", "삽화", "그림", "도표", "사진", "영상"]],
+    ["발문", ["발문", "질문", "질의", "물어보"]],
+    ["확산적", ["확산적", "열린 질문", "다양한 생각", "여러 가지 생각", "창의적"]],
+    ["모둠", ["모둠", "소집단", "조별", "짝", "협동", "협력", "토의", "토론"]],
+    ["느린 학습자", ["느린 학습자", "어려움", "부진", "기초학력", "수준별", "개별", "맞춤", "지원"]],
+    ["정리", ["정리", "마무리", "차시예고", "차시 예고", "배운 점", "오늘 배운"]],
+    ["발표", ["발표", "공유", "나눔", "의견", "소감"]],
+    ["듣기", ["듣기 전", "듣기 중", "듣기 후", "듣기", "경청"]],
+    ["평가", ["평가", "관찰", "체크리스트", "루브릭", "피드백", "상호평가"]],
+    ["순회", ["순회", "지도", "개별 지도"]],
+    ["상호작용", ["상호작용", "소통", "의사소통", "대화", "반응"]],
+    ["쓰기", ["쓰기", "글쓰기", "기록", "일지", "메모"]],
+    ["산출물", ["발표 자료", "산출물", "작품", "결과물"]],
+    ["이유", ["이유", "왜냐하면", "때문", "근거"]]
+  ];
+  var COND_STOP = ["그리고", "그러나", "또는", "위하여", "위해", "대하여", "대해", "경우", "때문에", "하지만", "통하여", "통해", "등을", "등의", "있는", "없는", "하는", "되도록", "반드시", "제시하고", "설명하고", "활용하여", "활용한", "수업", "활동", "내용", "방법", "학생", "학생들이", "교사", "교사는"];
+  function condStem(w){
+    return w.replace(/(으로서|으로써|에서는|에게서|이라고|라고|하며|하여|하고|에서|에게|으로|부터|까지|보다|처럼|에는|에도|이나|거나|지만|는데|은|는|이|가|을|를|의|에|도|와|과|로|만)$/, "");
+  }
+  function condKeywords(text){
+    var t = String(text || "").toLowerCase();
+    var out = [];
+    function add(w){ w = (w || "").trim(); if(w.length >= 2 && out.indexOf(w) < 0) out.push(w); }
+    COND_SYN.forEach(function(pair){
+      var hit = pair[1].some(function(s){ return t.indexOf(s.toLowerCase()) >= 0; });
+      if(hit) pair[1].forEach(function(s){ add(s.toLowerCase()); });
+    });
+    t.split(/[^0-9a-z가-힣]+/).forEach(function(w){
+      if(!w || w.length < 2 || /^\d+$/.test(w)) return;
+      if(COND_STOP.indexOf(w) >= 0) return;
+      add(w);
+      var st = condStem(w);
+      if(st.length >= 2 && COND_STOP.indexOf(st) < 0) add(st);
+    });
+    return out;
+  }
+  function autoMatchConditions(rec){
+    var conds = getConditions(rec);
+    if(!conds.length) return;
+    var items = [];
+    (rec.sections || []).forEach(function(s){ (s.items || []).forEach(function(it){ items.push(it); }); });
+    if(!items.length){ conds.forEach(function(c){ if(c.text && c.text.trim()) c.ok = null; }); return; }
+    var plain = items.map(function(it){ return String(it.orig || "").replace(/\s+/g, "").toLowerCase(); });
+    var lists = conds.map(function(c){ return (c.text && c.text.trim()) ? condKeywords(c.text) : null; });
+    var df = {};
+    lists.forEach(function(list){
+      if(!list) return;
+      list.forEach(function(k){
+        var kk = k.replace(/\s+/g, "");
+        if(df[kk] === undefined){
+          var n = 0;
+          plain.forEach(function(p){ if(kk.length >= 2 && p.indexOf(kk) >= 0) n++; });
+          df[kk] = n;
+        }
+      });
+    });
+    var limit = Math.max(2, Math.ceil(items.length * 0.7));
+    lists = lists.map(function(list){
+      if(!list) return null;
+      var kept = list.filter(function(k){ return df[k.replace(/\s+/g, "")] <= limit; });
+      return kept.length ? kept : list;
+    });
+    items.forEach(function(it, ii){
+      it.condIds = [];
+      lists.forEach(function(list, ci){
+        if(!list) return;
+        for(var i = 0; i < list.length; i++){
+          var kk = list[i].replace(/\s+/g, "");
+          if(kk.length >= 2 && plain[ii].indexOf(kk) >= 0){ it.condIds.push(ci); break; }
+        }
+      });
+    });
+    conds.forEach(function(c, ci){
+      if(!(c.text && c.text.trim())){ c.ok = null; return; }
+      c.ok = items.some(function(it){ return (it.condIds || []).indexOf(ci) >= 0; });
+    });
+  }
+  function condHitCount(rec, idx){
+    var n = 0;
+    (rec.sections || []).forEach(function(s){ (s.items || []).forEach(function(it){
+      if((it.condIds || []).indexOf(idx) >= 0) n++;
+    }); });
+    return n;
+  }
+  function removeCondition(rec, idx){
+    rec.conditions.splice(idx, 1);
+    (rec.sections || []).forEach(function(s){ (s.items || []).forEach(function(it){
+      if(!Array.isArray(it.condIds)) return;
+      it.condIds = it.condIds.filter(function(x){ return x !== idx; })
+        .map(function(x){ return x > idx ? x - 1 : x; });
+    }); });
+  }
   function renderConditions(rec){
     var host = document.getElementById("condRow");
     if(!host) return;
     var cs = getConditions(rec);
+    var sum = condSummary(rec);
+    var sumEl = document.getElementById("condSum");
+    var filled = cs.filter(function(c){ return c.text && c.text.trim(); });
+    if(sumEl){
+      sumEl.textContent = filled.length ? ("⭕ " + sum.met + " / " + filled.length) : "조건 없음";
+      sumEl.className = "cond-sum" + (!filled.length ? "" : (sum.met === filled.length ? " ok" : " warn"));
+    }
     host.innerHTML = "";
-    var lab = document.createElement("span");
-    lab.style.cssText = "font-size:11px;font-weight:800;color:var(--muted)";
-    lab.textContent = "출제 조건";
-    host.appendChild(lab);
+    if(!cs.length){
+      host.innerHTML = '<p class="sub" style="margin:0;font-size:11.5px">조건을 붙여넣고 [조건 분리]를 누르거나 [전사본 자동 정리]를 누르면 문장과 자동으로 매칭해 드려요.</p>';
+      return;
+    }
     cs.forEach(function(c, idx){
-      var chip = document.createElement("span");
-      chip.className = "cond-chip" + (c.ok === true ? " ok" : (c.ok === false ? " miss" : ""));
+      var row = document.createElement("div");
+      row.className = "cond-item" + (c.ok === true ? " ok" : (c.ok === false ? " miss" : ""));
+      var no = document.createElement("span");
+      no.className = "cond-no";
+      no.textContent = String(idx + 1);
       var inp = document.createElement("input");
       inp.type = "text";
       inp.className = "cc-inp";
       inp.value = c.text || "";
-      inp.placeholder = "조건";
-      function sizeCondInput(){
-        inp.style.width = Math.min(230, Math.max(56, (inp.value.length + 1) * 12 + 10)) + "px";
-      }
-      sizeCondInput();
-      inp.addEventListener("input", function(){
-        c.text = inp.value;
-        sizeCondInput();
-        saveRecord(curDate, curMode, rec);
-      });
+      inp.placeholder = "조건 " + (idx + 1);
+      inp.addEventListener("input", function(){ c.text = inp.value; saveRecord(curDate, curMode, rec); });
+      inp.addEventListener("change", function(){ saveRecord(curDate, curMode, rec); renderConditions(rec); });
+      var hitEl = document.createElement("span");
+      hitEl.className = "cc-hit";
+      var hits = condHitCount(rec, idx);
+      hitEl.textContent = hits ? hits + "문장" : "";
       var tog = document.createElement("button");
       tog.type = "button";
       tog.className = "cc-tog";
@@ -2518,24 +2764,30 @@
         c.ok = (c.ok === true) ? false : true;
         saveRecord(curDate, curMode, rec);
         renderConditions(rec);
+        renderDiagnosis();
       });
       var del = document.createElement("button");
       del.type = "button";
       del.className = "cc-del";
       del.textContent = "×";
       del.addEventListener("click", function(){
-        rec.conditions.splice(idx, 1);
+        removeCondition(rec, idx);
         saveRecord(curDate, curMode, rec);
         renderConditions(rec);
+        renderSections(rec, activeTemplate(curMode, curDate));
+        renderDiagnosis();
       });
-      chip.appendChild(inp);
-      chip.appendChild(tog);
-      chip.appendChild(del);
-      host.appendChild(chip);
+      row.appendChild(no);
+      row.appendChild(inp);
+      row.appendChild(hitEl);
+      row.appendChild(tog);
+      row.appendChild(del);
+      host.appendChild(row);
     });
     var add = document.createElement("button");
     add.type = "button";
     add.className = "btn sm";
+    add.style.alignSelf = "flex-start";
     add.textContent = "+ 조건";
     add.addEventListener("click", function(){
       getConditions(rec).push({text: "", ok: null});
@@ -2546,6 +2798,48 @@
     });
     host.appendChild(add);
   }
+  function runCondSplit(silent){
+    var rec = getRecord(curDate, curMode);
+    var el = document.getElementById("condPaste");
+    var txt = el ? el.value : (rec.condPaste || "");
+    var list = parseCondText(txt);
+    if(!list.length){
+      if(!silent) toast("조건을 붙여넣어 주세요");
+      return false;
+    }
+    rec.condPaste = txt;
+    rec.conditions = list.map(function(t){ return {text: t, ok: null}; });
+    (rec.sections || []).forEach(function(s){ (s.items || []).forEach(function(it){ it.condIds = []; }); });
+    autoMatchConditions(rec);
+    saveRecord(curDate, curMode, rec);
+    if(!silent){
+      renderConditions(rec);
+      renderSections(rec, activeTemplate(curMode, curDate));
+      renderDiagnosis();
+      toast(list.length + "개 조건으로 나눴어요");
+    }
+    return true;
+  }
+  (function bindCondTools(){
+    var pasteEl = document.getElementById("condPaste");
+    if(!pasteEl) return;
+    pasteEl.addEventListener("input", function(){
+      var rec = getRecord(curDate, curMode);
+      rec.condPaste = pasteEl.value;
+      saveRecord(curDate, curMode, rec);
+    });
+    document.getElementById("condSplitBtn").addEventListener("click", function(){ runCondSplit(false); });
+    document.getElementById("condRematchBtn").addEventListener("click", function(){
+      var rec = getRecord(curDate, curMode);
+      if(!getConditions(rec).length){ toast("먼저 조건을 넣어 주세요"); return; }
+      autoMatchConditions(rec);
+      saveRecord(curDate, curMode, rec);
+      renderConditions(rec);
+      renderSections(rec, activeTemplate(curMode, curDate));
+      renderDiagnosis();
+      toast("문장과 조건을 다시 맞춰 봤어요");
+    });
+  })();
 
   /* ---------- 스터디 공유용 1초 복사 ---------- */
   function openCopyPanel(txt){
@@ -2641,7 +2935,11 @@
       items.forEach(function(it){
         var tag = "";
         try{ var def = findRoleDef(curMode, it.role); if(def && def.short) tag = "[" + def.short + "] "; }catch(e){}
-        if(it.orig && it.orig.trim()) out.push("  " + tag + it.orig.trim().replace(/\s*\n\s*/g, " "));
+        var ctag = "";
+        if(Array.isArray(it.condIds) && it.condIds.length){
+          ctag = "<" + it.condIds.map(function(x){ return "조건 " + (x + 1); }).join("·") + "> ";
+        }
+        if(it.orig && it.orig.trim()) out.push("  " + ctag + tag + it.orig.trim().replace(/\s*\n\s*/g, " "));
         if(it.revised && it.revised.trim()) out.push("     → " + it.revised.trim().replace(/\s*\n\s*/g, " "));
       });
     });
