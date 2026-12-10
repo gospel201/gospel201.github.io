@@ -57,7 +57,7 @@
     box-shadow:inset 0 1px 2px rgba(27,49,82,.06);line-height:1.5;max-width:44vw;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .region-btn:active{background:var(--yellow-soft)}
-  .region-btn .rg-caret{font-size:10px;opacity:.85;flex:0 0 auto;line-height:1}
+  .region-btn .rg-caret{font-size:7px;opacity:.8;flex:0 0 auto;line-height:1;transform:translateY(1px)}
   .region-panel{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:40;
     width:min(320px,calc(100vw - 64px));
     background:var(--paper);border:1px solid var(--paper-line);border-radius:14px;padding:10px;
@@ -331,7 +331,7 @@
       <div class="region-wrap" id="regionWrap">
         <button class="region-btn" id="regionBtn" type="button" aria-expanded="false" title="응시 지역 바꾸기">
           <span id="regionBtnLabel">경북</span>
-          <span class="rg-caret">▾</span>
+          <span class="rg-caret">▼</span>
         </button>
         <div class="region-panel" id="regionPanel"></div>
       </div>
