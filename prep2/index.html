@@ -230,8 +230,8 @@
   .fs-digits{width:100%;height:100%;display:block}
   /* 숫자·콜론을 하나의 SVG로 그려 화면 폭·높이에 맞춰 통째로 맞춤 (넘침 없음) */
   .fs-clock{display:block;width:100%;height:100%}
-  /* 꺼진 세그먼트는 바탕과 같은 검정 → 잔상·번짐 없이 켜진 획만 또렷하게 */
-  .fs-seg{stroke:#000;stroke-width:9;stroke-linecap:round;fill:none}
+  /* 꺼진 세그먼트는 아예 그리지 않음 → 잔상·번짐·겹침 없이 켜진 획만 또렷하게 */
+  .fs-seg{stroke:none;stroke-width:9;stroke-linecap:round;fill:none}
   .fs-seg.on{stroke:#FF0000}
   .fs-dot{fill:#FF0000}
   .fs-timer.paused .fs-digits{opacity:.78}
@@ -2363,14 +2363,18 @@
     }
     var on = FS_ON[ch] || "";
     Object.keys(FS_SEGS).forEach(function(k){
-      var s = FS_SEGS[k];
-      var ln = document.createElementNS(fsSVGNS, "line");
-      ln.setAttribute("x1", s[0]); ln.setAttribute("y1", s[1]);
-      ln.setAttribute("x2", s[2]); ln.setAttribute("y2", s[3]);
-      ln.setAttribute("class", on.indexOf(k) !== -1 ? "fs-seg on" : "fs-seg");
-      g.appendChild(ln);
+      if(on.indexOf(k) === -1) return;
+      g.appendChild(fsSegLine(k));
     });
     return g;
+  }
+  function fsSegLine(k){
+    var s = FS_SEGS[k];
+    var ln = document.createElementNS(fsSVGNS, "line");
+    ln.setAttribute("x1", s[0]); ln.setAttribute("y1", s[1]);
+    ln.setAttribute("x2", s[2]); ln.setAttribute("y2", s[3]);
+    ln.setAttribute("class", "fs-seg on");
+    return ln;
   }
   function fsDraw(str){
     if(str === fsLastStr) return;
