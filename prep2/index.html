@@ -226,12 +226,12 @@
     width:32px;height:32px;border-radius:50%;font-size:13px;line-height:1;display:grid;place-items:center;
     cursor:pointer;flex:0 0 auto}
   .fs-ico:active{background:rgba(255,0,0,.2)}
-  .fs-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:1vh 0}
-  .fs-digits{font-size:min(78vh,37vw);height:1em;display:flex;align-items:center;justify-content:center;gap:.035em}
-  .fs-digits.wide{font-size:min(64vh,29vw)}
-  .fs-digit{height:100%;width:auto;display:block;flex:0 0 auto}
+  .fs-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:1vh 2vw}
+  .fs-digits{width:100%;height:100%;display:block}
+  /* 숫자·콜론을 하나의 SVG로 그려 화면 폭·높이에 맞춰 통째로 맞춤 (넘침 없음) */
+  .fs-clock{display:block;width:100%;height:100%}
   /* 꺼진 세그먼트는 바탕과 같은 검정 → 잔상·번짐 없이 켜진 획만 또렷하게 */
-  .fs-seg{stroke:#000;stroke-width:11;stroke-linecap:round;fill:none;transition:stroke .12s linear}
+  .fs-seg{stroke:#000;stroke-width:10;stroke-linecap:round;fill:none}
   .fs-seg.on{stroke:#FF0000}
   .fs-dot{fill:#FF0000}
   .fs-timer.paused .fs-digits{opacity:.78}
@@ -2333,13 +2333,14 @@
 
   /* ---------- 전체 화면 타이머 (7세그먼트 LED) ---------- */
   var FS_SEGS = {
-    a: [11, 12, 49, 12], f: [9, 18, 9, 50], b: [51, 18, 51, 50],
-    g: [11, 55, 49, 55], e: [9, 60, 9, 92], c: [51, 60, 51, 92], d: [11, 98, 49, 98]
+    a: [15, 12, 45, 12], f: [10, 17, 10, 50], b: [50, 17, 50, 50],
+    g: [15, 55, 45, 55], e: [10, 60, 10, 93], c: [50, 60, 50, 93], d: [15, 98, 45, 98]
   };
   var FS_ON = {
     "0":"abcdef", "1":"bc", "2":"abged", "3":"abgcd", "4":"fgbc",
     "5":"afgcd", "6":"afgecd", "7":"abc", "8":"abcdefg", "9":"abcdfg"
   };
+  var FS_DIGIT_W = 60, FS_COLON_W = 20, FS_GAP = 4;
   var fsEl = document.getElementById("fsTimer");
   var fsDigitsEl = document.getElementById("fsDigits");
   var fsStartBtn = document.getElementById("fsStartBtn");
@@ -2348,47 +2349,46 @@
   var fsRegionEl = document.getElementById("fsRegion");
   var fsStateEl = document.getElementById("fsState");
   var fsLastStr = "", fsOpen = false, fsWake = null, fsSVGNS = "http://www.w3.org/2000/svg";
-  function fsDigitSvg(){
-    var svg = document.createElementNS(fsSVGNS, "svg");
-    svg.setAttribute("viewBox", "0 0 60 110");
-    svg.setAttribute("class", "fs-digit");
+  function fsGlyph(ch, x){
+    var g = document.createElementNS(fsSVGNS, "g");
+    g.setAttribute("transform", "translate(" + x + ",0)");
+    if(ch === ":"){
+      [38, 72].forEach(function(y){
+        var c = document.createElementNS(fsSVGNS, "circle");
+        c.setAttribute("cx", "10"); c.setAttribute("cy", y); c.setAttribute("r", "6.5");
+        c.setAttribute("class", "fs-dot");
+        g.appendChild(c);
+      });
+      return g;
+    }
+    var on = FS_ON[ch] || "";
     Object.keys(FS_SEGS).forEach(function(k){
       var s = FS_SEGS[k];
       var ln = document.createElementNS(fsSVGNS, "line");
       ln.setAttribute("x1", s[0]); ln.setAttribute("y1", s[1]);
       ln.setAttribute("x2", s[2]); ln.setAttribute("y2", s[3]);
-      ln.setAttribute("class", "fs-seg");
-      ln.setAttribute("data-seg", k);
-      svg.appendChild(ln);
+      ln.setAttribute("class", on.indexOf(k) !== -1 ? "fs-seg on" : "fs-seg");
+      g.appendChild(ln);
     });
-    return svg;
-  }
-  function fsColonSvg(){
-    var svg = document.createElementNS(fsSVGNS, "svg");
-    svg.setAttribute("viewBox", "0 0 20 110");
-    svg.setAttribute("class", "fs-digit");
-    [38, 72].forEach(function(y){
-      var c = document.createElementNS(fsSVGNS, "circle");
-      c.setAttribute("cx", "10"); c.setAttribute("cy", y); c.setAttribute("r", "6.5");
-      c.setAttribute("class", "fs-dot");
-      svg.appendChild(c);
-    });
-    return svg;
+    return g;
   }
   function fsDraw(str){
     if(str === fsLastStr) return;
     fsLastStr = str;
-    fsDigitsEl.className = "fs-digits" + (str.length > 5 ? " wide" : "");
-    fsDigitsEl.innerHTML = "";
+    var x = 0, cells = [];
     for(var i = 0; i < str.length; i++){
       var ch = str.charAt(i);
-      if(ch === ":"){ fsDigitsEl.appendChild(fsColonSvg()); continue; }
-      var svg = fsDigitSvg(), on = FS_ON[ch] || "";
-      Array.prototype.forEach.call(svg.childNodes, function(ln){
-        if(on.indexOf(ln.getAttribute("data-seg")) !== -1){ ln.setAttribute("class", "fs-seg on"); }
-      });
-      fsDigitsEl.appendChild(svg);
+      if(i) x += FS_GAP;
+      cells.push({ch: ch, x: x});
+      x += (ch === ":") ? FS_COLON_W : FS_DIGIT_W;
     }
+    var svg = document.createElementNS(fsSVGNS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + x + " 110");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    svg.setAttribute("class", "fs-clock");
+    cells.forEach(function(c){ svg.appendChild(fsGlyph(c.ch, c.x)); });
+    fsDigitsEl.innerHTML = "";
+    fsDigitsEl.appendChild(svg);
   }
   function fsSync(){
     if(!fsOpen) return;
