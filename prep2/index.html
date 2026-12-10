@@ -1850,7 +1850,7 @@
       title: "1. 예시 전사본을 자동 정리해 보세요!",
       desc: "위 칸에 체험용 예시 전사본을 넣어 뒀어요.\n네모칸으로 표시된 [전사본 자동 정리] 버튼을 직접 눌러 보세요!",
       prep: function(){
-        switchPage("write");
+        goTab("write");
         var rawEl = document.getElementById("rawInput");
         if(!rawEl.value.trim()) rawEl.value = DEMO_RAW;
       }
