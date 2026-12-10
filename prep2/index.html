@@ -267,9 +267,8 @@
         <span id="curDateLabel">2026-12-11</span>
         <button id="nextDay" aria-label="다음 날">›</button>
       </div>
-      <button class="btn sm" id="authBtn" title="Google 로그인으로 기록 동기화" style="border-radius:999px;padding:5px 10px">로그인</button>
-      <a class="btn sm" href="about.html" style="text-decoration:none">소개·FAQ</a>
       <button class="btn sm" id="helpBtn" title="사용 방법 보기" style="border-radius:999px;padding:5px 10px">?</button>
+      <button class="btn sm" id="settingsBtn" title="설정" style="border-radius:999px;padding:5px 10px">⚙️</button>
     </div>
   </header>
 
@@ -569,56 +568,42 @@
         panel.classList.remove("on");
         document.getElementById("regionBtn").setAttribute("aria-expanded","false");
       
+  /* ---------- 설정 모달 & 건의사항 ---------- */
+  (function initSettings(){
+    var modal = document.getElementById("settingsModal");
+    var openBtn = document.getElementById("settingsBtn");
+    var closeBtn = document.getElementById("closeSettingsBtn");
+    var sendBtn = document.getElementById("sendFeedbackBtn");
+    var fbInput = document.getElementById("feedbackInput");
+    if(!modal || !openBtn) return;
+    openBtn.addEventListener("click", function(){ modal.style.display = "flex"; });
+    closeBtn.addEventListener("click", function(){ modal.style.display = "none"; });
+    modal.addEventListener("click", function(e){ if(e.target === modal) modal.style.display = "none"; });
+    sendBtn.addEventListener("click", function(){
+      var txt = (fbInput.value || "").trim();
+      if(!txt){ toast("건의사항 내용을 입력해 주세요"); return; }
+      sendBtn.disabled = true;
+      var payload = { text: txt, mode: curMode, region: curRegion, at: new Date().toISOString() };
+      var done = function(){
+        fbInput.value = "";
+        sendBtn.disabled = false;
+        modal.style.display = "none";
+        toast("고마워요! 건의사항이 잘 전달됐어요");
+      };
+      if(window.firebase && firebase.apps && firebase.apps.length){
+        try{
+          firebase.firestore().collection("prep2_feedback").add(payload).then(done).catch(done);
+          return;
+        }catch(e){}
+      }
+      fetch("api/feedback", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      }).then(done).catch(done);
+    });
+  })();
 
-  /* ---------- 전 사용자 익명 공용 패턴 학습 (Firestore prep2_shared_learn) ---------- */
-  var sharedLearn = {};
-  function extractAnonCues(text){
-    var t = (text || "").trim();
-    if(!t) return [];
-    var cues = [];
-    var words = t.split(/\s+/).slice(0, 3);
-    if(words[0] && words[0].length >= 2) cues.push("H:" + words[0].replace(/[.,!?]/g,""));
-    if(words.length >= 2) cues.push("H2:" + words.slice(0,2).join(" ").replace(/[.,!?]/g,""));
-    var tail = t.replace(/[.,!?\s]+$/g, "").slice(-4);
-    if(tail.length >= 2) cues.push("T:" + tail);
-    var kws = ["첫째","둘째","셋째","넷째","그 이유","왜냐하면","때문에","구체적으로","예를 들어","이를 통해","기대","이상입니다","감사합니다","안녕하십니까","활동","정리","동기유발","질문","평가","상담","소통","협력"];
-    kws.forEach(function(k){ if(t.indexOf(k) !== -1) cues.push("K:" + k); });
-    return Array.from(new Set(cues)).slice(0, 8);
-  }
-  function loadSharedLearn(mode){
-    if(!window.firebase || !firebase.apps || !firebase.apps.length) return;
-    try{
-      var db = firebase.firestore();
-      db.collection("prep2_shared_learn").doc(mode).get().then(function(doc){
-        if(doc.exists) sharedLearn[mode] = doc.data() || {};
-      }).catch(function(){});
-    }catch(e){}
-  }
-  function pushSharedLearn(mode, sections, tplSlots){
-    if(!window.firebase || !firebase.apps || !firebase.apps.length) return;
-    try{
-      var db = firebase.firestore();
-      var inc = firebase.firestore.FieldValue.increment;
-      var upd = { totalSaves: inc(1) };
-      (tplSlots || []).forEach(function(sl){
-        if(sl && sl.id) upd["slotFreq." + sl.id.replace(/[.$/\[\]]/g,"_")] = inc(1);
-      });
-      (sections || []).forEach(function(sec){
-        var sid = (sec.slotId || "body").replace(/[.$/\[\]]/g,"_");
-        (sec.items || []).forEach(function(it){
-          var rid = (it.roleId || "key").replace(/[.$/\[\]]/g,"_");
-          var targetKey = sid + "__" + rid;
-          extractAnonCues(it.revised || it.original).forEach(function(c){
-            var safeC = c.replace(/[.$/\[\]]/g,"_");
-            upd["cueCounts." + safeC + "__" + targetKey] = inc(1);
-          });
-        });
-      });
-      db.collection("prep2_shared_learn").doc(mode).set(upd, { merge: true }).then(function(){
-        loadSharedLearn(mode);
-      }).catch(function(){});
-    }catch(e){}
-  }
 
   /* ---------- Firebase Google 로그인 & Firestore 동기화 ---------- */
   (function initWebSync(){
@@ -635,7 +620,10 @@
     }catch(e){}
     var auth = firebase.auth(), db = firebase.firestore();
     var curUser = null, syncTimer = null;
-    var btn = document.getElementById("authBtn");
+    var sBtn = document.getElementById("settingsAuthBtn");
+    var sDesc = document.getElementById("settingsAuthDesc");
+    if(sBtn) sBtn.style.display = "inline-flex";
+    if(sDesc) sDesc.textContent = "Google 계정으로 로그인하면 다른 기기에서도 복기 기록을 이어 볼 수 있어요.";
 
     function collectSrp(){
       var obj = {};
@@ -666,7 +654,8 @@
     auth.onAuthStateChanged(function(u){
       curUser = u;
       if(u){
-        btn.textContent = (u.displayName ? u.displayName.split(" ")[0] : "동기화됨") + " · 로그아웃";
+        if(sDesc) sDesc.textContent = (u.displayName || u.email || "Google 계정") + " 으로 동기화 중이에요.";
+        if(sBtn) sBtn.textContent = "로그아웃";
         db.collection("users").doc(u.uid).get().then(function(doc){
           if(doc.exists && doc.data().prep2Data){
             var d = doc.data().prep2Data;
@@ -678,11 +667,12 @@
           pushCloud();
         }).catch(function(){});
       } else {
-        btn.textContent = "로그인";
+        if(sDesc) sDesc.textContent = "Google 계정으로 로그인하면 다른 기기에서도 복기 기록을 이어 볼 수 있어요.";
+        if(sBtn) sBtn.textContent = "Google 로그인";
       }
     });
 
-    btn.addEventListener("click", function(){
+    if(sBtn) sBtn.addEventListener("click", function(){
       if(curUser){
         if(confirm("로그아웃할까요? (이 기기 기록은 남아요)")) auth.signOut();
       } else {
@@ -714,7 +704,6 @@
     }
   });
   function renderModes(){
-    loadSharedLearn(curMode);
     var host = document.getElementById("modeBar");
     host.innerHTML = "";
     var allowed = currentRegionObj().modes;
@@ -1325,34 +1314,10 @@
     var sents = jsSplitSentences(raw);
     var learned = [];
     try{ learned = JSON.parse(localStorage.getItem("srp:learned:"+mode) || "[]"); }catch(e){}
-    var sLearn = (sharedLearn[mode] && sharedLearn[mode].cueCounts) ? sharedLearn[mode].cueCounts : null;
     function matchL(t){
       var tl = t.toLowerCase().trim();
       for(var i=0;i<learned.length;i++){
         if(learned[i].phrase === tl) return learned[i];
-      }
-      return null;
-    }
-    function matchShared(t){
-      if(!sLearn) return null;
-      var cues = extractAnonCues(t);
-      var scores = {};
-      cues.forEach(function(c){
-        var prefix = c.replace(/[.$/\[\]]/g,"_") + "__";
-        Object.keys(sLearn).forEach(function(k){
-          if(k.indexOf(prefix) === 0){
-            var rest = k.slice(prefix.length);
-            scores[rest] = (scores[rest] || 0) + (Number(sLearn[k]) || 0);
-          }
-        });
-      });
-      var bestKey = null, bestScore = 0;
-      Object.keys(scores).forEach(function(k){
-        if(scores[k] > bestScore){ bestScore = scores[k]; bestKey = k; }
-      });
-      if(bestKey && bestScore >= 2){
-        var parts = bestKey.split("__");
-        if(parts.length === 2) return { slotId: parts[0], roleId: parts[1], score: bestScore };
       }
       return null;
     }
@@ -2010,5 +1975,38 @@
   renderWritePage();
 })();
 </script>
+
+<div class="modal-bg" id="settingsModal" style="display:none;position:fixed;inset:0;background:rgba(20,30,48,.38);backdrop-filter:blur(3px);z-index:1200;align-items:center;justify-content:center;padding:18px">
+  <div style="background:var(--paper);border:1px solid var(--line);border-radius:20px;max-width:440px;width:100%;padding:20px;box-shadow:0 18px 40px rgba(20,30,48,.22);max-height:85vh;overflow-y:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <h2 style="margin:0;font-family:Hahmlet,serif;font-size:18px">⚙️ 설정</h2>
+      <button class="icon-btn" id="closeSettingsBtn" type="button">닫기</button>
+    </div>
+
+    <div style="background:#FAF7F0;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:12px">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px">계정 · 기록 동기화</div>
+      <div id="settingsAuthDesc" style="font-size:12.5px;color:var(--navy-2);margin-bottom:8px">피클 미니앱에서는 자동으로 저장·동기화돼요.</div>
+      <button class="btn sm primary" id="settingsAuthBtn" type="button" style="display:none">Google 로그인</button>
+    </div>
+
+    <div style="background:#FAF7F0;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div>
+        <div style="font-weight:700;font-size:13.5px">소개 · 자주 묻는 질문</div>
+        <div style="font-size:12px;color:var(--navy-2)">앱 기능 안내와 FAQ 보기</div>
+      </div>
+      <a class="btn sm" href="about.html" style="text-decoration:none;flex-shrink:0">열기 ↗</a>
+    </div>
+
+    <div style="background:#FAF7F0;border:1px solid var(--line);border-radius:14px;padding:13px">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px">개선 방안 · 건의사항</div>
+      <div style="font-size:12px;color:var(--navy-2);margin-bottom:8px">불편한 점이나 추가됐으면 하는 기능을 적어 주세요. 같이 보고 바로 개선할게요!</div>
+      <textarea id="feedbackInput" rows="3" placeholder="예: 수업실연 발문 분류가 조금 더 세분화되면 좋겠어요" style="width:100%;margin-bottom:8px"></textarea>
+      <div style="display:flex;justify-content:flex-end">
+        <button class="btn sm primary" id="sendFeedbackBtn" type="button">건의사항 보내기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
