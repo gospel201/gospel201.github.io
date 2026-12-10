@@ -2289,11 +2289,25 @@
   var FILLER_KO = {"어":1,"음":1,"그":1,"이제":1,"약간":1,"좀":1,"그래서":1,"일단":1,"뭐":1};
   var FILLER_EN = {"um":1,"uh":1,"like":1,"actually":1};
   var FILLER_RE = /(you\s+know)|([A-Za-z][A-Za-z']*)|([\uAC00-\uD7A3]+)/gi;
-  function fillerKeyOf(m){
+  /* '그'는 뒤에 명사·대명사·조사가 붙어 수식하면 지시관형사라 군말이 아니다.
+     그, / 그... / 그·· 처럼 끊기거나 머뭇거림 낱말(뭐·음·어·저기…)이 오를 때만 군말로 본다. */
+  var GER_PUNCT_RE = /^[.,…·ㆍ~\-—–?!"'“”‘’\u3001\u3002\uFF0C()\[\]]/;
+  var GER_HESITATE_RE = /^(뭐|뭐지|뭐더라|뭐랄까|어|음|저기|이제|약간|좀|일단|그|이|저)(?=[\s,.;:…·~?!]|$)/;
+  function gerIsFiller(s, afterIdx){
+    var t = String(s || "").slice(afterIdx).replace(/^\s+/, "");
+    if(!t) return true;                       /* 문장 끝에 홀로 남은 그 */
+    if(GER_PUNCT_RE.test(t)) return true;     /* 그, / 그... / 그·· */
+    if(GER_HESITATE_RE.test(t)) return true;  /* 그 뭐지 / 그 음 … */
+    return false;                             /* 그 이유·그 학생·그 방법 … 지시관형사 */
+  }
+  function fillerKeyAt(s, m){
     if(!m || !m[0]) return null;
     if(m[1]) return "you know";
     if(m[2]){ var w = m[2].toLowerCase(); return FILLER_EN[w] ? w : null; }
-    if(m[3] && FILLER_KO[m[3]]) return m[3];
+    if(m[3] && FILLER_KO[m[3]]){
+      if(m[3] === "그" && !gerIsFiller(s, m.index + m[0].length)) return null;
+      return m[3];
+    }
     return null;
   }
   function scanFillers(text){
@@ -2301,7 +2315,7 @@
     FILLER_RE.lastIndex = 0;
     while((m = FILLER_RE.exec(s))){
       if(!m[0]){ FILLER_RE.lastIndex++; continue; }
-      var k = fillerKeyOf(m);
+      var k = fillerKeyAt(s, m);
       if(!k) continue;
       if(!counts[k]){ counts[k] = 0; order.push(k); }
       counts[k]++; total++;
@@ -2313,7 +2327,7 @@
     FILLER_RE.lastIndex = 0;
     while((m = FILLER_RE.exec(s))){
       if(!m[0]){ FILLER_RE.lastIndex++; continue; }
-      if(!fillerKeyOf(m)) continue;
+      if(!fillerKeyAt(s, m)) continue;
       out += esc(s.slice(last, m.index)) + '<span class="fill-hl">' + esc(m[0]) + "</span>";
       last = m.index + m[0].length;
     }
