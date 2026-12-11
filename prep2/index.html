@@ -3455,6 +3455,43 @@
 
 })();
 </script>
+<script>
+(function(){
+  if(typeof gtag !== "function") return;
+  var map = {
+    analyzeBtn: "전사본_자동정리",
+    learnSaveBtn: "최종저장_AI학습",
+    shareCopyBtn: "스터디_공유복사",
+    classifyReflectBtn: "성찰_자동분류",
+    condSplitBtn: "출제조건_분리",
+    condRematchBtn: "출제조건_다시매칭",
+    timerStartBtn: "타이머_시작",
+    timerFsBtn: "전체화면_타이머",
+    readToggleBtn: "모아서읽기_타이머",
+    readFsBtn: "모아서읽기_전체화면",
+    settingsAuthBtn: "Google_로그인버튼",
+    sendFeedbackBtn: "건의사항_전송",
+    sheetBtn: "시험장_요약본",
+    newTplBtn: "새_만능틀",
+    saveTplBtn: "만능틀_저장",
+    helpBtn: "가이드_도움말",
+    settingsBtn: "설정_열기"
+  };
+  document.addEventListener("click", function(e){
+    var btn = e.target && e.target.closest ? e.target.closest("button,[data-page],[data-mode],[data-vmode]") : null;
+    if(!btn) return;
+    if(btn.id && map[btn.id]){
+      gtag("event", "prep2_btn_click", { button_name: map[btn.id] });
+    } else if(btn.dataset && btn.dataset.page){
+      gtag("event", "prep2_tab_view", { tab_name: btn.dataset.page });
+    } else if(btn.dataset && btn.dataset.vmode){
+      gtag("event", "prep2_btn_click", { button_name: "보기모드_" + btn.dataset.vmode });
+    } else if(btn.dataset && btn.dataset.mode){
+      gtag("event", "prep2_mode_switch", { mode_name: btn.dataset.mode });
+    }
+  }, true);
+})();
+</script>
 
 
 </body>
