@@ -3297,6 +3297,7 @@
   function pushSharedLearn(mode, sections, tplSlots){
     if(!window.firebase || !firebase.apps || !firebase.apps.length) return;
     try{
+      if(!firebase.auth().currentUser) return;
       var db = firebase.firestore();
       var inc = firebase.firestore.FieldValue.increment;
       var upd = { totalSaves: inc(1) };
@@ -3391,7 +3392,21 @@
 
     if(sBtn) sBtn.addEventListener("click", function(){
       if(curUser){
-        if(confirm("로그아웃할까요? (이 기기 기록은 남아요)")) auth.signOut();
+        if(!confirm("로그아웃할까요?\n(클라우드에 저장되며, 보안을 위해 이 기기의 기록은 지워져요)")) return;
+        sBtn.disabled = true;
+        var clearLocalSrp = function(){
+          var toDel = [];
+          for(var i=0;i<localStorage.length;i++){
+            var k = localStorage.key(i);
+            if(k && k.indexOf("srp:") === 0 && k !== "srp:obDone") toDel.push(k);
+          }
+          toDel.forEach(function(k){ origRm(k); });
+        };
+        db.collection("users").doc(curUser.uid).set({ prep2Data: collectSrp() }, { merge: true }).catch(function(){}).finally(function(){
+          clearTimeout(syncTimer);
+          clearLocalSrp();
+          auth.signOut().finally(function(){ location.reload(); });
+        });
       } else {
         var prov = new firebase.auth.GoogleAuthProvider();
         auth.signInWithPopup(prov).catch(function(){ auth.signInWithRedirect(prov); });
