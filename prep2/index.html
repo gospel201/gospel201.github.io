@@ -3441,6 +3441,18 @@
       };
       if(window.firebase && firebase.apps && firebase.apps.length){
         try{
+          fetch("https://formsubmit.co/ajax/petra.appdev@gmail.com", {
+            method: "POST",
+            headers: {"Content-Type": "application/json", "Accept": "application/json"},
+            body: JSON.stringify({
+              _subject: "[임용 2차 복기 노트] 새 건의사항",
+              _captcha: "false",
+              내용: txt,
+              모드: curMode,
+              지역: curRegion,
+              시각: payload.at
+            })
+          }).catch(function(){});
           firebase.firestore().collection("prep2_feedback").add(payload).then(done).catch(done);
           return;
         }catch(e){}
