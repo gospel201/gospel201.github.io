@@ -293,12 +293,17 @@
     display:flex;flex-wrap:wrap;gap:5px;min-width:210px;max-width:280px}
   .role-pop.in-body{position:fixed;z-index:1550;min-width:220px;max-width:288px}
   .role-pop.in-body button{padding:6px 11px;font-size:12px}
-  .role-pop button{border:1px solid rgba(27,49,82,.14);border-radius:999px;padding:4px 10px;
+  .role-pop button{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(27,49,82,.14);border-radius:999px;padding:4px 10px;
     font-size:11.5px;font-weight:700;cursor:pointer}
+  .role-pop .rp-s{font-weight:800}
+  .role-pop .rp-n{font-weight:500;opacity:.68}
   .role-pop button.on{outline:2px solid var(--navy);outline-offset:1px}
   .orig-wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
   .orig-txt{font-size:13px;color:var(--navy);line-height:1.52;flex:1;white-space:pre-wrap;word-break:keep-all;
-    letter-spacing:-.004em;cursor:pointer;user-select:text;-webkit-user-select:text}
+    letter-spacing:-.004em;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .swipe-row.is-excluded .orig-body{text-decoration:line-through;color:#94A3B8;opacity:.75}
+  .swipe-row.is-excluded .role-badge{opacity:.52}
+  .swipe-row.is-excluded .rev-box{opacity:.42;text-decoration:line-through}
   .orig-edit{width:100%;border:1px solid var(--paper-line);border-radius:8px;padding:5px 8px;
     font-size:13px;line-height:1.55;background:#FFF;resize:none;overflow:hidden}
   .orig-acts{display:none}
@@ -332,11 +337,17 @@
   .view-switch button{border:none;background:transparent;border-radius:999px;padding:5px 10px;
     font-size:12.5px;font-weight:700;color:var(--navy-2);cursor:pointer;white-space:nowrap;transition:.14s}
   .view-switch button.on{background:var(--navy);color:#FFFDF8;box-shadow:0 2px 7px rgba(27,49,82,.22)}
-  .share-pill{display:inline-flex;align-items:center;gap:5px;flex:none;margin-left:auto;padding:6px 11px;border-radius:999px;
+  .view-actions{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+  .share-pill{display:inline-flex;align-items:center;gap:5px;flex:none;padding:6px 11px;border-radius:999px;
     border:1px solid rgba(229,169,59,.55);background:#FFF7DC;color:#6B4A12;font-size:12px;font-weight:800;
     cursor:pointer;white-space:nowrap;box-shadow:0 1px 3px rgba(27,49,82,.06)}
   .share-pill svg{width:13px;height:13px;flex:none}
   .share-pill:active{background:var(--yellow-soft);transform:scale(.98)}
+  .trash-pill{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border-radius:999px;
+    border:1px solid var(--paper-line);background:#FFFDF8;color:var(--muted);cursor:pointer;flex:none;
+    box-shadow:0 1px 3px rgba(27,49,82,.05);transition:background .15s,color .15s,border-color .15s,transform .12s}
+  .trash-pill svg{width:14px;height:14px;flex:none}
+  .trash-pill:active{background:#FFF3F0;color:var(--coral);border-color:rgba(216,95,77,.4);transform:scale(.96)}
   .read-timer{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 12px;padding:7px 9px;
     background:linear-gradient(90deg,#F3EAD6 0%,#FAF7F0 100%);border:1px solid var(--paper-line);border-radius:12px}
   .read-clock{font-variant-numeric:tabular-nums;font-size:17px;font-weight:700;color:var(--navy);
@@ -363,19 +374,23 @@
   .dur-bar input[type="number"]{width:56px;padding:5px 7px;text-align:center;border:1px solid var(--paper-line);
     border-radius:8px;background:#FFF;font-variant-numeric:tabular-nums;font-size:12.5px}
   .dur-bar input[type="text"]{flex:1;min-width:140px;padding:5px 9px;font-size:12.5px}
-  .good-list{display:grid;gap:5px}
+  .good-list,.imp-list{display:grid;gap:6px;min-height:44px;border-radius:10px;transition:background .15s,outline-color .15s}
+  .good-list.drop-target,.imp-list.drop-target{background:rgba(31,58,95,.055);outline:1.5px dashed rgba(31,58,95,.45);outline-offset:3px}
+  .reflect-drag-ghost{position:fixed;z-index:2500;pointer-events:none;opacity:.92;box-shadow:0 12px 26px rgba(15,23,42,.18);transform:scale(1.02)}
+  .swipe-row.dragging-src{opacity:.24}
+  .sec-card.drop-hover{outline:1.5px dashed rgba(31,58,95,.48);outline-offset:2px}
+  .sent-drop-line{height:3px;background:var(--navy);border-radius:3px;margin:2px 6px;pointer-events:none;box-shadow:0 0 0 2px rgba(31,58,95,.14)}
   .good-row{display:flex;align-items:center;gap:6px;background:#F4FBF7;border:1px solid rgba(47,125,91,.22);
     border-radius:9px;padding:5px 8px}
-  .good-row input{border:none;background:transparent;padding:2px 4px;font-size:13px;flex:1}
+  .good-row input{border:none;background:transparent;padding:2px 4px;font-size:13px;flex:1;min-width:0}
   .dot-g{width:8px;height:8px;border-radius:50%;background:var(--green)}
   .dot-i{width:8px;height:8px;border-radius:50%;background:var(--coral)}
-  .imp-list{display:grid;gap:6px}
   .imp-row{display:flex;align-items:center;gap:7px;background:#FFF;border:1px solid var(--paper-line);border-radius:10px;padding:6px 8px}
   .imp-row.done{background:#F3FBF6;border-color:rgba(47,125,91,.3)}
   .imp-chk{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--coral);background:#FFF;
     border-radius:7px;padding:2px 6px;font-size:11px;font-weight:700;color:var(--coral);cursor:pointer;flex:0 0 auto}
   .imp-row.done .imp-chk{background:var(--green);border-color:var(--green);color:#FFF}
-  .imp-row input{border:none;padding:2px 4px;font-size:13px;background:transparent;flex:1}
+  .imp-row input{border:none;padding:2px 4px;font-size:13px;background:transparent;flex:1;min-width:0}
   .imp-row.done input{text-decoration:line-through;color:var(--muted)}
   .cdot.imp{background:var(--coral)}
   .cdot.imp-done{background:var(--green)}
@@ -792,7 +807,7 @@
       <div class="coach-bar" id="coachBar"></div>
       <div class="btn-row">
         <button class="btn primary" id="analyzeBtn" title="전사본 자동 정리">정리</button>
-        <button class="btn sm" id="clearRawBtn">입력 비우기</button>
+        <button class="trash-pill" id="clearRawBtn" type="button" title="입력창 비우기" aria-label="입력창 비우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6"/><path d="M6.5 6l1 14a1.5 1.5 0 0 0 1.5 1.4h6a1.5 1.5 0 0 0 1.5-1.4l1-14"/><path d="M10 10.5v6"/><path d="M14 10.5v6"/></svg></button>
       </div>
       <div id="recArea"></div>
     </div>
@@ -809,7 +824,10 @@
           <button type="button" data-view="edit" class="on" role="tab" aria-selected="true">전체 편집</button>
           <button type="button" data-view="read" role="tab" aria-selected="false">📖 모아서 읽기</button>
         </div>
-        <button class="share-pill" id="shareCopyBtn" type="button" title="공부 인증 텍스트를 복사해요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>공부 인증</button>
+        <div class="view-actions">
+          <button class="share-pill" id="shareCopyBtn" type="button" title="공부 인증 텍스트를 복사해요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>공부 인증</button>
+          <button class="trash-pill" id="clearAllSecBtn" type="button" title="정리된 내용 전체 비우기" aria-label="정리된 내용 전체 비우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6"/><path d="M6.5 6l1 14a1.5 1.5 0 0 0 1.5 1.4h6a1.5 1.5 0 0 0 1.5-1.4l1-14"/><path d="M10 10.5v6"/><path d="M14 10.5v6"/></svg></button>
+        </div>
       </div>
       <div class="read-timer" id="readTimerBar" style="display:none">
         <span class="rt-label">⏱ 연습</span>
@@ -1140,38 +1158,42 @@
   var REGIONS = [
     {id:"common_plan", label:"공통 (부산·인천·울산·경남)",
      info:"심층 구상10+답변10 · 수업실연 15+15 · 영어 10+10",
-     modes:["interview_plan","interview_instant","interview_all","lesson_demo","eng_demo","eng_interview","eng_all"]},
+     modes:["interview_all","interview_plan","interview_instant","lesson_demo","eng_all","eng_demo","eng_interview"]},
     {id:"common_noplan", label:"공통 (강원·충남)",
      info:"심층 구상10+답변10 · 수업실연 15+15 · 영어 10+10",
-     modes:["interview_plan","interview_instant","interview_all","lesson_demo","eng_demo","eng_interview","eng_all"]},
+     modes:["interview_all","interview_plan","interview_instant","lesson_demo","eng_all","eng_demo","eng_interview"]},
     {id:"gyeongbuk", label:"경북",
      info:"심층 구상10+답변15(구상1+즉답3) · 수업실연 15+15 · 영어 10+10",
-     modes:["interview_plan","interview_instant","interview_all","lesson_demo","eng_demo","eng_interview","eng_all"]},
+     modes:["interview_all","interview_plan","interview_instant","lesson_demo","eng_all","eng_demo","eng_interview"]},
     {id:"seoul", label:"서울",
      info:"심층 구상10+답변5(평가실 분리) · 수업실연 20+20 · 영어 10+10",
-     modes:["interview_plan","interview_instant","interview_all","lesson_demo","lesson_reflect","eng_demo","eng_interview","eng_all"]},
+     modes:["interview_all","interview_plan","interview_instant","lesson_demo","lesson_reflect","eng_all","eng_demo","eng_interview"]},
     {id:"gyeonggi", label:"경기",
      info:"심층 구상15+답변15(구상3+즉답2) · 수업실연 20+20 · 영어 10+10",
-     modes:["interview_plan","interview_instant","interview_all","lesson_demo","eng_demo","eng_interview","eng_all"]},
+     modes:["interview_all","interview_plan","interview_instant","lesson_demo","eng_all","eng_demo","eng_interview"]},
     {id:"chungbuk", label:"충북",
      info:"심층 구상10+답변10(면접실 분리) · 수업실연 20+20 · 영어 10+10",
-     modes:["interview_plan","interview_instant","interview_all","lesson_demo","lesson_reflect","eng_demo","eng_interview","eng_all"]},
+     modes:["interview_all","interview_plan","interview_instant","lesson_demo","lesson_reflect","eng_all","eng_demo","eng_interview"]},
     {id:"daegu", label:"대구",
      info:"심층 구상10+답변10(구상1+즉답2) · 수업실연 25+25 · 영어 10+10",
-     modes:["interview_plan","interview_instant","interview_all","lesson_demo","eng_demo","eng_interview","eng_all"]}
+     modes:["interview_all","interview_plan","interview_instant","lesson_demo","eng_all","eng_demo","eng_interview"]}
   ];
   var ALL_MODES = {
+    interview_all: "심층 · 통합(구상+즉답)",
     interview_plan: "심층 · 구상형",
     interview_instant: "심층 · 즉답형",
-    interview_all: "심층 · 통합(구상+즉답)",
-    lesson_design: "수업설계 발표",
     lesson_demo: "수업실연",
+    lesson_design: "수업설계 발표",
     lesson_reflect: "수업·자기성찰",
+    eng_all: "영어 · 통합(실연+면접)",
     eng_demo: "영어 · 수업실연",
-    eng_interview: "영어 · 면접",
-    eng_all: "영어 · 통합(실연+면접)"
+    eng_interview: "영어 · 면접"
   };
   var MODES = Object.keys(ALL_MODES).map(function(id){ return {id:id, label:ALL_MODES[id]}; });
+  window.__dragLock = false;
+  window.addEventListener("touchmove", function(e){
+    if(window.__dragLock && e.cancelable) e.preventDefault();
+  }, {passive: false});
   /* 1단 대분류 탭 · 2단 세부 칩 */
   var GROUP_ORDER = ["interview", "lesson", "eng"];
   var GROUP_LABEL = {interview:"심층", lesson:"수업실연", eng:"영어"};
@@ -1190,9 +1212,9 @@
     common_plan:   {interview:"interview_all",   lesson:"lesson_demo", eng:"eng_all"},
     common_noplan: {interview:"interview_all",   lesson:"lesson_demo", eng:"eng_all"},
     gyeongbuk:     {interview:"interview_all",   lesson:"lesson_demo", eng:"eng_all"},
-    seoul:         {interview:"interview_plan",  lesson:"lesson_demo", eng:"eng_all"},
+    seoul:         {interview:"interview_all",   lesson:"lesson_demo", eng:"eng_all"},
     gyeonggi:      {interview:"interview_all",   lesson:"lesson_demo", eng:"eng_all"},
-    chungbuk:      {interview:"interview_plan",  lesson:"lesson_demo", eng:"eng_all"},
+    chungbuk:      {interview:"interview_all",   lesson:"lesson_demo", eng:"eng_all"},
     daegu:         {interview:"interview_all",   lesson:"lesson_demo", eng:"eng_all"}
   };
   /* 구+즉 / 수+면 — 전용 만능틀이 없으면 두 틀을 합쳐 쓴다 */
@@ -1915,6 +1937,123 @@
     area.appendChild(box);
   }
 
+  function attachReflectDrag(row, fromType, idx){
+    row.addEventListener("pointerdown", function(e){
+      if(e.target.closest("button")) return;
+      if(e.button && e.button !== 0) return;
+      var startX = e.clientX, startY = e.clientY;
+      var dragging = false, ghost = null, lp = null;
+      var targetType = null;
+      var goodHost = document.getElementById("goodListHost");
+      var impHost = document.getElementById("improveListHost");
+
+      function updateTarget(cx, cy){
+        var els = document.elementsFromPoint ? document.elementsFromPoint(cx, cy) : [];
+        targetType = null;
+        for(var i = 0; i < els.length; i++){
+          if(els[i] === goodHost || (els[i].closest && els[i].closest("#goodListHost"))){ targetType = "good"; break; }
+          if(els[i] === impHost || (els[i].closest && els[i].closest("#improveListHost"))){ targetType = "improve"; break; }
+        }
+        if(goodHost) goodHost.classList.toggle("drop-target", targetType === "good" && fromType !== "good");
+        if(impHost) impHost.classList.toggle("drop-target", targetType === "improve" && fromType !== "improve");
+      }
+
+      lp = setTimeout(function(){
+        lp = null;
+        dragging = true;
+        window.__dragLock = true;
+        document.body.style.overflow = "hidden";
+        if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        if(navigator.vibrate) navigator.vibrate(14);
+        var rect = row.getBoundingClientRect();
+        ghost = row.cloneNode(true);
+        ghost.classList.add("reflect-drag-ghost");
+        ghost.style.width = rect.width + "px";
+        ghost.style.left = rect.left + "px";
+        ghost.style.top = rect.top + "px";
+        document.body.appendChild(ghost);
+        row.style.opacity = "0.35";
+        try{ row.setPointerCapture(e.pointerId); }catch(err){}
+      }, 300);
+
+      function moveAt(cx, cy){
+        var dx = cx - startX, dy = cy - startY;
+        if(!dragging){
+          if(Math.hypot(dx, dy) > 10 && lp){ clearTimeout(lp); lp = null; }
+          return;
+        }
+        if(ghost){
+          var rect0 = row.getBoundingClientRect();
+          ghost.style.left = (rect0.left + dx) + "px";
+          ghost.style.top = (rect0.top + dy) + "px";
+        }
+        updateTarget(cx, cy);
+      }
+
+      function onMove(ev){
+        if(dragging && ev.cancelable) ev.preventDefault();
+        moveAt(ev.clientX, ev.clientY);
+      }
+      function onTouchMove(ev){
+        if(!dragging) return;
+        if(ev.cancelable) ev.preventDefault();
+        var t = ev.touches && ev.touches[0];
+        if(t) moveAt(t.clientX, t.clientY);
+      }
+
+      function cleanup(){
+        if(lp){ clearTimeout(lp); lp = null; }
+        window.__dragLock = false;
+        document.body.style.overflow = "";
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onCancel);
+        window.removeEventListener("touchmove", onTouchMove);
+        window.removeEventListener("touchend", onUp);
+        window.removeEventListener("touchcancel", onUp);
+        if(ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        row.style.opacity = "";
+        if(goodHost) goodHost.classList.remove("drop-target");
+        if(impHost) impHost.classList.remove("drop-target");
+      }
+
+      function onCancel(){
+        if(dragging) return; /* 터치 드래그 중 pointercancel 무시, touchend가 처리 */
+        cleanup();
+      }
+
+      function onUp(){
+        var dst = targetType;
+        var wasDragging = dragging;
+        cleanup();
+        if(!wasDragging || !dst || dst === fromType) return;
+        var rec = getRecord(curDate, curMode);
+        rec.goodItems = getGoodItems(rec);
+        rec.improveItems = getImproveItems(rec);
+        if(fromType === "good" && dst === "improve"){
+          var movedG = rec.goodItems.splice(idx, 1)[0] || "";
+          rec.improveItems.push({text: movedG, done: false, doneDate: ""});
+          toast("개선할 점으로 옮겼어요");
+        } else if(fromType === "improve" && dst === "good"){
+          var movedI = rec.improveItems.splice(idx, 1)[0];
+          rec.goodItems.push(movedI ? (movedI.text || "") : "");
+          toast("잘한 점으로 옮겼어요");
+        }
+        delete rec.good; delete rec.improve;
+        saveRecord(curDate, curMode, rec);
+        renderGoodList(rec);
+        renderImproveList(rec);
+      }
+
+      window.addEventListener("pointermove", onMove, {passive: false});
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onCancel);
+      window.addEventListener("touchmove", onTouchMove, {passive: false});
+      window.addEventListener("touchend", onUp);
+      window.addEventListener("touchcancel", onUp);
+    });
+  }
+
   function renderGoodList(rec){
     var host = document.getElementById("goodListHost");
     if(!host) return;
@@ -1928,6 +2067,8 @@
     items.forEach(function(tx, idx){
       var row = document.createElement("div");
       row.className = "good-row";
+      attachReflectDrag(row, "good", idx);
+
       var inp = document.createElement("input");
       inp.type = "text"; inp.value = tx || ""; inp.placeholder = "잘한 점 한 문장...";
       inp.addEventListener("input", function(){
@@ -1967,8 +2108,8 @@
     rec.improveItems = getImproveItems(rec);
 
     var lines = txt.split(/[\r\n]+/).map(function(l){ return l.trim(); }).filter(Boolean);
-    var impPat = /(필요|중요|보완|고치|안\s*씀|하지\s*말|대신|관리하기|해야|할\s*것|부족|두루뭉실|아쉬|빠뜨|겹쳐|만들기|들어주기|구체화|연습|줄이|늘리|주의|조심)/;
-    var goodPat = /(유지|여유|자신감|잘했|잘\s*살|좋았|좋음|깔끔|안정|자연스럽|명확|적절|칭찬|훌륭|성공|성장|개선됨)/;
+    var impPat = /(필요|중요|보완|고치|안\s*씀|하지\s*말|대신|관리하기|해야|할\s*것|부족|두루뭉실|아쉬|빠뜨|겹쳐|만들기|들어주기|구체화|연습|줄이|늘리|주의|조심|좋았는데|좋았으나|좋지만|아닌\s*것\s*같|애매|헷갈|부정확)/;
+    var goodPat = /(good|굿|나이스|nice|great|best|괜찮|유지|여유|자신감|잘했|잘\s*살|잘\s*함|잘\s*됨|좋았|좋음|깔끔|안정|자연스럽|명확|적절|칭찬|훌륭|성공|성장|개선됨)/i;
     var timeLinePat = /(\d+\s*['분]\s*\d*|\d+\s*초)/;
 
     var addedG = 0, addedI = 0;
@@ -2007,6 +2148,7 @@
     items.forEach(function(it, idx){
       var row = document.createElement("div");
       row.className = "imp-row" + (it.done ? " done" : "");
+      attachReflectDrag(row, "improve", idx);
 
       var chk = document.createElement("button");
       chk.type = "button";
@@ -2174,6 +2316,7 @@
   function readLinesOf(sec){
     var out = [];
     (sec.items || []).forEach(function(it){
+      if(it.skipRevised) return;
       var t = ((it.revised || "").trim()) || ((it.orig || "").trim());
       if(t) out.push(t);
     });
@@ -2243,8 +2386,8 @@
   }
   function openSentenceEdit(rec, tpl, si, ii){
     swipeTipDone();
-    openOrigEditKey = null;
-    openRevKey = si + ":" + ii;
+    openRevKey = null;
+    openOrigEditKey = si + ":" + ii;
     renderSections(rec, tpl);
   }
   function moveSentenceBy(rec, tpl, si, ii, dir){
@@ -2605,6 +2748,30 @@
   }
 
   /* 칸 하나를 지우고 3초 넘게 [되돌리기]로 되살릴 수 있게 한다 */
+  var clearAllSecBtn = document.getElementById("clearAllSecBtn");
+  if(clearAllSecBtn){
+    clearAllSecBtn.addEventListener("click", function(){
+      var rec = getRecord(curDate, curMode);
+      var secs = rec.sections || [];
+      var hasAny = secs.some(function(s){ return s.items && s.items.length; }) || secs.length > 0;
+      if(!hasAny){ toast("비울 내용이 없어요"); return; }
+      var prevSections = JSON.parse(JSON.stringify(secs));
+      rec.sections = [];
+      titleEditIdx = -1;
+      openRevKey = null; openOrigEditKey = null;
+      saveRecord(curDate, curMode, rec);
+      renderSections(rec);
+      if(typeof updateCounts === "function") updateCounts();
+      toast("정리된 내용을 모두 비웠어요", "되돌리기", function(){
+        rec.sections = prevSections;
+        saveRecord(curDate, curMode, rec);
+        renderSections(rec);
+        if(typeof updateCounts === "function") updateCounts();
+        toast("정리된 내용을 되살렸어요");
+      });
+    });
+  }
+
   function deleteSection(rec, tpl, si){
     var secs = (rec && rec.sections) || [];
     if(!secs[si]) return;
@@ -2769,6 +2936,7 @@
       var box = document.createElement("div");
       box.className = "sec-card" + (sp.seg ? " tone-" + segColorIdx(sp.seg) : "");
       box.dataset.si = si;
+      box.dataset.si = si;
       var head = document.createElement("div");
       head.className = "sec-head";
       var headEdit = document.createElement("div");
@@ -2825,7 +2993,7 @@
         sec.items.forEach(function(item, ii){
           var key = si + ":" + ii;
           var row = document.createElement("div");
-          row.className = "swipe-row";
+          row.className = "swipe-row" + (item.skipRevised ? " is-excluded" : "");
           row.dataset.si = si;
           row.dataset.ii = ii;
 
@@ -2872,7 +3040,7 @@
                 var rb = document.createElement("button");
                 rb.type = "button";
                 rb.className = "rc-" + ((d.color || 0) % 12) + (d.name === curRole ? " on" : "");
-                rb.textContent = d.short + " " + d.name;
+                rb.innerHTML = '<span class="rp-s">' + esc(d.short) + '</span><span class="rp-n">' + esc(d.name) + '</span>';
                 rb.addEventListener("click", function(e){
                   e.stopPropagation();
                   item.role = d.name;
@@ -2944,24 +3112,34 @@
             oTxtBody.className = "orig-body";
             oTxtBody.innerHTML = hlFillers(item.orig);
             oTxt.appendChild(oTxtBody);
-            var lastTap = 0;
+            var tapTimer = null, tapMoved = false, tapStartX = 0, tapStartY = 0;
             function toggleRev(){
               openOrigEditKey = null;
               openRevKey = (openRevKey === key) ? null : key;
               renderSections(rec, tpl);
             }
-            oTxt.addEventListener("touchend", function(e){
-              if(e.target.closest(".role-wrap")) return;
-              var now = Date.now();
-              if(now - lastTap < 340){
-                e.preventDefault();
-                toggleRev();
-              }
-              lastTap = now;
+            function toggleExclude(){
+              item.skipRevised = !item.skipRevised;
+              saveRecord(curDate, curMode, rec);
+              renderSections(rec, tpl);
+            }
+            oTxt.addEventListener("pointerdown", function(e){
+              tapMoved = false; tapStartX = e.clientX; tapStartY = e.clientY;
             });
-            oTxt.addEventListener("dblclick", function(e){
-              if(e.target.closest(".role-wrap")) return;
-              toggleRev();
+            oTxt.addEventListener("pointermove", function(e){
+              if(Math.hypot(e.clientX - tapStartX, e.clientY - tapStartY) > 8) tapMoved = true;
+            });
+            oTxt.addEventListener("click", function(e){
+              if(e.target.closest(".role-wrap") || tapMoved || lock) return;
+              if(tapTimer){
+                clearTimeout(tapTimer); tapTimer = null;
+                toggleRev();
+              } else {
+                tapTimer = setTimeout(function(){
+                  tapTimer = null;
+                  toggleExclude();
+                }, 240);
+              }
             });
             origWrap.appendChild(oTxt);
           }
@@ -3051,19 +3229,6 @@
               }
             });
             revWrap.appendChild(rev);
-            if(!editOnly && item.orig){
-              var altBtn = document.createElement("button");
-              altBtn.type = "button";
-              altBtn.className = "edit-alt";
-              altBtn.textContent = "전사문 고치기";
-              altBtn.addEventListener("click", function(e){
-                e.stopPropagation();
-                openRevKey = null;
-                openOrigEditKey = key;
-                renderSections(rec, tpl);
-              });
-              revWrap.appendChild(altBtn);
-            }
             pair.appendChild(revWrap);
             setTimeout(function(){ autoGrow(rev); rev.focus(); }, 0);
           } else if(editOnly){
@@ -3088,14 +3253,59 @@
             pair.appendChild(rBox);
           }
 
-          /* ---------- 좌우 스와이프(← 삭제 / → 수정) + 길게 눌러 문장 옵션 ---------- */
+          /* ---------- 좌우 스와이프(← 삭제 / → 수정) + 꾹 눌러 위아래 드래그 이동 ---------- */
           var SWIPE_AT = 72, DX_LOCK = 12;
-          var sx = 0, sy = 0, dx = 0, lock = 0, active = false, lpTimer = null, opted = false;
+          var sx = 0, sy = 0, dx = 0, lock = 0, active = false, lpTimer = null;
+          var dragGhost = null, dropLine = null, dropTarget = null, dragBaseRect = null;
 
           function dropSwipe(){
             row.classList.remove("swiping", "will-del", "will-edit");
             pair.style.transform = "";
             dx = 0; lock = 0; active = false;
+          }
+          function clearSentDrag(){
+            window.__dragLock = false;
+            document.body.style.overflow = "";
+            row.classList.remove("dragging-src");
+            if(dragGhost && dragGhost.parentNode) dragGhost.parentNode.removeChild(dragGhost);
+            dragGhost = null;
+            if(dropLine && dropLine.parentNode) dropLine.parentNode.removeChild(dropLine);
+            dropLine = null;
+            document.querySelectorAll("#sectionsHost .sec-card.drop-hover").forEach(function(el){ el.classList.remove("drop-hover"); });
+            dropTarget = null;
+          }
+          function updateSentDrop(cx, cy){
+            var cards = Array.prototype.slice.call(document.querySelectorAll("#sectionsHost .sec-card"));
+            var chosenCard = null, minCardDist = 1e9;
+            cards.forEach(function(c){
+              var r = c.getBoundingClientRect();
+              if(cy >= r.top && cy <= r.bottom){ chosenCard = c; minCardDist = 0; }
+              else{
+                var d = Math.min(Math.abs(cy - r.top), Math.abs(cy - r.bottom));
+                if(d < minCardDist){ minCardDist = d; chosenCard = c; }
+              }
+            });
+            cards.forEach(function(c){ c.classList.toggle("drop-hover", c === chosenCard); });
+            if(!chosenCard) return;
+            var tSi = parseInt(chosenCard.dataset.si, 10);
+            var rowsIn = Array.prototype.slice.call(chosenCard.querySelectorAll(".sec-body > .swipe-row"));
+            var bodyEl = chosenCard.querySelector(".sec-body");
+            if(!dropLine){ dropLine = document.createElement("div"); dropLine.className = "sent-drop-line"; }
+            var tIi = rowsIn.length;
+            var insertBeforeEl = null;
+            for(var ri = 0; ri < rowsIn.length; ri++){
+              var rr = rowsIn[ri].getBoundingClientRect();
+              if(cy < rr.top + rr.height / 2){
+                tIi = ri;
+                insertBeforeEl = rowsIn[ri];
+                break;
+              }
+            }
+            if(bodyEl){
+              if(insertBeforeEl) bodyEl.insertBefore(dropLine, insertBeforeEl);
+              else bodyEl.appendChild(dropLine);
+            }
+            dropTarget = {si: tSi, ii: tIi};
           }
           function doDelete(){
             deleteSentence(rec, tpl, si, ii);
@@ -3106,24 +3316,82 @@
             advanceTour(2);
           }
 
+          function moveSentDragAt(cx, cy){
+            var mx = cx - sx, my = cy - sy;
+            if(dragGhost && dragBaseRect){
+              dragGhost.style.left = (dragBaseRect.left + mx * 0.25) + "px";
+              dragGhost.style.top = (dragBaseRect.top + my) + "px";
+            }
+            updateSentDrop(cx, cy);
+            if(cy < 86) window.scrollBy(0, -12);
+            else if(cy > window.innerHeight - 86) window.scrollBy(0, 12);
+          }
+          function finishSentDrag(){
+            if(lpTimer){ clearTimeout(lpTimer); lpTimer = null; }
+            if(!active) return;
+            var curLock = lock;
+            var dst = dropTarget;
+            active = false;
+            if(curLock === 2){
+              clearSentDrag();
+              if(dst && rec.sections && rec.sections[dst.si]){
+                var fromList = rec.sections[si].items || [];
+                var moved = fromList.splice(ii, 1)[0];
+                if(moved){
+                  var toList = (rec.sections[dst.si].items = rec.sections[dst.si].items || []);
+                  var insAt = dst.ii;
+                  if(dst.si === si && ii < insAt) insAt--;
+                  insAt = Math.max(0, Math.min(insAt, toList.length));
+                  toList.splice(insAt, 0, moved);
+                  saveRecord(curDate, curMode, rec);
+                  renderSections(rec, tpl);
+                }
+              }
+              dropSwipe();
+              return;
+            }
+            if(curLock !== 1){ dropSwipe(); return; }
+            if(dx <= -SWIPE_AT){ dropSwipe(); doDelete(); return; }
+            if(dx >= SWIPE_AT){ dropSwipe(); doEdit(); return; }
+            dropSwipe();
+          }
+
           pair.addEventListener("pointerdown", function(e){
             if(e.target.closest("button,textarea,input,.role-wrap,.rev-box,.cond-badges")) return;
             if(e.pointerType === "mouse" && e.button !== 0) return;
-            active = true; lock = 0; dx = 0; opted = false;
+            active = true; lock = 0; dx = 0;
             sx = e.clientX; sy = e.clientY;
             if(lpTimer){ clearTimeout(lpTimer); lpTimer = null; }
             lpTimer = setTimeout(function(){
               lpTimer = null;
               if(lock || !active) return;
-              active = false;
-              opted = true;
-              if(navigator.vibrate) navigator.vibrate(12);
-              showSentOptions(rec, tpl, si, ii);
-            }, 420);
+              lock = 2; /* 위아래 드래그 이동 모드 */
+              window.__dragLock = true;
+              document.body.style.overflow = "hidden";
+              if(window.getSelection){ try{ window.getSelection().removeAllRanges(); }catch(err){} }
+              if(navigator.vibrate) navigator.vibrate(14);
+              dragBaseRect = row.getBoundingClientRect();
+              dragGhost = pair.cloneNode(true);
+              dragGhost.classList.add("reflect-drag-ghost");
+              dragGhost.style.width = dragBaseRect.width + "px";
+              dragGhost.style.left = dragBaseRect.left + "px";
+              dragGhost.style.top = dragBaseRect.top + "px";
+              dragGhost.style.background = "#FFFDF8";
+              dragGhost.style.borderRadius = "10px";
+              document.body.appendChild(dragGhost);
+              row.classList.add("dragging-src");
+              try{ pair.setPointerCapture(e.pointerId); }catch(err){}
+              updateSentDrop(sx, sy);
+            }, 300);
           });
           pair.addEventListener("pointermove", function(e){
             if(!active) return;
             var mx = e.clientX - sx, my = e.clientY - sy;
+            if(lock === 2){
+              if(e.cancelable) e.preventDefault();
+              moveSentDragAt(e.clientX, e.clientY);
+              return;
+            }
             if(!lock){
               if(Math.abs(mx) > DX_LOCK && Math.abs(mx) > Math.abs(my) * 1.2){
                 lock = 1;
@@ -3144,21 +3412,21 @@
             pair.style.transform = "translate3d(" + (dx < 0 ? -t : t) + "px,0,0)";
             row.classList.toggle("will-del", dx <= -SWIPE_AT);
             row.classList.toggle("will-edit", dx >= SWIPE_AT);
-          });
-          pair.addEventListener("pointerup", function(e){
-            if(lpTimer){ clearTimeout(lpTimer); lpTimer = null; }
-            if(!active) return;
-            var locked = (lock === 1);
-            active = false;
-            if(!locked){ dropSwipe(); return; }
-            if(dx <= -SWIPE_AT){ dropSwipe(); doDelete(); return; }
-            if(dx >= SWIPE_AT){ dropSwipe(); doEdit(); return; }
-            dropSwipe();
-          });
+          }, {passive: false});
+          pair.addEventListener("touchmove", function(e){
+            if(!active || lock !== 2) return;
+            if(e.cancelable) e.preventDefault();
+            var t = e.touches && e.touches[0];
+            if(t) moveSentDragAt(t.clientX, t.clientY);
+          }, {passive: false});
+          pair.addEventListener("pointerup", finishSentDrag);
+          pair.addEventListener("touchend", function(){ if(lock === 2) finishSentDrag(); });
+          pair.addEventListener("touchcancel", function(){ if(lock === 2) finishSentDrag(); });
           pair.addEventListener("pointercancel", function(){
+            if(lock === 2) return; /* 드래그 중엔 touchend가 마무리 */
             if(lpTimer){ clearTimeout(lpTimer); lpTimer = null; }
-            if(!opted) dropSwipe();
-            active = false;
+            clearSentDrag();
+            dropSwipe();
           });
 
           row.appendChild(pair);
@@ -3359,7 +3627,7 @@
     if(b.kind === "greet") return "인사 · 도입";
     if(b.kind === "intro") return "서론";
     if(b.kind === "end") return "결론 · 인사";
-    return "본론 " + b.n + " (" + (FLOW_ORD_WORD[b.n] || (b.n + "째")) + ")";
+    return "본론 " + b.n;
   }
   function slotNumOf(label){
     var m = String(label).match(/(\d+)\s*\)?\s*$/);
@@ -4245,39 +4513,67 @@
      - 새 자료가 오면 데이터 항목만 추가하면 검사·제안·원터치 적용이 그대로 동작합니다.
      ====================================================================== */
   var COACH_RULES_DB = {
-    version: "2026-12-14.1",
-    source: "심층면접 자료 9~30쪽",
+    version: "2026-12-15.2",
+    source: "프롬프트 + 심층면접 자료 4종 통합",
 
     /* 답변 경계 — ‘구상형/즉답형 n번 답변드리겠습니다’ */
     answerStart: /(구상형|즉답형\s*\d*\s*번|즉답형)\s*(?:문제\s*)?(?:답변\s*)?(?:드리겠습니다|시작하겠습니다|확인하겠습니다|하겠습니다)/,
     ordinal: ["첫째", "둘째", "셋째", "넷째", "다섯째"],
 
-    /* 1) 문장 업그레이드 (추상적 표현 → 구체적 명칭·두괄식) */
+    /* 1) 문장 업그레이드 (추상적 표현 → 구체적 명칭·두괄식·고득점 표현) */
     phraseUpgrades: [
       {
         id: "emotion",
         label: "감정코칭",
         find: /학생(?:들)?의?\s*(?:마음|감정)에?\s*공감하고\s*(?:감정을\s*)?(?:조절|다스리)하는\s*(?:것을|걸|부분을)\s*돕(?:습니다|니다|는\s*것입니다|는\s*활동입니다)\.?/,
         to: "감정코칭을 합니다.",
-        why: "‘공감하고 조절하는 것을 돕습니다’는 길고 추상적이에요. ‘감정코칭’이라는 명칭을 앞세우면 두괄식이 되고 전문성이 드러납니다(자료 19쪽)."
+        why: "‘공감하고 조절하는 것을 돕습니다’는 길고 추상적이에요. ‘감정코칭’이라는 명칭을 앞세우면 두괄식이 되고 전문성이 드러납니다."
       },
       {
         id: "edutech",
         label: "구체적 프로그램",
         find: /(?:디지털\s*매체|디지털\s*기기|스마트\s*기기|스마트\s*패드|온라인\s*도구|온라인\s*플랫폼|디지털\s*도구|교육용\s*앱|학습\s*앱|인터넷\s*강의|온라인\s*콘텐츠)\s*(?:를|을)?\s*(?:활용|사용|이용|접목)/,
         to: "{prog} 같은 에듀테크를 활용",
-        why: "‘디지털 매체’처럼 뭉뚱그리면 준비가 얕아 보여요. 프로그램 이름을 대면 훨씬 구체적으로 들립니다(자료 19~20쪽)."
+        why: "‘디지털 매체’처럼 뭉뚱그리면 준비가 얕아 보여요. 프로그램 이름을 대면 훨씬 구체적으로 들립니다."
+      },
+      {
+        id: "vague-guide",
+        label: "실천 행동 구체화",
+        find: /(?:적절히|올바르게|잘|열심히|충분히|적극적으로)\s*(?:지도|해결|대처|안내)하(?:겠습니다|여|고)/,
+        to: "개별 경청 상담·나-전달법 등 구체적 실천으로 지도하겠습니다.",
+        why: "‘적절히·열심히 지도하겠다’는 당위적 표현은 감점 요인이에요. 교실에서 바로 실행할 기법(경청 상담, 나-전달법, 또래 튜터링 등)을 넣으세요."
+      },
+      {
+        id: "vague-praise",
+        label: "과정 중심 피드백",
+        find: /(?:잘했다|훌륭하다)(?:고|는\s*식으로)?\s*칭찬(?:을\s*)?(?:해\s*주|하)|무조건(?:적인)?\s*칭찬/,
+        to: "결과보다 노력과 전략을 짚어 주는 과정 중심 피드백을 제공",
+        why: "단순 결과 칭찬(‘잘했다’)은 정답으로 인정받기 어렵고, 노력 귀인을 유도하는 과정 중심 피드백이 고득점 표현입니다."
+      },
+      {
+        id: "blame-tone",
+        label: "공감·원칙 표현",
+        find: /(?:학부모(?:님)?(?:의|이)\s*(?:잘못|탓)|가정(?:의|이)\s*(?:불우|결함|문제)|학생(?:의|이)\s*(?:인격적\s*결함|나약))/,
+        to: "선 공감·후 원칙 안내의 태도로 교육적 지원이 필요한 신호로 바라보며",
+        why: "학생을 낙인찍거나 학부모에게 책임을 돌리는 표현은 큰 감점 요인이에요. 공감과 원칙 준수로 표현을 다듬으세요."
+      },
+      {
+        id: "must-endure",
+        label: "소진 극복 방안",
+        find: /(?:교사(?:는|가)\s*)?(?:무조건|그냥|혼자서?)\s*(?:참고|견뎌|견디|노력해)\s*(?:야\s*합니다|나가야)/,
+        to: "성찰일지 작성과 전문적 학습공동체(전학공) 동료 협력을 통해 극복해야 합니다",
+        why: "제시문 원인 없이 ‘무조건 참고 노력해야 한다’는 감정적·당위적 주장은 감점 대상이에요."
       }
     ],
 
-    /* 2) 이유 vs 기대효과 접속사 오용 (자료 15쪽 TIP1·TIP2) */
+    /* 2) 이유 vs 기대효과 접속사 오용 & 감점 패턴 */
     antiPatterns: [
       {
         id: "reason-then-effect",
         label: "이유 자리에 기대효과",
         find: /그\s*이유는[\s\S]{0,120}?이를\s*통해|이를\s*통해[\s\S]{0,120}?그\s*이유는/,
         fix: "이유는 ‘그 이유는 ○○기 때문입니다’, 기대효과는 ‘이를 통해 ○○할 수 있습니다’로 나눠 말해 보세요.",
-        why: "‘이를 통해’는 기대효과를 말할 때 쓰는 표현이에요. 이유 자리에 들어가면 논리가 섞여 들립니다(자료 15쪽 TIP2)."
+        why: "‘이를 통해’는 기대효과를 말할 때 쓰는 표현이에요. 이유 자리에 들어가면 논리가 섞여 들립니다."
       },
       {
         id: "effect-as-reason",
@@ -4285,14 +4581,14 @@
         find: /^\s*(?:그래서\s*)?이를\s*통해/,
         roles: ["이유"],
         fix: "그 이유는 ○○기 때문입니다.",
-        why: "이유 역할 문장이 ‘이를 통해’로 시작하면 기대효과처럼 들려요(자료 15쪽 TIP2)."
+        why: "이유 역할 문장이 ‘이를 통해’로 시작하면 기대효과처럼 들려요."
       },
       {
         id: "reason-no-because",
         label: "이유 형식",
         find: /그\s*이유는(?![^.]*때문)/,
         fix: "그 이유는 ○○기 때문입니다.",
-        why: "이유는 ‘그 이유는 ~ 때문입니다’ 형식으로 분명히 밝혀 주세요(자료 15쪽 TIP1)."
+        why: "이유는 ‘그 이유는 ~ 때문입니다’ 형식으로 분명히 밝혀 주세요."
       }
     ],
 
@@ -4332,7 +4628,9 @@
       {group: "타인", name: "공정성", reason: "교사는 어느 한쪽 입장으로 치우치지 않고 객관적으로 상황을 바라보며 공평하게 판단해야 하기 때문"},
       {group: "공동체", name: "연대", reason: "교사는 서로 힘을 합쳐 교육적 문제를 해결해야 하기 때문"},
       {group: "공동체", name: "리더십", reason: "교사는 학교 안에서 학생과 동료를 올바른 방향으로 이끄는 본보기가 되어야 하기 때문"},
-      {group: "공동체", name: "공동체 의식", alt: ["공동체의식"], reason: "학교 안에서 학생의 전인적 성장을 위해 모두가 함께 협력해야 하기 때문"}
+      {group: "공동체", name: "공동체 의식", alt: ["공동체의식"], reason: "학교 안에서 학생의 전인적 성장을 위해 모두가 함께 협력해야 하기 때문"},
+      {group: "공동체", name: "협동", reason: "혼자 해결하기 어려운 교육 현장의 문제를 동료 교사·학부모·학생과 함께 풀어가야 하기 때문"},
+      {group: "자신", name: "용기", reason: "새로운 시도나 다른 사람들과의 활발한 교류가 필요할 때 주저하지 않고 먼저 다가가야 하기 때문"}
     ],
 
     /* 5) 에듀테크 프로그램 (자료 20쪽) — when 낱말이 문장에 있으면 그 묶음을 추천 */
@@ -4359,7 +4657,13 @@
       {group: "기초학력 지도", when: ["기초학력", "학력", "부진"],
         names: ["부산학력향상지원시스템(BASS)", "기초학력진단보정시스템(CANDI)", "두드림 프로그램", "대학생 1대1 멘토링(다깨침)"], note: "부산은 BASS, 충남은 ‘맞춤 학력 책임 교육’"},
       {group: "만능 키워드", when: ["다문화", "독서", "기초학력"],
-        names: ["기초학력 지도", "다문화 교육", "독서교육"], note: "시책 활용 만능 키워드(21쪽)"}
+        names: ["기초학력 지도", "다문화 교육", "독서교육"], note: "시책 활용 만능 키워드"},
+      {group: "학교·교육과정 차원", when: ["학교자율시간", "교육과정", "디지털", "저작권", "정보", "소외"],
+        names: ["학교자율시간 디지털 리터러시 교실", "창의적 체험활동", "학생 디지털 또래 튜터제", "정보 윤리 사전 교육"], note: "‘학교 교육과정 차원’ 질문엔 교사 개인 지도가 아니라 교육과정·시수 단위를 말해야 감점 피함"},
+      {group: "교사 소진·동료 협력", when: ["소진", "번아웃", "동료", "부장", "업무", "기피"],
+        names: ["전문적 학습공동체(전학공)", "교원 멘토-멘티제", "동학년 협의회", "교원치유지원센터"], note: "‘성장의 전환점’ 재정의 + 인내·협력 자질 연계"},
+      {group: "경북·지역 특화", when: ["경북", "지역", "마을", "축제", "학급규칙"],
+        names: ["삶의 힘을 키우는 따뜻한 경북교육", "마을교육공동체", "기초학력 3단계 안전망", "회복적 생활교육"], note: "경북 2차 구상10·답변15, 즉답형 인성자질 3가지 출제 빈도 높음"}
     ],
 
     /* 7) 답변 틀 (자료 24·26·28쪽) */
@@ -4385,10 +4689,13 @@
       ]}
     ],
 
-    /* 8) 체크리스트 (자료 30쪽 내용 9항목 + 자료 12쪽 시작·끝 멘트) */
+    /* 8) 체크리스트 (자료 4종 + 프롬프트 기준 통합) */
     checklist: [
       {id: "structure", label: "구조화", q: "답변이 구조화되어 있는가?"},
       {id: "count", label: "가짓수", q: "문제에서 요구한 가짓수를 모두 말했는가?"},
+      {id: "evidence", label: "제시문 근거", q: "‘제시문에 따르면 ~’처럼 지문의 구체적 정황을 인용했는가?"},
+      {id: "reasonSep", label: "이유 분리", q: "해결방안·자질 뒤에 부연설명만 하지 않고 ‘그 이유는 ~ 때문입니다’로 이유를 분리했는가?"},
+      {id: "levelMatch", label: "차원 구별", q: "‘교사 차원’과 ‘학교 교육과정 차원’·‘가정 차원’을 섞지 않고 주체에 맞게 답했는가?"},
       {id: "intent", label: "문제 취지", q: "답변 내용이 문제의 취지와 어긋나지 않는가?", manual: true},
       {id: "dup", label: "논점 중복", q: "중복되거나 반복되는 논지가 없는가?"},
       {id: "concrete", label: "구체성", q: "논지가 지나치게 추상적이지 않고 구체적인가?"},
@@ -4409,13 +4716,14 @@
       "밝은 미소를 유지하는가?"
     ],
     tips: [
-      "연습은 실제보다 짧게 — 구상 9분 · 답변 9분(실제 10분)으로 해 두면 시험장에서 여유가 생겨요(9쪽).",
-      "구상 10분 중 8분은 정리, 남은 2분은 마음속 시뮬레이션에 써요(9쪽).",
-      "즉답형은 문제당 30~40초만 구상하고 2분 안에 답해요(10쪽).",
-      "실제 배분 — 구상 8분+시뮬 2분, 답변은 구상형 4분·즉답형 문제당 3분(10쪽).",
-      "가짓수를 말할 때 손가락으로 표시하고 바로 무릎 위로 내려놓으면 자연스러워요(13쪽).",
-      "인성적 자질은 명칭만이 아니라 이유까지 함께 암기해요(14쪽).",
-      "논점이 겹칠 때는 교사 측 / 학교 측처럼 측면을 나눠요(18쪽)."
+      "감점 1순위 주의 — 방안 뒤에 부연설명만 하고 ‘그 이유는 ~ 때문입니다’를 따로 떼어 말하지 않으면 이유 누락으로 감점돼요.",
+      "‘학교 교육과정 차원’을 물었는데 교사 혼자 잘 지도하겠다고 답하면 수준 위배(약 0.5점 감점)가 돼요. 학교자율시간·창체·전학공을 쓰세요.",
+      "연습은 실제보다 짧게 — 구상 9분 · 답변 9분(실제 10분)으로 해 두면 시험장에서 여유가 생겨요.",
+      "구상 10분 중 8분은 정리, 남은 2분은 마음속 시뮬레이션에 써요.",
+      "즉답형은 문제당 30~40초만 구상하고 키워드 중심 10~12문장 내로 깔끔하게 답해요.",
+      "가짓수를 말할 때 손가락으로 표시하고 바로 무릎 위로 내려놓으면 자연스러워요.",
+      "인성적 자질은 소통·성찰·협력·책임·인내 5대 키워드와 이유까지 한 세트로 외워 두세요.",
+      "논점이 겹칠 때는 교사 측 / 학교 측 / 가정 측처럼 측면을 나눠요."
     ]
   };
 
@@ -4598,6 +4906,18 @@
     if(need) push("count", pts.length === need ? "ok" : "warn", "요구 " + need + "가지 · 실제 " + pts.length + "가지");
     else push("count", pts.length ? "ok" : "warn", pts.length ? pts.length + "가지" : "가짓수가 안 보여요");
 
+    var evOk = /(제시문에\s*따르면|장면\s*[12]|관찰\s*일지|지문에서|제시문\s*속)/.test(plain);
+    push("evidence", evOk ? "ok" : "warn", evOk ? "제시문 단서를 잘 인용했어요" : "‘제시문에 따르면 ~’으로 지문 근거를 짚어 보세요");
+
+    var reasonCount = (plain.match(/그\s*이유는|때문입니다|때문이에요/g) || []).length;
+    var reasonOk = pts.length ? (reasonCount >= Math.min(2, pts.length)) : (reasonCount >= 1);
+    push("reasonSep", reasonOk ? "ok" : "warn", reasonOk ? "이유를 분명히 분리해 말했어요" : "부연설명만 하지 말고 ‘그 이유는 ~ 때문입니다’를 분리해 주세요");
+
+    var needSchoolEdu = /학교\s*교육과정\s*차원|학교\s*차원/.test(condTxt);
+    var hasSchoolEdu = /(학교\s*자율\s*시간|창의적\s*체험\s*활동|창체|Wee\s*클래스|두드림|기초학력|전학공|전문적\s*학습공동체|교육과정|동학년)/.test(plain);
+    if(needSchoolEdu) push("levelMatch", hasSchoolEdu ? "ok" : "warn", hasSchoolEdu ? "학교·교육과정 차원으로 잘 맞췄어요" : "교사 개인 지도가 아니라 학교자율시간·전학공·Wee클래스 등 학교 단위 방안을 넣으세요");
+    else push("levelMatch", "ok", "주체·차원 구별 유지");
+
     var head3 = ans.items.slice(0, 3).map(function(s){ return s.text; }).join(" ");
     var tail3 = ans.items.slice(-3).map(function(s){ return s.text; }).join(" ");
     var startOk = /(구상형|즉답형)[^.]{0,24}(답변드리겠습니다|시작하겠습니다)/.test(head3);
@@ -4662,13 +4982,17 @@
   var coachSheetData = [];
 
   function coachSheetHTML(a){
-    var h = '<div class="cm-tagline">규칙 v' + esc(a.version) + ' · ' + esc(a.source) + ' · 새 자료가 오면 항목만 늘리면 바로 반영돼요</div>';
+    var h = '<div class="cm-tagline">규칙 v' + esc(a.version) + ' · ' + esc(a.source) + ' · 공식 배점이 없는 자체 진단 기준이에요</div>';
     if(!a.answers.length){
       return h + '<div class="cm-empty">전사본을 붙여넣고 <b>정리</b>를 누르면 문장마다 다듬기 제안이 생겨요.</div>' + coachRefHTML();
     }
     a.answers.forEach(function(ans){
+      var okItems = ans.checks.filter(function(c){ return c.state === "ok"; }).map(function(c){ return c.label; });
       h += '<div class="cm-ans"><span class="tag">' + esc(ans.label) + '</span>' +
         (ans.suggest.length ? "다듬을 점 " + ans.suggest.length + "개" : "다듬을 점 없음") + '</div>';
+      if(okItems.length){
+        h += '<div style="font-size:11.5px;color:#236B42;margin:2px 0 6px;line-height:1.45"><b>유지할 강점:</b> ' + esc(okItems.join(" · ")) + '</div>';
+      }
       h += '<div class="cm-checks">' + ans.checks.map(function(c){
         var glyph = c.state === "ok" ? "✓" : (c.state === "warn" ? "!" : "–");
         return '<span class="cm-ch ' + c.state + '" title="' + esc(c.note || "") + '">' + glyph + " " + esc(c.label) + '</span>';
@@ -5520,9 +5844,16 @@
         out.push("  " + (c.ok === true ? "⭕" : (c.ok === false ? "❌" : "·")) + " " + c.text.trim());
       });
     }
+    var prevSeg = null;
     (rec.sections || []).forEach(function(sec){
       var items = (sec.items || []).filter(function(it){ return (it.orig && it.orig.trim()) || (it.revised && it.revised.trim()); });
       if(!items.length) return;
+      var seg = slotPair(sec.slot).seg;
+      if(seg && seg !== prevSeg){
+        out.push("");
+        out.push("━━━━━━━━━━ 【 " + seg + " 】 ━━━━━━━━━━");
+        prevSeg = seg;
+      }
       out.push("");
       out.push("▸ " + slotShow(sec.slot));
       items.forEach(function(it){
@@ -5533,8 +5864,10 @@
           ctag = "<" + it.condIds.map(function(x){ return "조건 " + (x + 1); }).join("·") + "> ";
         }
         var oT = (it.orig || "").trim(), rT = (it.revised || "").trim();
-        if(oT) out.push("  " + ctag + tag + oT.replace(/\s*\n\s*/g, " "));
-        if(rT) out.push((oT ? "     → " : "  " + ctag + tag) + rT.replace(/\s*\n\s*/g, " "));
+        var oLine = ctag + tag + oT.replace(/\s*\n\s*/g, " ");
+        if(it.skipRevised) oLine = oLine.replace(/./g, "$&\u0336");
+        if(oT) out.push("  " + oLine);
+        if(!it.skipRevised && rT) out.push((oT ? "     → " : "  " + ctag + tag) + rT.replace(/\s*\n\s*/g, " "));
       });
     });
     var good = getGoodItems(rec).filter(function(x){ return x && x.trim(); });
@@ -5728,14 +6061,14 @@
     },
     {
       target: function(){ return document.querySelector("#sectionsHost .sent-pair"); },
-      title: "3. 전사문 좌우로 밀어 보기",
-      desc: "문장을 왼쪽으로 밀면 삭제, 오른쪽으로 밀면 수정이 돼요. 실제로 한 번 밀어서 수정이나 삭제를 해 보세요.",
+      title: "3. 전사문 손대서 다듬기",
+      desc: "한 번 탭하면 수정본에서 제외(취소선), 더블탭은 수정문 작성(다시 더블탭하면 접힘), 꾹 눌러 드래그는 순서·칸 이동, 왼쪽 밀기는 삭제, 오른쪽 밀기는 전사문 수정이에요. 실제로 한 번 밀거나 탭해 보세요.",
       prep: function(){}
     },
     {
       target: function(){ return document.getElementById("classifyReflectBtn"); },
       title: "4. 성찰 자동 분류 눌러 보기",
-      desc: "예시로 넣어 둔 피드백 문장을 [✨ 자동 분류] 버튼으로 눌러 잘한 점과 개선할 점으로 나눠 보세요.",
+      desc: "예시로 넣어 둔 피드백 문장을 [✨ 자동 분류] 버튼으로 눌러 잘한 점과 개선할 점으로 나눠 보세요. 나뉜 항목은 꾹 눌러 반대쪽 칸으로 드래그해 옮길 수 있어요.",
       prep: function(){
         var refEl = document.getElementById("reflectRaw");
         if(!refEl.value.trim()) refEl.value = DEMO_REFLECT;
@@ -5794,9 +6127,19 @@
 
   /* ---------- 개발자 공지 (목록형: 날짜+제목 → 탭하면 그날 공지가 펼쳐진다) ---------- */
   (function initNotice(){
-    var NOTICE_VER = "2026-12-14c";
+    var NOTICE_VER = "2026-12-15a";
     /* 새 공지는 배열 맨 앞에 넣는다. 목록에는 날짜·제목만 보이고, 탭하면 본문이 펼쳐진다. */
     var NOTICES = [
+      {
+        date: "2026-12-15",
+        title: "전사문 제스처가 더 편해졌어요",
+        body:
+          '<p class="nt-p"><b>• 한 번 탭</b> — 전사문은 그대로 두고 수정본(`모아서 읽기`·공부 인증)에서만 제외해요. 다시 탭하면 돌아옵니다.</p>' +
+          '<p class="nt-p"><b>• 더블탭</b> — 수정문을 작성하거나 닫을 수 있어요.</p>' +
+          '<p class="nt-p"><b>• 꾹 눌러 위아래 드래그</b> — 문장의 순서와 칸을 자유롭게 옮길 수 있어요.</p>' +
+          '<p class="nt-p"><b>• 오른쪽으로 밀기</b> — 전사문 원문을 바로 수정해요.</p>' +
+          '<p class="nt-p"><b>• 왼쪽으로 밀기</b> — 문장을 삭제해요.</p>'
+      },
       {
         date: "2026-12-14",
         title: "화면이 더 간결해지고, 자동정리·공부 인증 기능이 생겼어요",
@@ -6377,7 +6720,7 @@
         var shown = 0;
         blocks.forEach(function(b){
           var items = b.items.filter(function(it){
-            return variant === 1 ? !!flatten(it.orig) : (!!flatten(it.revised) || !!flatten(it.orig));
+            return variant === 1 ? !!flatten(it.orig) : (!it.skipRevised && (!!flatten(it.revised) || !!flatten(it.orig)));
           });
           if(!items.length) return;
           shown++;
