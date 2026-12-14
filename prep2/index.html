@@ -809,7 +809,7 @@
           <button type="button" data-view="edit" class="on" role="tab" aria-selected="true">전체 편집</button>
           <button type="button" data-view="read" role="tab" aria-selected="false">📖 모아서 읽기</button>
         </div>
-        <button class="share-pill" id="shareCopyBtn" type="button" title="이미지 2장으로 공부 인증을 남겨요 (앱 이름·QR 포함)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>공부 인증</button>
+        <button class="share-pill" id="shareCopyBtn" type="button" title="공부 인증 텍스트를 복사해요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>공부 인증</button>
       </div>
       <div class="read-timer" id="readTimerBar" style="display:none">
         <span class="rt-label">⏱ 연습</span>
@@ -6531,7 +6531,7 @@
       });
     }
     var btn = document.getElementById("shareCopyBtn");
-    if(btn) btn.addEventListener("click", openShare);
+    if(btn) btn.addEventListener("click", function(){ copyTextNow(buildShareText(), "공부 인증 텍스트를 복사했어요"); });
     var shareModal = document.getElementById("shareModal");
     var closeBtn = document.getElementById("closeShareBtn");
     if(closeBtn) closeBtn.addEventListener("click", function(){ shareModal.style.display = "none"; });
