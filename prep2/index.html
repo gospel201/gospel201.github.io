@@ -774,7 +774,7 @@
         <h2>클로바노트 전사본 넣기</h2>
         <span class="badge" id="tplStatusBadge">만능틀 없음</span>
       </div>
-      <p class="sub" id="tplStatusDesc">녹음 전사본을 붙여넣으면 말의 흐름을 분석해 만능틀을 추천하고 문장을 정리해 드려요.</p>
+      <p class="sub" id="tplStatusDesc" style="display:none"></p>
       <div class="timer-bar" id="timerBar" title="지역·전형별 연습 프리셋이에요. 구상·답변 분은 직접 고칠 수 있어요.">
         <span class="timer-mini">구상 <input type="number" id="timerPrep" min="0" max="90" step="1" aria-label="구상 시간(분)">분</span>
         <span class="timer-mini">답변 <input type="number" id="timerRun" min="0" max="90" step="1" aria-label="답변 시간(분)">분</span>
@@ -793,20 +793,20 @@
           <button class="btn sm" id="condSplitBtn" type="button" style="padding:4px 10px">조건 분리</button>
           <button class="btn sm" id="condRematchBtn" type="button" style="padding:4px 9px" title="문장과 조건을 다시 맞춰 봐요">다시 매칭</button>
         </div>
-        <textarea class="cond-paste" id="condPaste" rows="2" placeholder="출제 조건을 그대로 붙여넣으세요. 예) 1. 동기유발에서 동화를 활용하여 2. &lt;자료1&gt;과 &lt;자료2&gt;를 비교하여 3. 모둠별 토의로 정리"></textarea>
+        <textarea class="cond-paste" id="condPaste" rows="2" placeholder="출제 조건을 붙여넣으세요"></textarea>
         <div class="cond-list" id="condRow"></div>
       </div>
-      <textarea id="rawInput" rows="4" placeholder="클로바노트 등 전사된 내용을 그대로 붙여넣어 주세요..."></textarea>
+      <textarea id="rawInput" rows="4" placeholder="전사본을 붙여넣으세요"></textarea>
       <div class="dur-bar">
         <span style="font-weight:700;color:var(--navy-2)">⏱️ 답변 시간</span>
         <input type="number" id="durMin" min="0" max="60" placeholder="0"><span>분</span>
         <input type="number" id="durSec" min="0" max="59" placeholder="0"><span>초</span>
-        <input type="text" id="durNote" placeholder="메모 (예: 구상 5분, 읽기 1'50&quot;)">
+        <input type="text" id="durNote" placeholder="메모">
       </div>
       <div class="diag-bar" id="diagBar"></div>
       <div class="coach-bar" id="coachBar"></div>
       <div class="btn-row">
-        <button class="btn primary" id="analyzeBtn" title="전사본 자동 정리">정리</button>
+        <button class="btn primary" id="analyzeBtn" title="전사본 자동 정리">✨ 자동 정리</button>
         <button class="trash-pill" id="clearRawBtn" type="button" title="입력창 비우기" aria-label="입력창 비우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6"/><path d="M6.5 6l1 14a1.5 1.5 0 0 0 1.5 1.4h6a1.5 1.5 0 0 0 1.5-1.4l1-14"/><path d="M10 10.5v6"/><path d="M14 10.5v6"/></svg></button>
       </div>
       <div id="recArea"></div>
@@ -843,8 +843,7 @@
       <div class="card-title">
         <h2>오늘의 성찰</h2>
       </div>
-      <p class="sub">컨설팅 피드백이나 느낀 점을 한꺼번에 붙여넣고 <b>자동 분류</b>를 누르면 잘한 점과 개선할 점(체크박스)으로 알아서 나눠져요.</p>
-      <textarea id="reflectRaw" rows="3" placeholder="예: 1. 예시에서 구체화 필요함 / 2. 미소 유지되고 자신감 있어 보임 / 3. 답변 2분 50초"></textarea>
+      <textarea id="reflectRaw" rows="3" placeholder="피드백이나 느낀 점을 붙여넣으세요"></textarea>
       <div class="btn-row" style="margin-bottom:12px">
         <button class="btn primary" id="classifyReflectBtn">✨ 자동 분류</button>
       </div>
@@ -887,7 +886,7 @@
         <h2 id="calDetailTitle">날짜를 눌러 복기해 보세요</h2>
         <button class="btn sm primary" id="openInWriteBtn" style="display:none">이 날 수정하기</button>
       </div>
-      <div id="calDetailBody"><p class="sub">노란 점이 찍힌 날짜를 누르면 그날 정리한 문장과 잘한 점·개선점을 한눈에 볼 수 있어요.</p></div>
+      <div id="calDetailBody"><p class="sub">날짜를 눌러 그날 기록을 보세요.</p></div>
     </div>
   </section>
 
@@ -901,7 +900,6 @@
           <button class="btn sm primary" id="newTplBtn">+ 새 만능틀</button>
         </div>
       </div>
-      <p class="sub">전형별로 만능틀을 만들고 <b>적용 시작일</b>을 정할 수 있어요. 처음엔 비워져 있으며, 전사본을 먼저 넣어도 추천해 드려요.</p>
       <div id="tplListHost"></div>
     </div>
 
@@ -929,7 +927,6 @@
         <h2>약어 꼬리표 관리</h2>
         <button class="btn sm" id="addRoleBtn">+ 꼬리표</button>
       </div>
-      <p class="sub">전형별로 쓰는 약어(1글자)와 풀네임을 추가·수정할 수 있어요. 꼬리표마다 서로 다른 색이 자동 적용돼요.</p>
       <div class="slot-editor" id="roleListHost"></div>
     </div>
   </section>
@@ -2061,7 +2058,7 @@
     rec.goodItems = items;
     host.innerHTML = "";
     if(!items.length){
-      host.innerHTML = '<p class="sub" style="margin:2px 0"><b>+ 추가</b> 또는 위 <b>자동 분류</b>로 잘한 점을 기록해 보세요.</p>';
+      host.innerHTML = '<p class="sub" style="margin:2px 0"><b>+ 추가</b>하거나 위에서 자동 분류하세요.</p>';
       return;
     }
     items.forEach(function(tx, idx){
@@ -2132,7 +2129,7 @@
     renderGoodList(rec); renderImproveList(rec);
     document.getElementById("reflectRaw").value = "";
     toast("잘한 점 " + addedG + "개 · 개선할 점 " + addedI + "개로 나눴어요!");
-    advanceTour(3);
+    advanceTour(7);
   });
 
   function renderImproveList(rec){
@@ -2142,7 +2139,7 @@
     rec.improveItems = items;
     host.innerHTML = "";
     if(!items.length){
-      host.innerHTML = '<p class="sub" style="margin:2px 0"><b>+ 추가</b>를 눌러 고칠 점을 한 문장씩 적어 보세요.</p>';
+      host.innerHTML = '<p class="sub" style="margin:2px 0"><b>+ 추가</b>하거나 위에서 자동 분류하세요.</p>';
       return;
     }
     items.forEach(function(it, idx){
@@ -2327,7 +2324,7 @@
     if(!host) return;
     var secs = (rec.sections || []).filter(function(s){ return readLinesOf(s).length; });
     if(!secs.length){
-      host.innerHTML = '<p class="empty-sec">아직 읽을 문장이 없어요. <b>전체 편집</b>에서 + 전사문·+ 수정문으로 문장을 넣어 주세요.</p>';
+      host.innerHTML = '<p class="empty-sec">정리한 문장이 여기에 모여요.</p>';
       return;
     }
     host.innerHTML = "";
@@ -2880,6 +2877,12 @@
     applyViewSwitch();
     if(readView === "read"){ renderReadView(rec); return; }
     var secs = rec.sections || [];
+    var hasAnyItem = secs.some(function(s){ return s && s.items && s.items.length > 0; });
+    if(!hasAnyItem && !(rec.raw || "").trim()){
+      host.innerHTML = "";
+      scheduleGapUpdate();
+      return;
+    }
     if(!secs.length){
       /* 틀이 있으면 빈 칸이라도 틀대로 다시 그려 준다 */
       var planNow = resolveTpl(curMode, curDate);
@@ -2988,7 +2991,7 @@
       var body = document.createElement("div");
       body.className = "sec-body";
       if(!sec.items || !sec.items.length){
-        body.innerHTML = '<div class="empty-sec">문장을 여기로 드래그하거나 <b>+ 전사문</b> · <b>+ 수정문</b>을 눌러 추가하세요.</div>';
+        body.innerHTML = '<div class="empty-sec">드래그하거나 + 버튼으로 추가하세요.</div>';
       } else {
         sec.items.forEach(function(item, ii){
           var key = si + ":" + ii;
@@ -3117,11 +3120,13 @@
               openOrigEditKey = null;
               openRevKey = (openRevKey === key) ? null : key;
               renderSections(rec, tpl);
+              advanceTour(3);
             }
             function toggleExclude(){
               item.skipRevised = !item.skipRevised;
               saveRecord(curDate, curMode, rec);
               renderSections(rec, tpl);
+              advanceTour(2);
             }
             oTxt.addEventListener("pointerdown", function(e){
               tapMoved = false; tapStartX = e.clientX; tapStartY = e.clientY;
@@ -3309,11 +3314,11 @@
           }
           function doDelete(){
             deleteSentence(rec, tpl, si, ii);
-            advanceTour(2);
+            advanceTour(6);
           }
           function doEdit(){
             openSentenceEdit(rec, tpl, si, ii);
-            advanceTour(2);
+            advanceTour(5);
           }
 
           function moveSentDragAt(cx, cy){
@@ -3345,6 +3350,7 @@
                   toList.splice(insAt, 0, moved);
                   saveRecord(curDate, curMode, rec);
                   renderSections(rec, tpl);
+                  advanceTour(4);
                 }
               }
               dropSwipe();
@@ -4484,7 +4490,7 @@
     var d = diagNumbers(raw);
     host.innerHTML = "";
     if(!String(raw).trim()){
-      host.innerHTML = '<span class="diag-pill muted">전사본을 넣으면 글자 수 · 초당 말속도 · 군말을 자동으로 진단해요</span>';
+      host.innerHTML = "";
       return;
     }
     function add(html, cls, title){
@@ -5647,7 +5653,7 @@
     }
     host.innerHTML = "";
     if(!cs.length){
-      host.innerHTML = '<p class="sub" style="margin:0;font-size:11.5px">조건을 붙여넣고 [조건 분리]를 누르거나 [정리]를 누르면 문장과 자동으로 매칭해 드려요.</p>';
+      host.innerHTML = "";
       return;
     }
     cs.forEach(function(c, idx){
@@ -6038,7 +6044,7 @@
     {
       target: function(){ return document.getElementById("analyzeBtn"); },
       title: "1. 예시 전사본 자동 정리하기",
-      desc: "위 칸에 체험용 예시 전사본을 넣어 뒀어요. 깜빡이는 [정리] 버튼을 직접 눌러 보세요.",
+      desc: "위 칸에 체험용 예시 전사본을 넣어 뒀어요. 깜빡이는 [✨ 자동 정리] 버튼을 직접 눌러 보세요.",
       prep: function(){
         goTab("pageWrite");
         var rawEl = document.getElementById("rawInput");
@@ -6047,7 +6053,10 @@
       }
     },
     {
-      target: function(){ return document.querySelector("#sectionsHost .role-tag"); },
+      target: function(){
+        var list = document.querySelectorAll("#sectionsHost .role-tag");
+        return list.length >= 4 ? list[3] : (list[0] || null);
+      },
       title: "2. 약어 꼬리표 바꿔 보기",
       desc: "문장 앞의 한 글자 꼬리표를 탭한 뒤 원하는 다른 꼬리표를 직접 선택해 보세요.",
       prep: function(){
@@ -6060,14 +6069,53 @@
       }
     },
     {
-      target: function(){ return document.querySelector("#sectionsHost .sent-pair"); },
-      title: "3. 전사문 손대서 다듬기",
-      desc: "한 번 탭하면 수정본에서 제외(취소선), 더블탭은 수정문 작성(다시 더블탭하면 접힘), 꾹 눌러 드래그는 순서·칸 이동, 왼쪽 밀기는 삭제, 오른쪽 밀기는 전사문 수정이에요. 실제로 한 번 밀거나 탭해 보세요.",
+      target: function(){
+        var list = document.querySelectorAll("#sectionsHost .sent-pair");
+        return list.length >= 4 ? list[3] : (list[0] || null);
+      },
+      title: "3. 한 번 탭 — 수정본에서 빼기",
+      desc: "문장을 가볍게 한 번 탭해 보세요. 취소선이 그어지며 수정본에서만 빠져요. 다시 탭하면 돌아옵니다.",
+      prep: function(){}
+    },
+    {
+      target: function(){
+        var list = document.querySelectorAll("#sectionsHost .sent-pair");
+        return list.length >= 4 ? list[3] : (list[0] || null);
+      },
+      title: "4. 더블탭 — 수정문 열기",
+      desc: "문장을 빠르게 두 번 탭해 보세요. 수정문 입력칸이 열리고, 다시 두 번 탭하면 접혀요.",
+      prep: function(){}
+    },
+    {
+      target: function(){
+        var list = document.querySelectorAll("#sectionsHost .sent-pair");
+        return list.length >= 4 ? list[3] : (list[0] || null);
+      },
+      title: "5. 꾹 눌러 드래그 — 순서·칸 옮기기",
+      desc: "문장을 꾹 누른 채 위아래로 끌어서 순서나 칸을 옮겨 보세요.",
+      prep: function(){}
+    },
+    {
+      target: function(){
+        var list = document.querySelectorAll("#sectionsHost .sent-pair");
+        return list.length >= 4 ? list[3] : (list[0] || null);
+      },
+      title: "6. 오른쪽으로 밀기 — 전사문 고치기",
+      desc: "문장을 오른쪽으로 쓱 밀어서 전사문 원문을 수정해 보세요.",
+      prep: function(){}
+    },
+    {
+      target: function(){
+        var list = document.querySelectorAll("#sectionsHost .sent-pair");
+        return list.length >= 4 ? list[3] : (list[0] || null);
+      },
+      title: "7. 왼쪽으로 밀기 — 문장 지우기",
+      desc: "문장을 왼쪽으로 쓱 밀어서 문장을 삭제해 보세요.",
       prep: function(){}
     },
     {
       target: function(){ return document.getElementById("classifyReflectBtn"); },
-      title: "4. 성찰 자동 분류 눌러 보기",
+      title: "8. 성찰 자동 분류 눌러 보기",
       desc: "예시로 넣어 둔 피드백 문장을 [✨ 자동 분류] 버튼으로 눌러 잘한 점과 개선할 점으로 나눠 보세요. 나뉜 항목은 꾹 눌러 반대쪽 칸으로 드래그해 옮길 수 있어요.",
       prep: function(){
         var refEl = document.getElementById("reflectRaw");
@@ -6108,7 +6156,8 @@
       var el = st.target();
       if(el){
         el.classList.add("tour-focus");
-        var top = el.getBoundingClientRect().top + window.scrollY - 170;
+        var barBottom = bar.getBoundingClientRect().bottom || 210;
+        var top = el.getBoundingClientRect().top + window.scrollY - (barBottom + 36);
         window.scrollTo({top: Math.max(0, top), behavior:"smooth"});
       }
     }, 80);
