@@ -2886,19 +2886,28 @@
                 pop.appendChild(rb);
               });
               rWrap.appendChild(pop);
-              /* 다른 카드나 스와이프 영역에 가려지지 않도록 화면 제일 위(fixed)에 띄운다 */
-              var rtRect = rt.getBoundingClientRect();
-              var vw = window.innerWidth || 360;
+              /* 다른 카드나 스와이프 영역에 가려지지 않도록 화면 제일 위(fixed)에 띄우되,
+                 host.appendChild(box) 완료 후 실제 화면 좌표를 측정해 위치를 잡는다 */
               pop.classList.add("in-body");
-              pop.style.left = Math.max(8, Math.min(rtRect.left, vw - 296)) + "px";
-              pop.style.top = (rtRect.bottom + 6) + "px";
+              pop.style.visibility = "hidden";
               document.body.appendChild(pop);
-              setTimeout(function(){
+              requestAnimationFrame(function(){
+                if(!pop.parentNode) return;
+                var rtRect = rt.getBoundingClientRect();
+                var vw = window.innerWidth || 360;
+                var vh = window.innerHeight || 800;
                 var pr = pop.getBoundingClientRect();
-                if(pr.bottom > (window.innerHeight || 800) - 8){
-                  pop.style.top = Math.max(8, Math.min(rtRect.top - pr.height - 6, (window.innerHeight || 800) - pr.height - 8)) + "px";
+                var pw = pr.width || 240;
+                var ph = pr.height || 120;
+                var left = Math.max(8, Math.min(rtRect.left, vw - pw - 8));
+                var top = rtRect.bottom + 6;
+                if(top + ph > vh - 8){
+                  top = Math.max(8, Math.min(rtRect.top - ph - 6, vh - ph - 8));
                 }
-              }, 0);
+                pop.style.left = left + "px";
+                pop.style.top = top + "px";
+                pop.style.visibility = "";
+              });
             }
             return rWrap;
           }
