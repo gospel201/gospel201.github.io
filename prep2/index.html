@@ -166,13 +166,40 @@
   .spill button{border:none;background:none;color:var(--coral);font-weight:700;cursor:pointer;padding:0;font-size:13px}
 
   /* 틀 섹션 — 전사문 집중형(콤팩트) */
-  .sec-card{position:relative;border:1px solid var(--paper-line);border-radius:12px;background:#FFF;margin-bottom:7px;overflow:visible}
+  .sec-card{position:relative;border:1px solid var(--paper-line);border-radius:12px;background:#FFF;margin-bottom:0;overflow:visible}
   .sec-card.has-pop{z-index:60}
-  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:6px;border-radius:11px 11px 0 0;
-    padding:4px 8px;background:linear-gradient(90deg,var(--yellow-soft) 0%,rgba(255,243,196,.3) 100%);
-    border-bottom:1px solid var(--paper-line);flex-wrap:nowrap;min-width:0}
+  /* 제목 줄 — 왼쪽으로 밀면 빨간 삭제 바탕, 오른쪽으로 밀면 네이비 이름 수정 바탕 */
+  .sec-head{position:relative;border-radius:11px 11px 0 0;border-bottom:1px solid var(--paper-line);
+    overflow:hidden;min-width:0;touch-action:pan-y;
+    background:linear-gradient(90deg,#FFF3C4 0%,#FFFDF6 100%)}
+  .sec-head-del,.sec-head-edit{position:absolute;top:0;bottom:0;z-index:1;display:flex;align-items:center;gap:3px;
+    padding:0 12px;color:#FFF;font-size:11.5px;font-weight:800;letter-spacing:.01em;
+    opacity:0;transition:opacity .08s linear;pointer-events:none}
+  .sec-head-del{right:0;left:auto;width:55%;justify-content:flex-end;
+    background:linear-gradient(270deg,#C7483C 0%,#E0705F 100%)}
+  .sec-head-edit{left:0;right:auto;width:55%;justify-content:flex-start;color:#FFFDF8;
+    background:linear-gradient(90deg,#1B3152 0%,#33517C 100%)}
+  .sec-head.sw-del .sec-head-del,.sec-head.will-del .sec-head-del{opacity:1}
+  .sec-head.sw-edit .sec-head-edit,.sec-head.will-edit .sec-head-edit{opacity:1}
+  .sec-head-in{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:6px;
+    padding:4px 8px;min-width:0;flex-wrap:nowrap;background:linear-gradient(90deg,#FFF3C4 0%,#FFFDF6 100%);
+    transition:transform .18s cubic-bezier(.22,.61,.36,1)}
+  .sec-head.swiping .sec-head-in{transition:none}
   .sec-head b{font-size:12.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     min-width:0;letter-spacing:-.01em}
+  .sec-head-in input.sec-title-input{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--navy);
+    border:1px solid rgba(27,49,82,.22);border-radius:7px;padding:1px 6px;background:#FFF;line-height:1.55;
+    letter-spacing:-.01em;box-shadow:none;outline:none}
+  .sec-head-in input.sec-title-input:focus{border-color:var(--navy);box-shadow:0 0 0 2px rgba(27,49,82,.1)}
+  /* 칸과 칸 사이 — 화면 중앙에 가까울수록 벌어지며 (+) 버튼이 드러난다 */
+  .slot-gap{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;
+    height:7px;overflow:visible;pointer-events:none}
+  .slot-gap-btn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(27,49,82,.18);
+    background:rgba(255,253,248,.94);color:var(--navy);font-size:17px;font-weight:700;line-height:1;
+    display:grid;place-items:center;padding:0 0 1px;cursor:pointer;opacity:0;transform:scale(.45);
+    box-shadow:0 5px 16px -6px rgba(27,49,82,.45);pointer-events:none;
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .slot-gap-btn:active{background:var(--yellow-soft);color:#6B4A12}
   /* 구간(구상·즉답 1·즉답 2) 구분선 — 제목에 접두어를 붙이지 않고 색으로 구분 */
   .seg-line{display:flex;align-items:center;gap:7px;margin:9px 0 5px;padding:0 1px}
   .seg-line span{flex:0 0 auto;font-size:10px;font-weight:900;letter-spacing:.06em;padding:1px 7px;border-radius:999px}
@@ -186,12 +213,12 @@
   /* 구간별 카드 제목 바 — 구분선과 같은 색 계열로 맞춘다
      (구상·실연 = 노랑 / 즉답 1·면접 = 초록 / 즉답 2 = 파랑, 1구간 단일 모드는 기존 톤 그대로) */
   .sec-card.tone-1{border-color:#CDE6D4;background:#FCFEFC}
-  .sec-card.tone-1 .sec-head{background:linear-gradient(90deg,#ECF7EF 0%,rgba(236,247,239,.45) 100%);border-bottom-color:#CDE6D4}
-  .sec-card.tone-1 .sec-head b{color:#17663D}
+  .sec-card.tone-1 .sec-head,.sec-card.tone-1 .sec-head-in{background:linear-gradient(90deg,#ECF7EF 0%,#F7FCF8 100%);border-bottom-color:#CDE6D4}
+  .sec-card.tone-1 .sec-head b,.sec-card.tone-1 .sec-head-in input.sec-title-input{color:#17663D}
   .sec-card.tone-1 .icon-btn.add-edit{background:#EAF7EF;border-color:#BFDFC9;color:#17663D}
   .sec-card.tone-2{border-color:#CDE0F5;background:#FCFDFF}
-  .sec-card.tone-2 .sec-head{background:linear-gradient(90deg,#EEF4FC 0%,rgba(238,244,252,.5) 100%);border-bottom-color:#CDE0F5}
-  .sec-card.tone-2 .sec-head b{color:#164E87}
+  .sec-card.tone-2 .sec-head,.sec-card.tone-2 .sec-head-in{background:linear-gradient(90deg,#EEF4FC 0%,#F8FBFF 100%);border-bottom-color:#CDE0F5}
+  .sec-card.tone-2 .sec-head b,.sec-card.tone-2 .sec-head-in input.sec-title-input{color:#164E87}
   .sec-card.tone-2 .icon-btn.add-edit{background:#EDF4FD;border-color:#C3D9F0;color:#164E87}
   .sec-body{padding:0 7px 4px;display:block}
   .sec-body > .swipe-row + .swipe-row::after{content:"";position:absolute;left:5px;right:5px;top:0;height:1px;
@@ -1830,6 +1857,7 @@
   }
 
   function renderWritePage(){
+    titleEditIdx = -1;
     var plan = resolveTpl(curMode, curDate);
     var tpl = plan.tpl;
     var badge = document.getElementById("tplStatusBadge");
@@ -2320,6 +2348,366 @@
     return 1;
   }
 
+  /* ================= 칸 직접 편집 → 만능틀 실시간 반영 ================= */
+  var titleEditIdx = -1;
+
+  function segIndexOfLabel(def, seg){
+    if(!seg) return -1;
+    for(var i = 0; i < def.labels.length; i++){
+      var lb = String(def.labels[i] || "");
+      if(seg === lb || seg.indexOf(lb) === 0) return i;
+    }
+    return -1;
+  }
+  /* 같은 구간 안에서 이름이 겹치지 않게 뒤에 번호를 붙인다 */
+  function uniqueSlotName(secs, name, seg){
+    var target = String(seg || ""), used = {};
+    (secs || []).forEach(function(s){
+      var sp = slotPair(s.slot);
+      if(String(sp.seg || "") === target) used[sp.name] = true;
+    });
+    if(!used[name]) return name;
+    var n = 2;
+    while(used[name + " " + n]) n++;
+    return name + " " + n;
+  }
+  /* 그 칸이 속한 구간 안에서 몇 번째 칸인지 (만능틀 slots의 자리) */
+  function bucketIndexOfSlot(secs, si, seg){
+    var target = String(seg || ""), n = 0;
+    for(var i = 0; i < si && i < secs.length; i++){
+      if(String(slotPair(secs[i].slot).seg || "") === target) n++;
+    }
+    return n;
+  }
+  /* 지금 화면에서 한 칸(이름 변경·추가·삭제)이 바뀌면 그 전형의 만능틀에 같은 자리로 반영한다 */
+  function syncTemplateFromRecord(rec, op){
+    try{
+      if(demoMode) return;
+      if(curDate < fmt(new Date())) return;   /* 지난 날짜 기록을 고쳐도 지금 쓰는 만능틀은 건드리지 않는다 */
+      var secs = (rec && rec.sections) || [];
+      var plan = resolveTpl(curMode, curDate);
+      var def = comboDefOf(curMode);
+      var targets = [];                        /* [{mode, names, segIdx}] */
+      if(def && plan.kind !== "single"){
+        /* 구+즉 / 수+면 — 칸의 구간(구상·즉답·실연·면접)을 보고 각 전형 틀에 따로 반영 */
+        var buckets = def.parts.map(function(){ return []; });
+        secs.forEach(function(sec){
+          var sp = slotPair(sec.slot);
+          var idx = segIndexOfLabel(def, sp.seg);
+          if(idx < 0) idx = 0;
+          buckets[idx].push(sp.name);
+        });
+        def.parts.forEach(function(pm, i){ targets.push({mode: pm, names: buckets[i], segIdx: i}); });
+      } else {
+        targets.push({mode: curMode, names: secs.map(function(sec){ return slotPair(sec.slot).name; }), segIdx: -1});
+      }
+      var ai = (op && def && plan.kind !== "single") ? segIndexOfLabel(def, op.seg) : -1;
+      targets.forEach(function(t){
+        if(op){
+          /* 이번에 바뀐 칸이 있는 구간의 틀만 손댄다 (나머지 칸은 그대로) */
+          var mine = (t.segIdx < 0) || (ai < 0 ? t.segIdx === 0 : t.segIdx === ai);
+          if(!mine) return;
+          applyTemplateOp(t.mode, op, t.names);
+        } else {
+          writeTemplateSlots(t.mode, t.names);
+        }
+      });
+    }catch(e){}
+  }
+  function activeTplOf(mode){
+    var list = getTemplates(mode);
+    for(var i = 0; i < list.length; i++){
+      if((list[i].effectiveFrom || "") <= curDate) return {tpl: list[i], list: list};
+    }
+    return {tpl: null, list: list};
+  }
+  function newTemplate(mode, list, slots){
+    var tpl = {id: "tpl_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), effectiveFrom: curDate, slots: slots};
+    list.push(tpl);
+    saveTemplates(mode, list);
+    return tpl;
+  }
+  /* 한 칸 변화를 틀의 같은 자리에 옮긴다 — 건드리지 않은 칸은 틀에서도 그대로 둔다 */
+  function applyTemplateOp(mode, op, fallbackNames){
+    var found = activeTplOf(mode);
+    var tpl = found.tpl;
+    if(!tpl){
+      /* 아직 이 전형의 틀이 없으면 지금 화면 그대로의 틀을 오늘부터 적용으로 만든다 */
+      var clean = (fallbackNames || []).map(function(x){ return String(x || "").trim(); }).filter(Boolean);
+      if(!clean.length) return;
+      newTemplate(mode, found.list, clean);
+      return;
+    }
+    var slots = (tpl.slots || []).slice();
+    var name = String(op.name || "").trim();
+    var at = -1;
+    if(op.kind === "insert"){
+      if(!name) return;
+      at = Math.max(0, Math.min(op.index | 0, slots.length));
+      slots.splice(at, 0, name);
+    } else if(op.kind === "delete"){
+      var gone = String(op.from || "").trim();
+      at = (slots[op.index | 0] === gone) ? (op.index | 0) : slots.indexOf(gone);
+      if(at < 0) at = op.index | 0;
+      if(at >= slots.length) return;
+      slots.splice(at, 1);
+    } else if(op.kind === "rename"){
+      if(!name) return;
+      var from = String(op.from || "").trim();
+      at = (slots[op.index | 0] === from) ? (op.index | 0) : slots.indexOf(from);
+      if(at < 0) at = op.index | 0;
+      if(at >= slots.length) slots.push(name);
+      else slots[at] = name;
+    } else {
+      return;
+    }
+    slots = slots.map(function(x){ return String(x || "").trim(); }).filter(Boolean);
+    /* 칸을 전부 지운 경우엔 틀도 비운다 — 남겨 두면 지운 칸이 화면에 다시 나타난다 */
+    if(!slots.length && op.kind !== "delete") return;
+    if(slots.join("\u0001") === (tpl.slots || []).join("\u0001")) return;
+    tpl.slots = slots;
+    saveTemplates(mode, found.list);
+  }
+  function writeTemplateSlots(mode, names){
+    var clean = (names || []).map(function(x){ return String(x || "").trim(); }).filter(Boolean);
+    if(!clean.length) return;
+    var found = activeTplOf(mode);
+    if(found.tpl){
+      if((found.tpl.slots || []).join("\u0001") === clean.join("\u0001")) return;
+      found.tpl.slots = clean;
+      saveTemplates(mode, found.list);
+    } else {
+      newTemplate(mode, found.list, clean);
+    }
+  }
+
+  /* 칸 제목 — 한 번 보여 주고, 두 번 탭하면 인라인 입력창으로 바뀐다 */
+  function secTitleEl(rec, tpl, sec, sp, si){
+    if(titleEditIdx !== si){
+      var b = document.createElement("b");
+      b.textContent = sp.name;
+      b.title = "두 번 탭하면 이름을 바꿔요";
+      var lastTapAt = 0, downX = 0, downY = 0, downAt = 0;
+      function openEdit(){
+        titleEditIdx = si;
+        openRoleKey = null; openCondKey = null;
+        openRevKey = null; openOrigEditKey = null;
+        renderSections(rec, tpl);
+      }
+      b.addEventListener("touchstart", function(e){
+        var t = e.touches && e.touches[0];
+        if(!t) return;
+        downX = t.clientX; downY = t.clientY; downAt = Date.now();
+      }, { passive: true });
+      b.addEventListener("touchend", function(e){
+        var t = (e.changedTouches && e.changedTouches[0]) || null;
+        var moved = t ? (Math.abs(t.clientX - downX) + Math.abs(t.clientY - downY)) : 99;
+        var now = Date.now();
+        var quickTap = (moved < 12) && (now - downAt < 450);
+        if(quickTap && lastTapAt && (now - lastTapAt) < 350){
+          if(e.cancelable) e.preventDefault();
+          lastTapAt = 0;
+          openEdit();
+          return;
+        }
+        lastTapAt = quickTap ? now : 0;
+      });
+      b.addEventListener("dblclick", function(e){
+        if(e.cancelable) e.preventDefault();
+        e.stopPropagation();
+        openEdit();
+      });
+      return b;
+    }
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.className = "sec-title-input";
+    inp.value = sp.name;
+    inp.placeholder = "칸 이름";
+    inp.setAttribute("aria-label", "칸 이름 수정");
+    var done = false;
+    function commit(){
+      if(done) return;
+      done = true;
+      var v = String(inp.value || "").trim();
+      titleEditIdx = -1;
+      if(!v || v === sp.name){ renderSections(rec, tpl); return; }
+      var nm = uniqueSlotName(rec.sections, v, sp.seg);
+      var bIdx = bucketIndexOfSlot(rec.sections, si, sp.seg);
+      sec.slot = sp.seg ? "[" + sp.seg + "] " + nm : nm;
+      saveRecord(curDate, curMode, rec);
+      syncTemplateFromRecord(rec, {kind: "rename", seg: sp.seg, index: bIdx, from: sp.name, name: nm});
+      renderSections(rec, tpl);
+      toast(nm === v ? "칸 이름을 바꿨어요 · 만능틀에도 반영했어요" : "같은 이름이 있어 ‘" + nm + "’으로 저장했어요");
+    }
+    inp.addEventListener("blur", commit);
+    inp.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); commit(); }
+      else if(e.key === "Escape"){ e.preventDefault(); done = true; titleEditIdx = -1; renderSections(rec, tpl); }
+    });
+    setTimeout(function(){
+      if(titleEditIdx !== si) return;
+      try{ inp.focus(); inp.select(); }catch(e){}
+    }, 40);
+    return inp;
+  }
+
+  /* 칸 제목 줄 좌우 스와이프 (← 삭제 / → 이름 수정, 문장 카드와 일관된 제스처) */
+  function wireSecHeadSwipe(head, headIn, rec, tpl, si){
+    var AT = 62, LOCK = 10;
+    var sx = 0, sy = 0, dx = 0, lock = 0, active = false;
+    function reset(){
+      head.classList.remove("swiping", "sw-del", "sw-edit", "will-del", "will-edit");
+      headIn.style.transform = "";
+      dx = 0; lock = 0; active = false;
+    }
+    head.addEventListener("pointerdown", function(e){
+      if(e.target.closest("button,input,.add-btns")) return;
+      if(e.pointerType === "mouse" && e.button !== 0) return;
+      active = true; lock = 0; dx = 0;
+      sx = e.clientX; sy = e.clientY;
+    });
+    head.addEventListener("pointermove", function(e){
+      if(!active) return;
+      var mx = e.clientX - sx, my = e.clientY - sy;
+      if(!lock){
+        if(Math.abs(mx) > LOCK && Math.abs(mx) > Math.abs(my) * 1.3){
+          lock = 1;
+          head.classList.add("swiping");
+          try{ head.setPointerCapture(e.pointerId); }catch(err){}
+        } else {
+          if(Math.abs(my) > 9) active = false;
+          return;
+        }
+      }
+      if(lock !== 1) return;
+      if(e.cancelable) e.preventDefault();
+      dx = mx;
+      var a = Math.abs(dx), t;
+      if(a <= 96) t = a;
+      else t = Math.min(96 + (a - 96) * 0.3, 120);
+      headIn.style.transform = "translate3d(" + (dx < 0 ? -t : t) + "px,0,0)";
+      head.classList.toggle("sw-del", dx < -4);
+      head.classList.toggle("sw-edit", dx > 4);
+      head.classList.toggle("will-del", dx <= -AT);
+      head.classList.toggle("will-edit", dx >= AT);
+    });
+    head.addEventListener("pointerup", function(e){
+      if(!active) return;
+      var locked = (lock === 1), goneDel = dx <= -AT, goneEdit = dx >= AT;
+      active = false;
+      reset();
+      if(!locked) return;
+      if(goneDel) deleteSection(rec, tpl, si);
+      else if(goneEdit){
+        titleEditIdx = si;
+        renderSections(rec, tpl);
+      }
+    });
+    head.addEventListener("pointercancel", function(){ reset(); });
+  }
+
+  /* 칸 하나를 지우고 3초 넘게 [되돌리기]로 되살릴 수 있게 한다 */
+  function deleteSection(rec, tpl, si){
+    var secs = (rec && rec.sections) || [];
+    if(!secs[si]) return;
+    var rsp = slotPair(secs[si].slot);
+    var bIdx = bucketIndexOfSlot(secs, si, rsp.seg);
+    var removed = secs.splice(si, 1)[0];
+    var goneName = slotPair(removed.slot).name;
+    var goneSeg = slotPair(removed.slot).seg;
+    var hadItems = !!(removed.items && removed.items.length);
+    titleEditIdx = -1;
+    openRevKey = null; openOrigEditKey = null;
+    if(navigator.vibrate) navigator.vibrate(16);
+    saveRecord(curDate, curMode, rec);
+    syncTemplateFromRecord(rec, {kind: "delete", seg: goneSeg, index: bIdx, from: goneName});
+    renderSections(rec, tpl);
+    toast(hadItems ? "‘" + slotShow(removed.slot) + "’ 칸을 삭제했어요" : "빈 칸을 삭제했어요", "되돌리기", function(){
+      var cur = (rec.sections = rec.sections || []);
+      cur.splice(Math.min(si, cur.length), 0, removed);
+      saveRecord(curDate, curMode, rec);
+      syncTemplateFromRecord(rec, {kind: "insert", seg: goneSeg, index: bIdx, name: goneName});
+      renderSections(rec, tpl);
+      toast("칸을 되살렸어요");
+    });
+  }
+
+  /* 스크롤 중앙 연동 (+) 버튼 — 칸과 칸 사이 틈 */
+  function buildSlotGap(idx){
+    var g = document.createElement("div");
+    g.className = "slot-gap";
+    g.dataset.idx = idx;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "slot-gap-btn";
+    b.textContent = "+";
+    b.setAttribute("aria-label", "여기에 새 칸 추가");
+    b.title = "여기에 새 칸 추가";
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      addSectionAt(idx);
+    });
+    g.appendChild(b);
+    return g;
+  }
+  var gapRAF = null;
+  function scheduleGapUpdate(){
+    if(gapRAF) return;
+    gapRAF = requestAnimationFrame(updateSlotGaps);
+  }
+  function updateSlotGaps(){
+    gapRAF = null;
+    var host = document.getElementById("sectionsHost");
+    if(!host) return;
+    var gaps = host.querySelectorAll(".slot-gap");
+    if(!gaps.length) return;
+    var vh = window.innerHeight || 800;
+    var mid = vh * 0.5;
+    var threshold = Math.max(120, vh * 0.16);
+    Array.prototype.forEach.call(gaps, function(g){
+      var r = g.getBoundingClientRect();
+      var c = r.top + 22;                     /* 칸 경계 기준 — 틈 높이가 변해도 흔들리지 않는다 */
+      var p = Math.max(0, Math.min(1, 1 - Math.abs(c - mid) / threshold));
+      p = 1 - Math.pow(1 - p, 2);             /* ease-out */
+      g.style.height = (7 + p * 38) + "px";
+      var b = g.firstElementChild;
+      if(b){
+        b.style.opacity = p.toFixed(3);
+        b.style.transform = "scale(" + (0.45 + 0.55 * p).toFixed(3) + ")";
+        b.style.pointerEvents = (p > 0.2) ? "auto" : "none";
+      }
+    });
+  }
+  function addSectionAt(idx){
+    var rec = getRecord(curDate, curMode);
+    var secs = (rec.sections = rec.sections || []);
+    if(!secs.length){
+      var plan0 = resolveTpl(curMode, curDate);
+      if(plan0.tpl && plan0.tpl.slots.length) secs = (rec.sections = ensureSectionsForTemplate(rec, plan0.tpl));
+    }
+    if(idx == null || idx < 0 || idx > secs.length) idx = secs.length;
+    var prev = secs[idx - 1], next = secs[idx];
+    var pp = prev ? slotPair(prev.slot) : null;
+    var np = next ? slotPair(next.slot) : null;
+    var seg = "";
+    if(pp && np && pp.seg === np.seg) seg = pp.seg || "";
+    else if(np && np.seg) seg = np.seg;
+    else if(pp) seg = pp.seg || "";
+    var nm = uniqueSlotName(secs, "새 항목", seg);
+    secs.splice(idx, 0, {slot: seg ? "[" + seg + "] " + nm : nm, items: []});
+    var bIdx = bucketIndexOfSlot(secs, idx, seg);
+    titleEditIdx = idx;
+    saveRecord(curDate, curMode, rec);
+    syncTemplateFromRecord(rec, {kind: "insert", seg: seg, index: bIdx, name: nm});
+    var freshTpl = resolveTpl(curMode, curDate).tpl;
+    renderSections(rec, freshTpl);
+    if(navigator.vibrate) navigator.vibrate(10);
+    toast("새 칸을 넣었어요 — 이름을 써 주세요");
+  }
+  window.addEventListener("scroll", scheduleGapUpdate, { passive: true });
+  window.addEventListener("resize", scheduleGapUpdate);
+
   function renderSections(rec, tpl){
     var host = document.getElementById("sectionsHost");
     var stalePop = document.querySelectorAll("body > .role-pop.in-body");
@@ -2329,7 +2717,21 @@
     if(readView === "read"){ renderReadView(rec); return; }
     var secs = rec.sections || [];
     if(!secs.length){
-      host.innerHTML = '<p class="empty-sec">아직 정리된 내용이 없어요. 위에서 전사본을 넣어 정리하거나, 만능틀 탭에서 틀을 만들어 보세요.</p>';
+      /* 틀이 있으면 빈 칸이라도 틀대로 다시 그려 준다 */
+      var planNow = resolveTpl(curMode, curDate);
+      if(planNow.tpl && planNow.tpl.slots.length){
+        rec.sections = ensureSectionsForTemplate(rec, planNow.tpl);
+        secs = rec.sections;
+      }
+    }
+    if(!secs.length){
+      host.innerHTML = "";
+      host.appendChild(buildSlotGap(0));
+      var noneEl = document.createElement("p");
+      noneEl.className = "empty-sec";
+      noneEl.innerHTML = "아직 정리된 내용이 없어요. 위에서 전사본을 넣어 정리하거나, 사이의 <b>+</b> 버튼으로 칸을 만들어 보세요.";
+      host.appendChild(noneEl);
+      scheduleGapUpdate();
       return;
     }
     host.innerHTML = "";
@@ -2342,7 +2744,7 @@
       var tip = document.createElement("div");
       tip.className = "swipe-tip";
       var tipTxt = document.createElement("span");
-      tipTxt.innerHTML = '<b>← 밀면 삭제</b> · <b>밀면 수정 →</b> · 길게 누르면 옵션';
+      tipTxt.innerHTML = '<b>← 밀면 삭제</b> · <b>밀면 수정 →</b> · 길게 누르면 옵션<br><b>제목 두 번 탭</b> = 칸 이름 수정 · <b>제목 줄 ←</b> = 칸 삭제';
       var tipX = document.createElement("button");
       tipX.type = "button";
       tipX.textContent = "×";
@@ -2355,21 +2757,35 @@
 
     secs.forEach(function(sec, si){
       var sp = slotPair(sec.slot);
+      var gapEl = buildSlotGap(si);
       if(sp.seg && sp.seg !== prevSeg){
+        host.appendChild(gapEl);
         var dv = document.createElement("div");
         dv.className = "seg-line seg-" + segColorIdx(sp.seg);
         dv.innerHTML = "<span>" + esc(sp.seg) + "</span><i></i>";
         host.appendChild(dv);
         prevSeg = sp.seg;
-      } else if(!sp.seg){
-        prevSeg = null;
+      } else {
+        if(!sp.seg) prevSeg = null;
+        host.appendChild(gapEl);
       }
       var box = document.createElement("div");
       box.className = "sec-card" + (sp.seg ? " tone-" + segColorIdx(sp.seg) : "");
       box.dataset.si = si;
       var head = document.createElement("div");
       head.className = "sec-head";
-      head.innerHTML = "<b>" + esc(sp.name) + "</b>";
+      var headEdit = document.createElement("div");
+      headEdit.className = "sec-head-edit";
+      headEdit.innerHTML = "<span>✏️ 수정</span>";
+      var headDel = document.createElement("div");
+      headDel.className = "sec-head-del";
+      headDel.innerHTML = "<span>🗑 삭제</span>";
+      var headIn = document.createElement("div");
+      headIn.className = "sec-head-in";
+      head.appendChild(headEdit);
+      head.appendChild(headDel);
+      head.appendChild(headIn);
+      headIn.appendChild(secTitleEl(rec, tpl, sec, sp, si));
       var addWrap = document.createElement("span");
       addWrap.className = "add-btns";
       var addBtn = document.createElement("button");
@@ -2400,8 +2816,9 @@
       });
       addWrap.appendChild(addBtn);
       addWrap.appendChild(addEditBtn);
-      head.appendChild(addWrap);
+      headIn.appendChild(addWrap);
       box.appendChild(head);
+      wireSecHeadSwipe(head, headIn, rec, tpl, si);
 
       var body = document.createElement("div");
       body.className = "sec-body";
@@ -2742,6 +3159,8 @@
       box.appendChild(body);
       host.appendChild(box);
     });
+    host.appendChild(buildSlotGap(secs.length));
+    scheduleGapUpdate();
   }
 
   /* ---------- 브라우저 내장 분석·학습 엔진 (웹사이트 배포용 폴백 겸용) ---------- */
@@ -6576,3 +6995,4 @@
 
 </body>
 </html>
+
