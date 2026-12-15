@@ -811,13 +811,13 @@
         <div class="region-panel" id="regionPanel"></div>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:6px;flex:1;justify-content:flex-end;flex-wrap:wrap">
-      <div class="date-nav">
+    <div style="display:flex;align-items:center;gap:6px;flex:1 0 280px;justify-content:space-between">
+      <div class="date-nav" style="white-space:nowrap">
         <button id="prevDay" aria-label="이전 날">‹</button>
-        <span id="curDateLabel">2026-12-11</span>
+        <span id="curDateLabel" style="white-space:nowrap">2026-12-11</span>
         <button id="nextDay" aria-label="다음 날">›</button>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;margin-left:auto">
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
         <button class="btn sm" id="helpBtn" title="사용 방법 보기" style="border-radius:999px;padding:5px 10px">?</button>
         <button class="btn sm" id="noticeBtn" title="개발자 공지" aria-label="개발자 공지" style="border-radius:999px;padding:5px 10px;position:relative">📢<i class="notice-dot" id="noticeDot"></i></button>
         <button class="btn sm" id="settingsBtn" title="설정" style="border-radius:999px;padding:5px 10px">⚙️</button>
