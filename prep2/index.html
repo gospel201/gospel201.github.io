@@ -6176,18 +6176,15 @@
 
   /* ---------- 개발자 공지 (목록형: 날짜+제목 → 탭하면 그날 공지가 펼쳐진다) ---------- */
   (function initNotice(){
-    var NOTICE_VER = "2026-12-15a";
+    var NOTICE_VER = "2026-12-15b";
     /* 새 공지는 배열 맨 앞에 넣는다. 목록에는 날짜·제목만 보이고, 탭하면 본문이 펼쳐진다. */
     var NOTICES = [
       {
         date: "2026-12-15",
         title: "전사문 제스처가 더 편해졌어요",
         body:
-          '<p class="nt-p"><b>• 한 번 탭</b> — 전사문은 그대로 두고 수정본(`모아서 읽기`·공부 인증)에서만 제외해요. 다시 탭하면 돌아옵니다.</p>' +
-          '<p class="nt-p"><b>• 더블탭</b> — 수정문을 작성하거나 닫을 수 있어요.</p>' +
-          '<p class="nt-p"><b>• 꾹 눌러 위아래 드래그</b> — 문장의 순서와 칸을 자유롭게 옮길 수 있어요.</p>' +
-          '<p class="nt-p"><b>• 오른쪽으로 밀기</b> — 전사문 원문을 바로 수정해요.</p>' +
-          '<p class="nt-p"><b>• 왼쪽으로 밀기</b> — 문장을 삭제해요.</p>'
+          '<p class="nt-p"><b>[?]</b> 버튼으로 바뀐 제스처를 경험하고 더 편리하게 복기하세요.</p>' +
+          '<div style="margin-top:8px"><button type="button" class="btn sm primary" id="noticeTourBtn" style="border-radius:999px;padding:6px 12px">? 바뀐 제스처 체험하기</button></div>'
       },
       {
         date: "2026-12-14",
@@ -6245,6 +6242,12 @@
     if(body){
       body.innerHTML = listHTML();
       body.addEventListener("click", function(e){
+        var tourBtn = e.target && e.target.closest ? e.target.closest("#noticeTourBtn") : null;
+        if(tourBtn){
+          modal.style.display = "none";
+          if(typeof showTourStep === "function") showTourStep(0);
+          return;
+        }
         var row = e.target && e.target.closest ? e.target.closest(".nt-row") : null;
         if(!row) return;
         var item = row.parentNode;
