@@ -90,7 +90,7 @@
   .brand{display:flex;align-items:center;gap:8px}
   .brand-mark{width:30px;height:30px;border-radius:9px;background:var(--navy);color:var(--yellow-soft);
     display:grid;place-items:center;font-size:16px;box-shadow:0 3px 10px rgba(27,49,82,.2)}
-  .brand h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.02em}
+  .brand h1{font-size:24px;line-height:30px;height:30px;display:flex;align-items:center;font-weight:700;margin:0;letter-spacing:-.02em}
   .date-nav{display:flex;align-items:center;gap:4px;background:var(--paper);border:1px solid var(--paper-line);
     border-radius:999px;padding:3px 6px;box-shadow:0 2px 8px rgba(27,49,82,.06)}
   .date-nav button{border:none;background:transparent;width:26px;height:26px;border-radius:50%;cursor:pointer;
@@ -802,7 +802,7 @@
   <header class="top">
     <div class="brand">
       <div class="brand-mark">📒</div>
-      <h1>임용 2차 복기 노트</h1>
+      <h1>I'm gonote</h1>
       <div class="region-wrap" id="regionWrap">
         <button class="region-btn" id="regionBtn" type="button" aria-expanded="false" title="응시 지역 바꾸기">
           <span id="regionBtnLabel">경북</span>
@@ -6465,7 +6465,7 @@
       if(imp.length) out.push("  🔧 " + imp.map(function(it){ return (it.done ? "✓ " : "") + it.text.trim(); }).join(" / "));
     }
     out.push("");
-    out.push("📒 임용 2차 복기 노트로 정리했어요 · https://gospel201.github.io/prep2/");
+    out.push("📒 임고노트(I'm gonote)로 정리했어요 · https://gospel201.github.io/prep2/");
     return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
   }
   /* 스터디 공유 이미지 버튼은 아래 initShareImage()에서 연결한다 (텍스트 복사는 모달 안 보조 버튼) */
@@ -8294,7 +8294,7 @@
 
 <script>
 (function(){
-  var CUR_VER = "2026-12-16a";
+  var CUR_VER = "2026-12-16b";
   var bannerShown = false;
   function showUpdateBanner(){
     if(bannerShown) return;
