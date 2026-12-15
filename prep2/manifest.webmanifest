@@ -1,0 +1,16 @@
+{
+  "name": "임고노트 (I'm gonote)",
+  "short_name": "임고노트",
+  "start_url": "/prep2/",
+  "scope": "/prep2/",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#1D3557",
+  "icons": [
+    {
+      "src": "/prep2/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
