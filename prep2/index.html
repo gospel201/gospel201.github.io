@@ -646,9 +646,17 @@
   .cday.empty{background:transparent;cursor:default}
   .cday.today{border-color:var(--navy);font-weight:700}
   .cday.sel{background:var(--navy);color:#FFFDF8}
-  .cdots{display:flex;gap:2px}
-  .cdot{width:5px;height:5px;border-radius:50%;background:var(--yellow)}
-  .cday.sel .cdot{background:var(--yellow-soft)}
+  .cdots{display:flex;gap:3px;align-items:center;justify-content:center;margin-top:1px}
+  .cmark{width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center}
+  .cmark svg{width:9px;height:9px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .cmark.rec{color:#D4941A}
+  .cmark.imp{color:#D14A3B}
+  .cmark.mid{color:#D97724}
+  .cmark.done{color:#2F7D5B}
+  .cday.sel .cmark.rec{color:#FFD666}
+  .cday.sel .cmark.imp{color:#FF9285}
+  .cday.sel .cmark.mid{color:#FFB46E}
+  .cday.sel .cmark.done{color:#7CE3AE}
 
   /* 틀 관리 */
   .tpl-group{margin-bottom:12px}
@@ -4193,11 +4201,16 @@
             }
           });
         });
-        var dot = document.createElement("span"); dot.className = "cdot"; dots.appendChild(dot);
-        if(hasOpenImp){
-          var dImp = document.createElement("span"); dImp.className = "cdot imp"; dots.appendChild(dImp);
+        var svgChk = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg>';
+        var svgX = '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+        var svgTri = '<svg viewBox="0 0 16 16"><path d="M8 3.2L13.2 12.5H2.8z"/></svg>';
+        var mRec = document.createElement("span"); mRec.className = "cmark rec"; mRec.innerHTML = svgChk; dots.appendChild(mRec);
+        if(hasOpenImp && hasDoneImp){
+          var mMid = document.createElement("span"); mMid.className = "cmark mid"; mMid.innerHTML = svgTri; dots.appendChild(mMid);
+        } else if(hasOpenImp){
+          var mImp = document.createElement("span"); mImp.className = "cmark imp"; mImp.innerHTML = svgX; dots.appendChild(mImp);
         } else if(hasDoneImp){
-          var dDone = document.createElement("span"); dDone.className = "cdot imp-done"; dots.appendChild(dDone);
+          var mDone = document.createElement("span"); mDone.className = "cmark done"; mDone.innerHTML = svgChk; dots.appendChild(mDone);
         }
         cell.appendChild(dots);
       }
@@ -4417,11 +4430,30 @@
     });
     body.appendChild(list);
   }
+  var calOpenDate = null, calOpenModes = {};
+  function calSubModeLabel(m){
+    var map = {
+      interview_all: "구+즉",
+      interview_plan: "구상형",
+      interview_instant: "즉답형",
+      lesson_demo: "수업실연",
+      lesson_design: "수업설계 발표",
+      lesson_reflect: "수업·자기성찰",
+      eng_all: "통합(실연+면접)",
+      eng_demo: "수업실연",
+      eng_interview: "면접"
+    };
+    return map[m.id] || m.label;
+  }
   function renderCalDetail(ds){
     var title = document.getElementById("calDetailTitle");
     var body = document.getElementById("calDetailBody");
     var openBtn = document.getElementById("openInWriteBtn");
     title.textContent = ds + "의 기록 🌱";
+    if(calOpenDate !== ds){
+      calOpenDate = ds;
+      calOpenModes = {};
+    }
     var doneModes = modesOnDate(ds);
     if(!doneModes.length){
       openBtn.style.display = "none";
@@ -4434,25 +4466,67 @@
       renderDateLabel(); renderModes(); renderWritePage();
       goTab("pageWrite");
     };
-    body.innerHTML = '<div style="font-size:11.5px;color:var(--muted);margin:0 0 8px">각 문장을 오른쪽으로 밀면 바로 수정, 왼쪽으로 밀면 삭제해요</div>';
+    body.innerHTML = '<div style="font-size:11.5px;color:var(--muted);margin:0 0 8px">세부 항목을 눌러 펼치고, 각 문장을 좌우로 밀어 수정·삭제해요</div>';
+
+    var catOrder = ["심층면접", "수업실연", "영어"];
+    var catGroups = {};
     doneModes.forEach(function(m){
-      var rec = getRecord(ds, m.id);
-      var wrap = document.createElement("div");
-      wrap.className = "cal-mode-box";
-      var durTxt = "";
-      if(rec.durationMin || rec.durationSec) durTxt += (rec.durationMin||"0") + "분 " + (rec.durationSec||"0") + "초";
-      if(rec.durationNote) durTxt += (durTxt ? " · " : "") + rec.durationNote;
-      var catLabel = (m.id.indexOf("eng") === 0 ? "영어" : (m.id.indexOf("lesson") === 0 ? "수업실연" : "심층면접"));
-      var catStyle = (m.id.indexOf("eng") === 0
+      var cat = (m.id.indexOf("eng") === 0 ? "영어" : (m.id.indexOf("lesson") === 0 ? "수업실연" : "심층면접"));
+      if(!catGroups[cat]) catGroups[cat] = [];
+      catGroups[cat].push(m);
+    });
+
+    catOrder.forEach(function(catLabel){
+      var list = catGroups[catLabel];
+      if(!list || !list.length) return;
+      var catStyle = (catLabel === "영어"
         ? "background:#FDEEE8;color:#A8422B;border:1px solid #F4CABD;"
-        : (m.id.indexOf("lesson") === 0
+        : (catLabel === "수업실연"
           ? "background:#F1ECFB;color:#5B3AA6;border:1px solid #D8CAF5;"
           : "background:#FFF3C4;color:#7A5200;border:1px solid #EBD48B;"));
-      var headRow = document.createElement("div");
-      headRow.style.cssText = "margin:14px 0 10px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center";
-      headRow.innerHTML = '<span style="display:inline-block;padding:4px 14px;border-radius:999px;font-size:12.5px;font-weight:900;letter-spacing:.04em;' + catStyle + '">' + esc(catLabel) + '</span>'
-        + (durTxt ? '<span class="badge" style="font-size:10.5px">⏱️ ' + esc(durTxt) + '</span>' : '');
-      wrap.appendChild(headRow);
+      var catHead = document.createElement("div");
+      catHead.style.cssText = "margin:14px 0 8px;display:flex;justify-content:center;text-align:center";
+      catHead.innerHTML = '<span style="display:inline-block;padding:4px 14px;border-radius:999px;font-size:12.5px;font-weight:900;letter-spacing:.04em;' + catStyle + '">' + esc(catLabel) + '</span>';
+      body.appendChild(catHead);
+
+      list.forEach(function(m){
+        var rec = getRecord(ds, m.id);
+        var isOpen = !!calOpenModes[m.id];
+        var durTxt = "";
+        if(rec.durationMin || rec.durationSec) durTxt += (rec.durationMin||"0") + "분 " + (rec.durationSec||"0") + "초";
+        if(rec.durationNote) durTxt += (durTxt ? " · " : "") + rec.durationNote;
+
+        var gCnt = getGoodItems(rec).filter(function(g){ return g && g.trim(); }).length;
+        var iCnt = getImproveItems(rec).filter(function(it){ return it && it.text && it.text.trim(); }).length;
+        var cntBadges = "";
+        if(!isOpen){
+          if(gCnt) cntBadges += '<span class="badge" style="background:#E5F6EB;color:#17663D;border-color:#BFDFC9;font-size:10.5px">잘한 점 ' + gCnt + '</span>';
+          if(iCnt) cntBadges += '<span class="badge" style="background:#FDEEE8;color:#A8422B;border-color:#F4CABD;font-size:10.5px">개선할 점 ' + iCnt + '</span>';
+        }
+
+        var togBtn = document.createElement("button");
+        togBtn.type = "button";
+        togBtn.style.cssText = "width:100%;display:flex;align-items:center;gap:8px;padding:9px 12px;margin:0 0 6px;border-radius:12px;border:1px solid var(--paper-line);background:" + (isOpen ? "#FFF" : "rgba(255,255,255,.72)") + ";color:var(--navy);font-family:inherit;font-size:13px;font-weight:800;text-align:left;cursor:pointer";
+        togBtn.innerHTML = '<span style="font-size:11px;color:var(--muted);transition:transform .15s;display:inline-block;' + (isOpen ? "transform:rotate(90deg)" : "") + '">▶</span>'
+          + '<span>' + esc(calSubModeLabel(m)) + '</span>'
+          + (cntBadges ? '<span style="margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">' + cntBadges + '</span>' : '');
+        togBtn.addEventListener("click", function(){
+          calOpenModes[m.id] = !calOpenModes[m.id];
+          renderCalDetail(ds);
+        });
+        body.appendChild(togBtn);
+
+        if(!isOpen) return;
+
+        var wrap = document.createElement("div");
+        wrap.className = "cal-mode-box";
+        wrap.style.paddingLeft = "4px";
+        if(durTxt){
+          var durBar = document.createElement("div");
+          durBar.style.cssText = "margin:4px 0 8px;display:flex;justify-content:center";
+          durBar.innerHTML = '<span class="badge" style="font-size:10.5px">⏱️ ' + esc(durTxt) + '</span>';
+          wrap.appendChild(durBar);
+        }
 
       var conds = getConditions(rec).filter(function(c){ return c.text && c.text.trim(); });
       if(conds.length && condModesOn(m.id)){
@@ -4594,6 +4668,7 @@
       var readSecs = (rec.sections || []).map(function(s, sIdx){ return {sec: s, sIdx: sIdx}; }).filter(function(o){
         return readLinesOf(o.sec).length > 0;
       });
+      if(fbNode) wrap.appendChild(fbNode);
       if(readSecs.length){
         var rWrap = document.createElement("div");
         rWrap.className = "read-script";
@@ -4655,7 +4730,6 @@
         });
         wrap.appendChild(rWrap);
       }
-      if(fbNode) wrap.appendChild(fbNode);
       if(!readSecs.length && !impEntries.length && !goodEntries.length){
         var emptyMsg = document.createElement("div");
         emptyMsg.className = "sub";
@@ -4663,6 +4737,7 @@
         wrap.appendChild(emptyMsg);
       }
       body.appendChild(wrap);
+      });
     });
   }
   document.getElementById("calPrev").addEventListener("click", function(){
@@ -8214,5 +8289,34 @@
 })();
 </script>
 
+
+<script>
+(function(){
+  var CUR_VER = "2026-12-16a";
+  var bannerShown = false;
+  function showUpdateBanner(){
+    if(bannerShown) return;
+    bannerShown = true;
+    var bar = document.createElement("div");
+    bar.style.cssText = "position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9999;background:#1B3152;color:#FFFDF8;padding:9px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(27,49,82,.28);display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;max-width:92vw";
+    bar.innerHTML = '<span>🔄 새 업데이트가 있어요</span><button type="button" style="border:none;background:#FFD666;color:#1B3152;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;cursor:pointer">새로고침</button><button type="button" aria-label="닫기" style="border:none;background:transparent;color:rgba(255,255,255,.7);font-size:14px;cursor:pointer;padding:0 2px">✕</button>';
+    var btns = bar.querySelectorAll("button");
+    btns[0].addEventListener("click", function(){ location.reload(); });
+    btns[1].addEventListener("click", function(){ bar.remove(); });
+    document.body.appendChild(bar);
+  }
+  function checkVer(){
+    if(bannerShown) return;
+    fetch("/prep2/version.json?t=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ if(d && d.version && d.version !== CUR_VER) showUpdateBanner(); })
+      .catch(function(){});
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible") checkVer();
+  });
+  setInterval(checkVer, 180000);
+})();
+</script>
 </body>
 </html>
