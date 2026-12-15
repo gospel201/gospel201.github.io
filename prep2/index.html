@@ -1091,7 +1091,7 @@
         <div style="font-weight:700;font-size:13.5px">더 편하게 접속하기</div>
         <button class="btn sm primary" id="webShortcutBtn" type="button" style="flex-shrink:0">설치</button>
       </div>
-      <div style="font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5">웹페이지를 앱처럼 바로 열어 쓸 수 있어요. 별도 파일 다운로드 없이 브라우저 공식 기능으로 앱 화면에 아이콘을 추가하므로 개인정보·보안 걱정은 안심하셔도 돼요.</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5">웹페이지를 앱처럼 바로 열어 쓸 수 있도록 만들었어요. 별도 파일 다운로드 없이 브라우저 공식 기능으로 앱 화면에 아이콘을 추가하므로 개인정보·보안 걱정은 안심하셔도 돼요.</div>
     </div>
 
     <div style="background:#FAF7F0;border:1px solid var(--line);border-radius:14px;padding:13px">
@@ -6684,10 +6684,10 @@
     var NOTICES = [
       {
         date: "2026-12-16",
-        title: "더 편해진 접속 방법과 달력 탭 개선 안내",
+        title: "더 편하게 접속하세요",
         body:
-          '<p class="nt-p"><b>1. 더 편하게 접속하세요</b><br>웹페이지를 앱처럼 바로 열어 쓸 수 있어요. 별도 파일 다운로드 없이 브라우저 공식 기능으로 앱 화면에 아이콘을 추가하므로 개인정보·보안 걱정은 안심하셔도 돼요.<br>아래 <button type="button" class="btn sm primary" id="noticeInstallBtn" style="border-radius:999px;padding:3px 10px;font-size:11.5px;vertical-align:middle;margin:2px 2px">설치 ↗</button> 버튼을 누르면 바로 추가되고, 나중에 상단 <button type="button" class="btn sm" id="noticeSettingsBtn" title="설정" style="border-radius:999px;padding:3px 9px;vertical-align:middle;margin:2px 2px">⚙️</button> 설정에서도 언제든 다시 볼 수 있어요.</p>' +
-          '<p class="nt-p"><b>2. 달력 탭이 개선됐어요</b><br>아직 해결하지 못한 개선할 점을 달력 아래에서 한눈에 모아 볼 수 있어요. 과목·유형별 색과 구분선도 더 깔끔하게 정리해서 수정문을 한층 편하게 떠올리고 다듬을 수 있어요.</p>'
+          '<p class="nt-p"><b>1. 앱 아이콘을 추가하세요</b><br>웹페이지를 앱처럼 바로 열어 쓸 수 있도록 만들었어요. 별도 파일 다운로드 없이 브라우저 공식 기능으로 앱 화면에 아이콘을 추가하므로 개인정보·보안 걱정은 안심하셔도 돼요.<br><button type="button" class="btn sm primary" id="noticeInstallBtn" style="border-radius:999px;padding:4px 12px;font-size:11.5px;margin:5px 0 4px">추가</button><br><button type="button" class="btn sm" id="noticeSettingsBtn" title="설정" style="border-radius:999px;padding:3px 9px;vertical-align:middle;margin-right:4px">⚙️</button>설정에서도 언제든 추가할 수 있어요.</p>' +
+          '<p class="nt-p"><b>2. 달력탭에서 더 빠르게 복기하세요</b><br>아직 해결하지 못한 개선할 점을 달력 아래에서 한눈에 모아 볼 수 있어요.<br><button type="button" class="btn sm primary" id="noticeCalBtn" style="display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 13px;font-size:12px;margin-top:6px"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>달력</span></button></p>'
       },
       {
         date: "2026-12-15",
@@ -6769,6 +6769,12 @@
           modal.style.display = "none";
           var sb = document.getElementById("settingsBtn");
           if(sb) sb.click();
+          return;
+        }
+        var calBtn = e.target && e.target.closest ? e.target.closest("#noticeCalBtn") : null;
+        if(calBtn){
+          modal.style.display = "none";
+          if(typeof goTab === "function") goTab("pageCal");
           return;
         }
         var row = e.target && e.target.closest ? e.target.closest(".nt-row") : null;
