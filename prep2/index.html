@@ -4481,9 +4481,10 @@
       var goodEntries = [];
       rawGoods.forEach(function(g, idx){ if(g && g.trim()) goodEntries.push({text: g, idx: idx}); });
 
+      var fbNode = null;
       if(impEntries.length || goodEntries.length){
         var fb = document.createElement("div");
-        fb.style.cssText = "font-size:12.5px;padding:9px 11px;background:#FAF7F0;border-radius:10px;margin-bottom:8px";
+        fb.style.cssText = "font-size:12.5px;padding:9px 11px;background:#FAF7F0;border-radius:10px;margin:12px 0 8px";
         if(impEntries.length){
           var iTitle = document.createElement("div");
           iTitle.innerHTML = '<b style="color:var(--coral)">개선할 점</b>';
@@ -4587,7 +4588,7 @@
           });
           fb.appendChild(gList);
         }
-        wrap.appendChild(fb);
+        fbNode = fb;
       }
 
       var readSecs = (rec.sections || []).map(function(s, sIdx){ return {sec: s, sIdx: sIdx}; }).filter(function(o){
@@ -4654,6 +4655,7 @@
         });
         wrap.appendChild(rWrap);
       }
+      if(fbNode) wrap.appendChild(fbNode);
       if(!readSecs.length && !impEntries.length && !goodEntries.length){
         var emptyMsg = document.createElement("div");
         emptyMsg.className = "sub";
