@@ -9161,20 +9161,6 @@
     });
   })();
 
-  /* ---------- 슬라이딩 알약: 첫 로드·크기 변경·글꼴 로드 뒤에 좌표를 다시 맞춘다 ---------- */
-  function scheduleRefreshPills(){
-    requestAnimationFrame(function(){ refreshPills(); });
-  }
-  window.addEventListener("resize", scheduleRefreshPills);
-  window.addEventListener("orientationchange", function(){ setTimeout(refreshPills, 220); });
-  window.addEventListener("load", scheduleRefreshPills);
-  if(document.fonts && document.fonts.ready && document.fonts.ready.then){
-    document.fonts.ready.then(scheduleRefreshPills);
-  }
-  scheduleRefreshPills();
-  setTimeout(refreshPills, 120);
-  setTimeout(refreshPills, 700);
-
 })();
 </script>
 
@@ -9242,7 +9228,7 @@
 
 <script>
 (function(){
-  var CUR_VER = "2026-12-21a";
+  var CUR_VER = "2026-12-21b";
   var bannerShown = false;
   function showUpdateBanner(){
     if(bannerShown) return;
