@@ -7051,22 +7051,68 @@
   });
 
   /* ---------- 출제 조건 체크 ---------- */
-  // 붙여넣은 조건 텍스트를 개별 조건으로 나누기 (1. / 1) / ① / (가) / - / 줄바꿈)
+  // 붙여넣은 조건 텍스트를 개별 조건으로 나누기
+  // 1) 괄호 (...) 안의 숫자·기호(예: (활동 1, 활동 2)를)는 절대 자르지 않는다.
+  // 2) "3. 활동 1" / "4. 활동 2"처럼 짧은 소제목 뒤에 번호 없는 세부 줄이 오면
+  //    "[활동 1] …", "[활동 2] …" 접두어를 붙여 각각 별도 조건으로 나눈다.
+  function splitCondInline(text){
+    var s = String(text || ""), out = "", depth = 0, i = 0;
+    var markerRe = /^(?:\d{1,2}\s*[.)](?!\d)\s+|[①-⑮]\s*|\(\s*\d{1,2}\s*\)\s*|\(\s*[가-힣]\s*\)\s*)/;
+    while(i < s.length){
+      var ch = s[i];
+      if(ch === "(" || ch === "（"){ depth++; out += ch; i++; continue; }
+      if(ch === ")" || ch === "）"){ if(depth > 0) depth--; out += ch; i++; continue; }
+      if(ch === "\n"){ depth = 0; out += ch; i++; continue; }
+      if(depth === 0 && i > 0 && s[i - 1] !== "\n"){
+        var prev = s[i - 1];
+        if(/\s/.test(prev) && markerRe.test(s.slice(i))){
+          out = out.replace(/[ \t]+$/, "") + "\n";
+        }
+      }
+      out += ch;
+      i++;
+    }
+    return out;
+  }
+  function isCondGroupLabel(v){
+    var t = String(v || "").replace(/^[\[<「『(]+|[\]>」』)]+$/g, "").trim();
+    if(!t || t.length > 14) return false;
+    if(/[.!?]$/.test(t)) return false;
+    if(/(?:하시오|하세요|한다|합니다|할\s*것|도록|하기|있도록|않도록|됩니다|해요|세요)$/.test(t)) return false;
+    return /^(?:활동|도입|전개|정리|마무리|단계|문제|조건|과제|유형|영역|부분|방법|자료|평가)\s*\d*$/.test(t)
+      || /^[가-힣]+\s*\d+$/.test(t);
+  }
   function parseCondText(text){
-    var t = String(text || "").replace(/\r/g, "").trim();
+    var t = String(text || "").replace(/\r\n?/g, "\n").trim();
     if(!t) return [];
-    t = t.replace(/([^\n])\s*(?=(?:\d{1,2}\s*[.)]|[①-⑮]|\(\s*\d{1,2}\s*\)|\(\s*[가-힣]\s*\))\s*)/g, "$1\n");
-    var lines = t.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
-    var headRe = /^(?:\d{1,2}\s*[.)\]:]|\(\s*\d{1,2}\s*\)|[①-⑮]|\(\s*[가-힣]\s*\)|[가-힣][.)]|[-•·*▪▫◦])\s*/;
-    var out = [];
-    lines.forEach(function(ln){
+    t = splitCondInline(t);
+    var rawLines = t.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var headRe = /^(?:\d{1,2}\s*(?:[.)](?!\d)|:)|\(\s*\d{1,2}\s*\)|[①-⑮]|\(\s*[가-힣]\s*\)|[가-힣][.)]|[-–—•·ㆍ・*▪▫◦‣⁃])\s*/;
+    var out = [], lastMarked = false, curGroup = "";
+    rawLines.forEach(function(ln, idx){
       if(headRe.test(ln)){
         var v = ln.replace(headRe, "").trim();
-        if(v) out.push(v);
-      } else if(out.length){
+        var nextLn = rawLines[idx + 1] || "";
+        var nextIsPlain = !!nextLn && !headRe.test(nextLn);
+        if(v && nextIsPlain && isCondGroupLabel(v)){
+          curGroup = v.replace(/^[\[<]+|[\]>]+$/g, "").trim();
+          lastMarked = false;
+        } else if(v){
+          curGroup = "";
+          out.push(v);
+          lastMarked = true;
+        } else {
+          curGroup = "";
+          lastMarked = false;
+        }
+      } else if(curGroup){
+        out.push("[" + curGroup + "] " + ln);
+        lastMarked = false;
+      } else if(out.length && lastMarked){
         out[out.length - 1] += " " + ln;
       } else {
         out.push(ln);
+        lastMarked = false;
       }
     });
     return out.filter(function(x){ return x.length > 1; });
